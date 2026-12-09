@@ -25,8 +25,8 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - **Tahap 2 (PRD)**: `docs/PRD.md` v0.2 **disetujui Owen** (9 Des 2026), termasuk perbaikan protokol realtime idempoten, riwayat tidak disimpan otomatis, kasus host keluar, risiko Supabase dijeda.
 - **Tahap 3 (desain)**: `design/index.html` + `design/tokens.css` v0.1, gaya "cozy desk" seperti portfolio Owen, **menunggu review Owen**. `tokens.css` akan dipakai ulang di aplikasi.
 - Konten: `src/content/communication.json` (30 draf, disetujui Owen).
-- **M1 (fondasi)**: Vite 8 + Svelte 5 + TS, skema Zod (`src/content/schema.ts`) + tes Vitest, workflow `.github/workflows/deploy.yml`, `base: '/dua-cerita/'`. Repo GitHub **belum dibuat** (CLI `gh` tidak terpasang; Owen membuat repo lewat web).
+- **M1 (fondasi)**: Vite 8 + Svelte 5 + TS, skema Zod (`src/content/schema.ts`) + tes Vitest, workflow `.github/workflows/deploy.yml`, `base: '/dua-cerita/'`. **Selesai**: tayang di https://owenwattimena.github.io/dua-cerita/ (Pages source: GitHub Actions). Remote pakai SSH; CLI `gh` tidak terpasang, cek status Actions lewat API publik.
 - Perintah: `npm run dev`, `npm test`, `npm run check`, `npm run build`.
 
 ## Langkah berikutnya
-Selesaikan M1: repo GitHub dibuat + push + Pages (sumber: GitHub Actions) tayang. Lalu M3: engine (reducer murni) + mode Satu HP.
+M3: engine (reducer murni) + mode Satu HP.
