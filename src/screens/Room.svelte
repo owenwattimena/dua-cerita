@@ -9,7 +9,7 @@
   import SummaryView from '../components/SummaryView.svelte';
   import { DIMENSION_INFO, dimColor, getQuestion, playerColor } from '../lib/content';
   import { MAX_PLAYERS, MIN_PLAYERS, isGroup } from '../lib/engine/engine';
-  import type { Answer, PackConfig, Session } from '../lib/engine/types';
+  import type { Answer, GameKind, PackConfig, Session } from '../lib/engine/types';
   import { backToLobby, forgetRoom, hostId, isHost, joinRoom, leaveRoom, normalizeCode, room, send, startRoomSession } from '../lib/room.svelte';
   import { go, router } from '../lib/router.svelte';
   import { storage } from '../lib/storage';
@@ -36,6 +36,9 @@
   const question = $derived(s ? getQuestion(s.questionIds[s.qIndex]) : undefined);
   const round = $derived(s?.rounds[s.qIndex]);
   const mine = $derived(me && round ? round.answers[me.id] : undefined);
+  /** Tebak Aku: tokoh pertanyaan ini, dan apakah aku sedang menebak. */
+  const target = $derived(s?.game === 'tebak' && round?.target ? s.players.find((p) => p.id === round.target) : undefined);
+  const guessing = $derived(!!target && !!me && target.id !== me.id);
   const absent = $derived(s ? s.players.filter((p) => !present.has(p.id)) : []);
 
   // Lobi
@@ -46,6 +49,7 @@
   });
   let config = $state<PackConfig>();
   let available = $state(0);
+  let gameKind = $state<GameKind>('cerita');
   const lobbyCount = $derived(Math.min(room.members.length, MAX_PLAYERS));
 
   let answer = $state<Answer | null>(null);
@@ -130,14 +134,14 @@
       </div>
 
       {#if host}
-        <PackPicker group={isGroup(lobbyCount)} bind:config bind:available showGame={false} />
+        <PackPicker group={isGroup(lobbyCount)} bind:config bind:available bind:game={gameKind} />
       {:else if room.status === 'online'}
         <div class="paper no-tape center"><p class="hand">Menunggu {hostName ?? 'pembuat ruang'} memilih paket…</p></div>
       {/if}
     </div>
     {#if host}
       <div class="desk">
-        <button class="btn btn-primary" disabled={lobbyCount < MIN_PLAYERS || !config || available === 0} onclick={() => config && startRoomSession(config)}>
+        <button class="btn btn-primary" disabled={lobbyCount < MIN_PLAYERS || !config || available === 0} onclick={() => config && startRoomSession(config, gameKind)}>
           {lobbyCount < MIN_PLAYERS ? 'Menunggu pemain lain…' : `Mulai (${lobbyCount} orang)`}
         </button>
       </div>
@@ -184,6 +188,11 @@
       {/each}
 
       {#if s.phase === 'answering' && !mine}
+        {#if guessing && target}
+          <p class="hand guess-label">🔮 Tebak jawaban {target.name}:</p>
+        {:else if target}
+          <p class="hand guess-label">🔮 Giliranmu! Jawab tentang dirimu, yang lain menebak.</p>
+        {/if}
         {#if question.sensitive}
           <div class="toast-soft">🌙 Pertanyaan ini cukup pribadi. Boleh dilewati, ya.</div>
         {/if}
@@ -194,16 +203,16 @@
           </div>
           <p class="q-prompt">{question.prompt}</p>
         </div>
-        {#if question.type === 'wyr'}
+        {#if question.type === 'wyr' && !guessing}
           <div class="toast-soft">✍️ Tidak ada pilihan yang lebih baik. Pilih yang paling “kamu”.</div>
         {/if}
         {#key s.qIndex}
-          <AnswerInput {question} bind:answer />
+          <AnswerInput {question} bind:answer guess={guessing} />
         {/key}
       {:else if s.phase === 'answering'}
         <div class="spacer"></div>
         <div class="center">
-          <p class="hand big">🔒 Jawabanmu terkunci</p>
+          <p class="hand big">🔒 {guessing ? 'Tebakanmu terkunci' : 'Jawabanmu terkunci'}</p>
           <p class="muted">Menunggu yang lain…</p>
         </div>
         <div class="members center-row">
@@ -248,5 +257,6 @@
   .small { min-height: 42px; font-size: .95rem; }
   .small-note { font-size: .85rem; }
   .meta { align-items: center; }
+  .guess-label { margin: 0; font-size: 1.3rem; color: var(--gold); font-weight: 400; }
   .away { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 </style>

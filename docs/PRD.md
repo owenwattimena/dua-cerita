@@ -212,12 +212,12 @@ Kanal: `room:<kode>`. Presence membawa `{ id, name, joinedAt }`. `joinedAt` disi
 
 | Event broadcast | Pengirim | Isi |
 |---|---|---|
-| `intent` | pemain → host | satu `GameEvent`: `lock`, `unlock`, `star`, `next`, `remove`, `end` |
-| `state` | host → semua | `{ rev, session }` snapshot sesi lengkap (`session = null` berarti lobi) |
+| `intent` | pemain → host | `{ playerId, events: [{ seq, e }] }`: aksi bernomor urut (`lock`, `unlock`, `star`, `next`, `remove`, `end`) yang belum dikonfirmasi |
+| `state` | host → semua | `{ rev, session, acks }` snapshot sesi lengkap (`session = null` berarti lobi); `acks` = nomor aksi terakhir per pemain yang sudah diproses |
 | `hello` | pemain yang baru tersambung | minta host menyiarkan `state` |
 
 - **Satu reducer, satu pemutus**: hanya host yang menjalankan reducer untuk semua pemain, lalu menyiarkan snapshot dengan `rev` yang naik. Pemain menerima snapshot yang `rev`-nya lebih tinggi. Tidak perlu menggabungkan state, sehingga tidak ada konflik.
-- **Pengiriman andal**: pemain langsung menerapkan aksinya di HP sendiri (terasa cepat), menyimpannya sebagai *pending*, dan mengirim ulang tiap 2 detik sampai snapshot dari host memuatnya. Reducer idempoten, jadi kiriman ganda aman. Host juga menyiarkan `state` tiap 2 detik.
+- **Pengiriman andal**: pemain langsung menerapkan aksinya di HP sendiri (terasa cepat) dan menyimpannya sebagai *pending* bernomor urut. Host memproses tiap aksi tepat sekali sesuai urutan dan mencatat nomornya di `acks`. Pemain mengirim ulang *pending* tiap 2 detik sampai `acks` memuatnya, dan menerapkan ulang *pending* di atas setiap snapshot yang diterima, sehingga layar tidak sesaat mundur. Host juga menyiarkan `state` tiap 2 detik; host pengganti mewarisi `acks` dari snapshot.
 - **Pulih dari putus koneksi**: snapshot disimpan di `dc:active:<kode>`. Saat ada yang datang/pergi, setiap HP yang memegang snapshot ikut menyiarkannya dan yang `rev`-nya tertinggi menang, sehingga host yang kembali setelah terputus tidak memakai sesi basi.
 - **Pemain terputus**: pemain lain melihat "X terputus" dengan tombol "Lanjut tanpa X" (event `remove`). Kurang dari 2 pemain tersisa = sesi selesai.
 - **Jawaban tersembunyi**: snapshot memuat isi jawaban, tetapi UI baru menampilkannya setelah semua pemain mengunci. (Model kepercayaan: para pemain saling percaya.)

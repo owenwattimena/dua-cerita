@@ -2,7 +2,7 @@ import { createClient, type RealtimeChannel, type SupabaseClient } from '@supaba
 import { getQuestion, QUESTIONS } from './content';
 import { createSession, isGroup, MAX_PLAYERS, MIN_PLAYERS, reduce } from './engine/engine';
 import { pickQuestions } from './engine/pack';
-import type { GameEvent, PackConfig, Session } from './engine/types';
+import type { GameEvent, GameKind, PackConfig, Session } from './engine/types';
 import { newId, storage } from './storage';
 
 /**
@@ -10,7 +10,9 @@ import { newId, storage } from './storage';
  *
  * Host menjadi sumber kebenaran: HP lain mengirim aksi (`intent`) ke host,
  * host menjalankan reducer lalu menyiarkan snapshot sesi (`state`) dengan nomor `rev`.
- * Aksi yang belum terlihat di snapshot dikirim ulang tiap 2 detik.
+ * Tiap aksi bernomor urut; host mencatat nomor terakhir yang sudah diproses per pemain (`acks`)
+ * dan menyiarkannya. Aksi yang belum tercatat dikirim ulang tiap 2 detik, dan diterapkan ulang
+ * di atas snapshot yang diterima supaya layar tidak sesaat mundur.
  * Host = pemain hadir yang paling awal bergabung; kalau host keluar, pemain berikutnya
  * melanjutkan dari snapshot terakhir yang ia punya.
  */
@@ -29,7 +31,10 @@ export const normalizeCode = (raw: string) => {
 };
 
 export type Member = { id: string; name: string; joinedAt: string };
-type Snapshot = { rev: number; session: Session | null };
+/** `acks`: nomor urut aksi terakhir tiap pemain yang sudah diproses host. */
+type Snapshot = { rev: number; session: Session | null; acks?: Record<string, number> };
+type Pending = { seq: number; e: GameEvent };
+type IntentBatch = { playerId: string; events: Pending[] };
 type Status = 'idle' | 'connecting' | 'online' | 'offline' | 'full' | 'error';
 
 export const room = $state<{
@@ -43,7 +48,11 @@ export const room = $state<{
 
 let client: SupabaseClient | null = null;
 let channel: RealtimeChannel | null = null;
-let pending: GameEvent[] = [];
+/** Aksi HP ini yang belum dikonfirmasi host, urut nomor. */
+let pending: Pending[] = [];
+let lastSeq = 0;
+/** Dipegang host (dan ikut di snapshot, supaya host pengganti mewarisinya). */
+let acks: Record<string, number> = {};
 let timer: ReturnType<typeof setInterval> | null = null;
 let connectTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -82,7 +91,7 @@ export function joinRoom(code: string, name: string) {
   channel
     .on('presence', { event: 'sync' }, onPresence)
     .on('broadcast', { event: 'state' }, ({ payload }) => onState(payload as Snapshot))
-    .on('broadcast', { event: 'intent' }, ({ payload }) => isHost() && apply(payload as GameEvent))
+    .on('broadcast', { event: 'intent' }, ({ payload }) => isHost() && applyBatch(payload as IntentBatch))
     .on('broadcast', { event: 'hello' }, () => isHost() && broadcastState())
     .subscribe(async (status) => {
       if (status === 'SUBSCRIBED') {
@@ -111,6 +120,7 @@ export function leaveRoom() {
   channel = null;
   if (ch) void client?.removeChannel(ch);
   pending = [];
+  acks = {};
   Object.assign(room, { code: null, me: null, status: 'idle', members: [], session: null, rev: 0 });
 }
 
@@ -145,9 +155,15 @@ function onState(snap: Snapshot) {
   if (!newer) return;
   if (!snap.session && room.session && room.session.phase !== 'done') return; // abaikan host baru yang belum punya sesi
   room.rev = snap.rev;
+  if (snap.acks) acks = snap.acks;
   // Host kembali ke lobi: yang masih melihat ringkasan tetap di ringkasan sampai memilih sendiri.
   if (!snap.session && room.session?.phase === 'done') return;
-  setSession(snap.session);
+  if (!snap.session) return setSession(null);
+  // Snapshot host bisa belum memuat aksi kita yang masih di jalan: terapkan ulang di atasnya,
+  // supaya layar tidak sesaat mundur (mis. formulir jawaban muncul lagi setelah dikunci).
+  const done = acks[room.me?.id ?? ''] ?? 0;
+  pending = pending.filter((p) => p.seq > done);
+  setSession(pending.reduce((acc, p) => reduce(acc, p.e, getQuestion), snap.session));
 }
 
 function setSession(s: Session | null) {
@@ -158,79 +174,84 @@ function setSession(s: Session | null) {
   if (s.phase === 'done' && before?.phase !== 'done') {
     storage.markSeen(s.questionIds.filter((_, i) => s.rounds[i].match));
   }
-  pending = pending.filter((e) => !satisfied(e, s));
 }
 
 function broadcastState() {
-  channel?.send({ type: 'broadcast', event: 'state', payload: { rev: room.rev, session: $state.snapshot(room.session) } });
+  channel?.send({
+    type: 'broadcast',
+    event: 'state',
+    payload: { rev: room.rev, session: $state.snapshot(room.session), acks: { ...acks } },
+  });
 }
 
-/** Host: jalankan reducer dan siarkan hasilnya. */
-function apply(e: GameEvent) {
-  if (!room.session) return;
+/** Host: jalankan reducer. Mengembalikan true bila sesi berubah. */
+function apply(e: GameEvent): boolean {
+  if (!room.session) return false;
   const next = reduce($state.snapshot(room.session) as Session, e, getQuestion);
-  if (JSON.stringify(next) === JSON.stringify(room.session)) {
-    broadcastState(); // tidak berubah, tapi pengirim mungkin ketinggalan snapshot
-    return;
-  }
+  if (JSON.stringify(next) === JSON.stringify(room.session)) return false;
   room.rev++;
   setSession(next);
+  return true;
+}
+
+/** Host: terapkan aksi seorang pemain sesuai urutan, masing-masing tepat sekali. */
+function applyBatch(batch: IntentBatch) {
+  if (!batch?.playerId || !Array.isArray(batch.events)) return;
+  for (const { seq, e } of [...batch.events].sort((a, b) => a.seq - b.seq)) {
+    if (seq <= (acks[batch.playerId] ?? 0)) continue;
+    apply(e);
+    acks[batch.playerId] = seq;
+  }
+  room.rev++; // acks berubah atau pengirim ketinggalan: selalu siarkan snapshot terbaru
   broadcastState();
+}
+
+function sendPending() {
+  if (!room.me || !pending.length) return;
+  channel?.send({ type: 'broadcast', event: 'intent', payload: { playerId: room.me.id, events: pending } satisfies IntentBatch });
 }
 
 /** Kirim aksi pemain ini: host langsung menerapkan, yang lain lewat host. */
 export function send(e: GameEvent) {
   if (!room.session) return;
-  if (isHost()) return apply(e);
+  if (isHost()) {
+    if (apply(e)) broadcastState();
+    return;
+  }
   // Tampilkan langsung di HP sendiri supaya terasa cepat; host tetap yang memutuskan.
   setSession(reduce($state.snapshot(room.session) as Session, e, getQuestion));
-  pending.push(e);
-  channel?.send({ type: 'broadcast', event: 'intent', payload: e });
-}
-
-/** Apakah snapshot sudah memuat aksi ini? */
-function satisfied(e: GameEvent, s: Session): boolean {
-  if (s.phase === 'done') return true;
-  if ('qIndex' in e && e.qIndex !== s.qIndex) return true;
-  const r = s.rounds[s.qIndex];
-  switch (e.type) {
-    case 'lock':
-      return !!r.answers[e.playerId];
-    case 'unlock':
-      return !r.answers[e.playerId] || s.phase !== 'answering';
-    case 'star':
-      return r.starredBy.includes(e.playerId) === e.starred;
-    case 'next':
-      return r.nextBy.includes(e.playerId) || s.phase !== 'reveal';
-    case 'remove':
-      return !s.players.some((p) => p.id === e.playerId);
-    case 'end':
-      return false;
-  }
+  lastSeq = Math.max(Date.now(), lastSeq + 1); // naik terus, juga setelah muat ulang
+  pending.push({ seq: lastSeq, e });
+  sendPending();
 }
 
 function tick() {
   if (!channel || room.status !== 'online') return;
   if (isHost()) {
-    // Host baru (migrasi) melanjutkan sesi; detak supaya HP yang tersambung ulang ikut.
+    // Baru jadi host (migrasi) dengan aksi sendiri yang belum terkirim: terapkan sendiri.
+    if (pending.length && room.me) applyBatch({ playerId: room.me.id, events: pending.splice(0) });
+    // Host baru melanjutkan sesi; detak supaya HP yang tersambung ulang ikut.
     broadcastState();
     return;
   }
-  for (const e of pending) channel.send({ type: 'broadcast', event: 'intent', payload: e });
-  if (pending.length) channel.send({ type: 'broadcast', event: 'hello', payload: {} });
+  sendPending();
 }
 
 /** Host memulai sesi dengan semua yang ada di lobi. */
-export function startRoomSession(config: PackConfig) {
+export function startRoomSession(config: PackConfig, kind: GameKind = 'cerita') {
   if (!isHost() || !room.code) return;
   const members = room.members.slice(0, MAX_PLAYERS);
   if (members.length < MIN_PLAYERS) return;
-  const questionIds = pickQuestions(QUESTIONS, config, storage.seen(), Math.random, { group: isGroup(members.length) });
+  const questionIds = pickQuestions(QUESTIONS, config, storage.seen(), Math.random, {
+    group: isGroup(members.length),
+    guess: kind === 'tebak',
+  });
   room.rev++;
   setSession(
     createSession({
       id: newId(),
       mode: 'realtime',
+      game: kind,
       roomCode: room.code,
       players: members.map((m) => ({ id: m.id, name: m.name })),
       config: { ...config, count: questionIds.length },
