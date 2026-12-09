@@ -1,0 +1,520 @@
+[
+  {
+    "id": "spi-0-01",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Tempat yang paling membuatmu tenang…",
+    "options": [
+      "Alam terbuka",
+      "Ruangan yang hening"
+    ],
+    "followUp": "Ada tempat khusus yang selalu kamu datangi untuk menenangkan diri?"
+  },
+  {
+    "id": "spi-0-02",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Pagi harimu biasanya dimulai dengan…",
+    "options": [
+      "Momen tenang sejenak dulu",
+      "Langsung bergerak"
+    ],
+    "followUp": "Apa yang membuat pagimu terasa “benar”?"
+  },
+  {
+    "id": "spi-0-03",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Merayakan hari besar atau tradisi, kamu lebih suka suasana…",
+    "options": [
+      "Ramai dan meriah",
+      "Khidmat dan tenang"
+    ],
+    "followUp": "Hari besar mana yang paling kamu nantikan setiap tahun?"
+  },
+  {
+    "id": "spi-0-04",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Musik yang paling menenangkan buatmu…",
+    "options": [
+      "Yang liriknya bermakna",
+      "Instrumental, tanpa lirik"
+    ],
+    "followUp": "Lagu apa yang selalu berhasil menenangkanmu?"
+  },
+  {
+    "id": "spi-0-05",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Hal yang paling sering membuatmu kagum?",
+    "options": [
+      "Langit malam berbintang",
+      "Laut atau gunung",
+      "Kebaikan orang asing",
+      "Tawa anak kecil",
+      "Musik"
+    ],
+    "followUp": "Kapan terakhir kali kamu merasa kagum seperti itu?"
+  },
+  {
+    "id": "spi-0-06",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Hal kecil apa yang kamu syukuri hari ini?",
+    "options": [
+      "Kesehatan",
+      "Orang-orang di sekitarku",
+      "Makanan",
+      "Waktu untuk istirahat",
+      "Belum sempat memikirkan"
+    ],
+    "followUp": "Kenapa hal itu terasa berarti hari ini?"
+  },
+  {
+    "id": "spi-0-07",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Waktu favoritmu untuk merenung?",
+    "options": [
+      "Pagi hari",
+      "Di perjalanan",
+      "Sebelum tidur",
+      "Saat sendirian di alam"
+    ],
+    "followUp": "Biasanya kamu merenungkan apa?"
+  },
+  {
+    "id": "spi-0-08",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa sering kamu merasa bersyukur dalam sehari?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Jarang sempat",
+      "maxLabel": "Sering sekali"
+    },
+    "followUp": "Apa yang paling sering kamu syukuri?"
+  },
+  {
+    "id": "spi-0-09",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa suka kamu dengan suasana hening?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Bikin gelisah",
+      "maxLabel": "Sangat suka"
+    },
+    "followUp": "Apa yang biasanya muncul di pikiranmu saat hening?"
+  },
+  {
+    "id": "spi-0-10",
+    "dimension": "spiritual",
+    "level": 0,
+    "type": "open",
+    "prompt": "Kutipan, ayat, atau kalimat bijak apa yang paling melekat di ingatanmu?",
+    "followUp": "Kapan kalimat itu pertama kali terasa berarti buatmu?"
+  },
+  {
+    "id": "spi-1-01",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Keyakinan atau nilai hidup, buatmu, lebih…",
+    "options": [
+      "Urusan pribadi",
+      "Dijalani bersama komunitas"
+    ],
+    "followUp": "Bagaimana kamu menjalaninya sehari-hari?"
+  },
+  {
+    "id": "spi-1-02",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Saat menghadapi masalah besar, kamu lebih dulu…",
+    "options": [
+      "Berdoa atau merenung",
+      "Langsung bertindak"
+    ],
+    "followUp": "Masalah apa yang pernah kamu hadapi dengan cara itu?"
+  },
+  {
+    "id": "spi-1-03",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Saat berbuat baik, kamu lebih suka…",
+    "options": [
+      "Diam-diam saja",
+      "Terlihat, supaya menular"
+    ],
+    "followUp": "Kebaikan kecil apa yang pernah kamu terima dan masih kamu ingat?"
+  },
+  {
+    "id": "spi-1-04",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Pertanyaan besar seperti “untuk apa kita hidup?”…",
+    "options": [
+      "Sering kupikirkan",
+      "Jarang kupikirkan"
+    ],
+    "followUp": "Pertanyaan besar apa yang paling sering mampir di kepalamu?"
+  },
+  {
+    "id": "spi-1-05",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Seberapa besar peran keyakinan atau agama dalam hidupmu sehari-hari?",
+    "options": [
+      "Pusat hidupku",
+      "Penting, tapi tidak setiap saat",
+      "Sedang mencari",
+      "Tidak terlalu berperan"
+    ],
+    "sensitive": true,
+    "followUp": "Apakah perannya pernah berubah seiring waktu?"
+  },
+  {
+    "id": "spi-1-06",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Kebiasaan reflektif atau spiritual yang kamu jalani?",
+    "options": [
+      "Ibadah rutin",
+      "Berdoa secara pribadi",
+      "Meditasi atau refleksi",
+      "Membaca kitab atau buku yang bermakna",
+      "Belum punya"
+    ],
+    "followUp": "Sejak kapan kebiasaan itu kamu jalani?"
+  },
+  {
+    "id": "spi-1-07",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Nilai hidup yang paling kamu pegang?",
+    "options": [
+      "Kejujuran",
+      "Kasih",
+      "Keadilan",
+      "Kesederhanaan",
+      "Rasa syukur"
+    ],
+    "followUp": "Siapa yang mengajarkan nilai itu kepadamu?"
+  },
+  {
+    "id": "spi-1-08",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa besar keyakinanmu memengaruhi keputusan sehari-hari?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Hampir tidak",
+      "maxLabel": "Sangat besar"
+    },
+    "followUp": "Keputusan apa yang paling dipengaruhi keyakinanmu?"
+  },
+  {
+    "id": "spi-1-09",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu membicarakan iman atau keyakinan dengan orang yang baru dikenal?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Canggung",
+      "maxLabel": "Nyaman"
+    },
+    "followUp": "Apa yang membuat obrolan seperti ini terasa aman?"
+  },
+  {
+    "id": "spi-1-10",
+    "dimension": "spiritual",
+    "level": 1,
+    "type": "open",
+    "prompt": "Momen apa yang membuatmu merasa ada sesuatu yang lebih besar dari dirimu?",
+    "followUp": "Apa yang berubah dalam dirimu setelah momen itu?"
+  },
+  {
+    "id": "spi-2-01",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Saat keyakinanmu sedang goyah, kamu cenderung…",
+    "options": [
+      "Bercerita ke orang lain",
+      "Bergumul sendiri"
+    ],
+    "sensitive": true,
+    "followUp": "Apa yang biasanya membantumu menemukan pijakan lagi?"
+  },
+  {
+    "id": "spi-2-02",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Peran komunitas ibadah atau spiritual dalam hidupmu?",
+    "options": [
+      "Sangat aktif",
+      "Sesekali hadir",
+      "Lebih personal, tanpa komunitas",
+      "Belum menemukan yang cocok"
+    ],
+    "followUp": "Apa yang kamu dapatkan, atau cari, dari sebuah komunitas?"
+  },
+  {
+    "id": "spi-2-03",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Beribadah atau berkegiatan spiritual bersama orang terdekat, menurutmu…",
+    "options": [
+      "Penting dilakukan bersama",
+      "Sesekali bersama",
+      "Masing-masing saja",
+      "Belum terpikir"
+    ],
+    "followUp": "Kegiatan seperti apa yang ingin kamu jalani bersama?"
+  },
+  {
+    "id": "spi-2-04",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Saat mengalami kehilangan atau ketidakadilan, kamu mencari makna lewat…",
+    "options": [
+      "Doa atau iman",
+      "Orang-orang terdekat",
+      "Refleksi pribadi",
+      "Menerima, tanpa mencari makna"
+    ],
+    "sensitive": true,
+    "followUp": "Pengalaman apa yang paling menguji caramu memaknai hidup?"
+  },
+  {
+    "id": "spi-2-05",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa penting orang terdekatmu memiliki keyakinan yang sama denganmu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak harus sama",
+      "maxLabel": "Sangat penting"
+    },
+    "sensitive": true,
+    "followUp": "Apa yang membuat hal ini penting, atau tidak terlalu penting, buatmu?"
+  },
+  {
+    "id": "spi-2-06",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa terbuka kamu mempelajari keyakinan yang berbeda dari keyakinanmu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kurang tertarik",
+      "maxLabel": "Sangat terbuka"
+    },
+    "followUp": "Apa yang pernah kamu pelajari dari keyakinan lain?"
+  },
+  {
+    "id": "spi-2-07",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Orang terdekatmu mengajakmu ke kegiatan ibadah atau komunitasnya. Kamu…",
+    "options": [
+      "Ikut dengan senang hati",
+      "Ikut, untuk menghargai",
+      "Bertanya dulu seperti apa kegiatannya",
+      "Menolak dengan halus"
+    ],
+    "allowText": true,
+    "followUp": "Kalau kamu yang mengajak, respons apa yang kamu harapkan?"
+  },
+  {
+    "id": "spi-2-08",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kalian berbeda pandangan soal seberapa ketat menjalankan praktik keyakinan. Kamu…",
+    "options": [
+      "Berbicara dan saling memahami alasannya",
+      "Menyesuaikan diri",
+      "Masing-masing dengan caranya",
+      "Meminta pandangan tokoh yang dipercaya"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Praktik apa yang paling penting buatmu untuk tetap dijalankan?"
+  },
+  {
+    "id": "spi-2-09",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "open",
+    "prompt": "Pengalaman apa yang paling membentuk keyakinan atau pandangan hidupmu sekarang?",
+    "sensitive": true,
+    "followUp": "Siapa yang berperan dalam pengalaman itu?"
+  },
+  {
+    "id": "spi-2-10",
+    "dimension": "spiritual",
+    "level": 2,
+    "type": "open",
+    "prompt": "Doa atau harapan apa yang paling sering kamu ucapkan, untuk dirimu atau orang lain?",
+    "followUp": "Sejak kapan harapan itu kamu bawa?"
+  },
+  {
+    "id": "spi-3-01",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Kelak, soal keyakinan anak, kamu cenderung…",
+    "options": [
+      "Mengarahkan sejak kecil",
+      "Mengenalkan, lalu membiarkan anak memilih"
+    ],
+    "sensitive": true,
+    "followUp": "Bagaimana kamu sendiri dikenalkan pada keyakinan waktu kecil?"
+  },
+  {
+    "id": "spi-3-02",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kalau keyakinan dua orang berbeda, yang paling mungkin kamu lakukan…",
+    "options": [
+      "Menjalani dengan saling menghormati",
+      "Salah satu menyesuaikan",
+      "Mencari bimbingan dari orang yang dipercaya",
+      "Sulit untuk melanjutkan"
+    ],
+    "sensitive": true,
+    "followUp": "Apa yang paling kamu khawatirkan, atau harapkan, dari perbedaan itu?"
+  },
+  {
+    "id": "spi-3-03",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa besar peran keyakinan dalam rumah tangga yang ingin kamu bangun?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Urusan pribadi masing-masing",
+      "maxLabel": "Fondasi utama"
+    },
+    "followUp": "Seperti apa wujudnya dalam keseharian?"
+  },
+  {
+    "id": "spi-3-04",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa siap kamu menghormati kebiasaan keyakinan keluarga orang terdekat, walau berbeda?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Masih sulit",
+      "maxLabel": "Sangat siap"
+    },
+    "followUp": "Kebiasaan apa yang mungkin paling menantang buatmu?"
+  },
+  {
+    "id": "spi-3-05",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Salah satu dari kalian mengalami perubahan besar dalam keyakinan: menjadi jauh lebih taat, atau justru menjauh. Kamu…",
+    "options": [
+      "Menghormati prosesnya",
+      "Membicarakan dampaknya bagi hubungan",
+      "Merasa khawatir",
+      "Ikut mendalami bersama"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Bagaimana keyakinanmu sendiri berubah dalam lima tahun terakhir?"
+  },
+  {
+    "id": "spi-3-06",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Keluarga besar berharap kalian menjalankan tradisi keagamaan tertentu yang tidak terlalu kalian pegang. Kamu…",
+    "options": [
+      "Menjalankannya untuk menghormati",
+      "Menyampaikan pandangan dengan sopan",
+      "Berkompromi sebagian",
+      "Mengikuti apa yang kalian yakini benar"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Tradisi apa yang ingin tetap kamu jaga, walau tidak semua orang memahaminya?"
+  },
+  {
+    "id": "spi-3-07",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Masa sulit yang panjang, seperti sakit atau kehilangan, menguji keyakinanmu. Yang paling kamu butuhkan dari orang terdekat…",
+    "options": [
+      "Ditemani berdoa atau merenung",
+      "Didengarkan tanpa diceramahi",
+      "Diberi ruang untuk bergumul",
+      "Diingatkan bahwa masih ada harapan"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Pernah melewati masa seperti itu? Apa yang paling menolong?"
+  },
+  {
+    "id": "spi-3-08",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa makna hidup buatmu saat ini?",
+    "followUp": "Apakah maknanya berbeda dibanding lima tahun lalu?"
+  },
+  {
+    "id": "spi-3-09",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "open",
+    "prompt": "Bagaimana kamu ingin keyakinan atau nilai hidupmu terlihat dalam caramu menyayangi orang lain?",
+    "followUp": "Siapa yang sudah mencontohkannya untukmu?"
+  },
+  {
+    "id": "spi-3-10",
+    "dimension": "spiritual",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa yang bisa kalian lakukan bersama supaya sama-sama bertumbuh, dalam iman atau nilai hidup?",
+    "followUp": "Satu kebiasaan kecil apa yang bisa dimulai minggu ini?"
+  }
+]
