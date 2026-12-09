@@ -1,0 +1,511 @@
+[
+  {
+    "id": "cmt-0-01",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Kalau langganan aplikasi atau gym, kamu…",
+    "options": [
+      "Dipakai rutin",
+      "Sering lupa sudah berlangganan"
+    ],
+    "followUp": "Langganan apa yang paling berguna buatmu?"
+  },
+  {
+    "id": "cmt-0-02",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Nonton serial, kamu tipe…",
+    "options": [
+      "Tamatkan satu dulu, baru ganti",
+      "Nonton beberapa sekaligus"
+    ],
+    "followUp": "Serial apa yang terakhir kamu tamatkan?"
+  },
+  {
+    "id": "cmt-0-03",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Soal tempat makan, kamu…",
+    "options": [
+      "Setia di satu langganan",
+      "Selalu coba tempat baru"
+    ],
+    "followUp": "Tempat makan mana yang paling lama jadi langgananmu?"
+  },
+  {
+    "id": "cmt-0-04",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Soal hobi, kamu…",
+    "options": [
+      "Tekun di satu hobi bertahun-tahun",
+      "Suka gonta-ganti hobi"
+    ],
+    "followUp": "Hobi apa yang paling lama kamu tekuni?"
+  },
+  {
+    "id": "cmt-0-05",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Janji kecil yang paling sering kamu langgar?",
+    "options": [
+      "“Nanti aku telepon balik”",
+      "“Besok mulai olahraga”",
+      "“Lima menit lagi”",
+      "“Ini belanja yang terakhir”"
+    ],
+    "followUp": "Kenapa janji itu yang paling sulit ditepati? 😄"
+  },
+  {
+    "id": "cmt-0-06",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Barang paling lama yang masih kamu simpan atau pakai?",
+    "options": [
+      "Baju atau kaus",
+      "Tas atau dompet",
+      "HP atau barang elektronik",
+      "Hadiah dari seseorang"
+    ],
+    "followUp": "Ada cerita di balik barang itu?"
+  },
+  {
+    "id": "cmt-0-07",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Pertemanan terlamamu dimulai sejak…",
+    "options": [
+      "SD",
+      "SMP atau SMA",
+      "Kuliah",
+      "Tempat kerja"
+    ],
+    "followUp": "Apa yang membuat pertemanan itu bertahan?"
+  },
+  {
+    "id": "cmt-0-08",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa setia kamu pada merek favoritmu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Gampang pindah",
+      "maxLabel": "Setia selamanya"
+    },
+    "followUp": "Merek apa yang tidak akan kamu ganti?"
+  },
+  {
+    "id": "cmt-0-09",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa konsisten kamu menjalankan rencana harian?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Rencana tinggal rencana",
+      "maxLabel": "Selalu dijalankan"
+    },
+    "followUp": "Rencana apa yang paling sering berhasil kamu jalankan?"
+  },
+  {
+    "id": "cmt-0-10",
+    "dimension": "commitment",
+    "level": 0,
+    "type": "open",
+    "prompt": "Kebiasaan apa yang sudah paling lama kamu jalani?",
+    "followUp": "Apa yang membuatmu tetap konsisten?"
+  },
+  {
+    "id": "cmt-1-01",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau ada janji yang mungkin tidak bisa ditepati, kamu…",
+    "options": [
+      "Bilang jujur sejak awal",
+      "Mengusahakan sampai detik terakhir"
+    ],
+    "followUp": "Pernah ada janji yang akhirnya tidak bisa kamu tepati? Bagaimana kamu menghadapinya?"
+  },
+  {
+    "id": "cmt-1-02",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Dalam pertemanan, kamu lebih memilih…",
+    "options": [
+      "Sedikit teman, tapi dekat",
+      "Banyak teman, dari berbagai lingkaran"
+    ],
+    "followUp": "Siapa teman yang paling mengenalmu?"
+  },
+  {
+    "id": "cmt-1-03",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Hari spesial, seperti ulang tahun, sebaiknya…",
+    "options": [
+      "Dirayakan dengan meriah",
+      "Sederhana, asal diingat"
+    ],
+    "followUp": "Perayaan sederhana apa yang paling membekas buatmu?"
+  },
+  {
+    "id": "cmt-1-04",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kepercayaan itu…",
+    "options": [
+      "Diberikan sejak awal",
+      "Dibangun pelan-pelan"
+    ],
+    "followUp": "Apa yang membuatmu mulai percaya pada seseorang?"
+  },
+  {
+    "id": "cmt-1-05",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Arti setia buatmu?",
+    "options": [
+      "Tidak berpaling",
+      "Selalu ada saat sulit",
+      "Jujur sepenuhnya",
+      "Menepati janji-janji kecil"
+    ],
+    "followUp": "Siapa yang paling mencontohkan arti setia dalam hidupmu?"
+  },
+  {
+    "id": "cmt-1-06",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Hal yang paling cepat merusak kepercayaanmu?",
+    "options": [
+      "Bohong kecil",
+      "Janji yang tidak ditepati",
+      "Membicarakan di belakang",
+      "Menyembunyikan sesuatu"
+    ],
+    "followUp": "Apakah kepercayaan yang rusak masih bisa diperbaiki, menurutmu?"
+  },
+  {
+    "id": "cmt-1-07",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Cara kamu menjaga pertemanan jarak jauh?",
+    "options": [
+      "Chat rutin",
+      "Telepon sesekali",
+      "Bertemu saat pulang",
+      "Dibiarkan mengalir"
+    ],
+    "followUp": "Siapa teman jauh yang paling kamu rindukan?"
+  },
+  {
+    "id": "cmt-1-08",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa mudah kamu percaya pada orang yang baru dikenal?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Butuh waktu lama",
+      "maxLabel": "Cepat percaya"
+    },
+    "followUp": "Pengalaman apa yang membentuk sikapmu itu?"
+  },
+  {
+    "id": "cmt-1-09",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa penting memegang kata-kata, walau untuk hal kecil?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak terlalu",
+      "maxLabel": "Sangat penting"
+    },
+    "followUp": "Janji kecil apa yang paling kamu jaga?"
+  },
+  {
+    "id": "cmt-1-10",
+    "dimension": "commitment",
+    "level": 1,
+    "type": "open",
+    "prompt": "Siapa orang yang paling bisa kamu andalkan, dan kenapa?",
+    "followUp": "Kapan terakhir kali dia membuktikannya?"
+  },
+  {
+    "id": "cmt-2-01",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Hubungan di media sosial sebaiknya…",
+    "options": [
+      "Ditunjukkan",
+      "Cukup kita yang tahu"
+    ],
+    "followUp": "Apa yang membuatmu nyaman atau tidak nyaman membagikannya?"
+  },
+  {
+    "id": "cmt-2-02",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Berteman dengan mantan setelah punya pasangan baru, menurutmu…",
+    "options": [
+      "Boleh berteman biasa",
+      "Boleh, tapi terbatas",
+      "Sebaiknya tidak",
+      "Tergantung ceritanya"
+    ],
+    "sensitive": true,
+    "followUp": "Apa yang membuatmu berpendapat begitu?"
+  },
+  {
+    "id": "cmt-2-03",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Soal HP dan privasi dalam hubungan…",
+    "options": [
+      "Saling tahu kata sandi",
+      "Boleh dilihat kalau meminta",
+      "Masing-masing punya privasi",
+      "Tidak perlu ada aturan"
+    ],
+    "followUp": "Privasi seperti apa yang penting buatmu?"
+  },
+  {
+    "id": "cmt-2-04",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Kapan kamu merasa sebuah hubungan sudah serius?",
+    "options": [
+      "Saat dikenalkan ke keluarga",
+      "Saat mulai bicara masa depan",
+      "Setelah melewati masa sulit bersama",
+      "Setelah waktu tertentu"
+    ],
+    "followUp": "Pernah merasa yakin terlalu cepat atau terlalu lambat?"
+  },
+  {
+    "id": "cmt-2-05",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu dengan hubungan jarak jauh?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sulit sekali",
+      "maxLabel": "Bisa dijalani"
+    },
+    "followUp": "Apa yang menurutmu paling sulit dari berjauhan?"
+  },
+  {
+    "id": "cmt-2-06",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa penting kamu tahu dengan siapa orang terdekatmu pergi?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak perlu tahu",
+      "maxLabel": "Penting untuk tahu"
+    },
+    "followUp": "Bagaimana cara memberi kabar yang tidak terasa seperti diawasi?"
+  },
+  {
+    "id": "cmt-2-07",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Teman dekat orang terdekatmu sering mengirim chat sampai larut malam. Kamu…",
+    "options": [
+      "Bertanya langsung dengan tenang",
+      "Menyampaikan rasa tidak nyaman",
+      "Percaya saja",
+      "Mengamati dulu"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Batasan pertemanan seperti apa yang terasa nyaman buatmu?"
+  },
+  {
+    "id": "cmt-2-08",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kamu lupa hari penting, misalnya hari jadi, dan orang terdekatmu kecewa. Kamu…",
+    "options": [
+      "Meminta maaf dan menebusnya",
+      "Menjelaskan alasannya",
+      "Merencanakan ulang dengan lebih baik",
+      "Memberinya waktu untuk tenang dulu"
+    ],
+    "allowText": true,
+    "followUp": "Hari penting apa yang paling ingin kamu ingat bersama?"
+  },
+  {
+    "id": "cmt-2-09",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "open",
+    "prompt": "Janji apa yang terasa sangat berarti ketika ditepati untukmu?",
+    "followUp": "Siapa yang menepatinya?"
+  },
+  {
+    "id": "cmt-2-10",
+    "dimension": "commitment",
+    "level": 2,
+    "type": "open",
+    "prompt": "Apa yang membuatmu yakin untuk berkomitmen pada seseorang?",
+    "followUp": "Tanda apa yang paling kamu perhatikan?"
+  },
+  {
+    "id": "cmt-3-01",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Saat hubungan sedang sangat sulit, kamu cenderung…",
+    "options": [
+      "Bertahan dan memperjuangkan",
+      "Jujur menilai apakah masih sehat untuk dilanjutkan"
+    ],
+    "sensitive": true,
+    "followUp": "Bagaimana kamu membedakan masa sulit yang bisa dilewati dari yang tidak sehat?"
+  },
+  {
+    "id": "cmt-3-02",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kapan waktu yang tepat untuk menikah, menurutmu?",
+    "options": [
+      "Saat sudah mapan",
+      "Saat sudah yakin satu sama lain",
+      "Saat mencapai usia tertentu",
+      "Saat keluarga merestui",
+      "Belum terpikir"
+    ],
+    "followUp": "Dari mana pandanganmu itu terbentuk?"
+  },
+  {
+    "id": "cmt-3-03",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa mungkin kamu memaafkan pengkhianatan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sulit sekali",
+      "maxLabel": "Bisa, dengan waktu"
+    },
+    "sensitive": true,
+    "followUp": "Apa yang dibutuhkan supaya maaf itu bisa diberikan?"
+  },
+  {
+    "id": "cmt-3-04",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa penting sebuah komitmen diresmikan, misalnya lewat pernikahan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Cukup dijalani",
+      "maxLabel": "Harus diresmikan"
+    },
+    "followUp": "Apa arti peresmian itu buatmu?"
+  },
+  {
+    "id": "cmt-3-05",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Setelah lama bersama, kamu sadar salah satu dari kalian sudah banyak berubah. Kamu…",
+    "options": [
+      "Mengenal kembali sosok barunya",
+      "Membicarakan apa yang berubah",
+      "Memberi waktu untuk menyesuaikan",
+      "Khawatir tentang masa depan"
+    ],
+    "allowText": true,
+    "followUp": "Bagian mana dari dirimu yang mungkin berubah dalam sepuluh tahun?"
+  },
+  {
+    "id": "cmt-3-06",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Salah satu dari kalian berbohong soal hal yang cukup besar, lalu mengaku sendiri. Kamu…",
+    "options": [
+      "Menghargai kejujurannya dan membicarakannya",
+      "Butuh waktu menjauh dulu",
+      "Meminta bukti perubahan",
+      "Memaafkan dan melanjutkan"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Apa yang membuat kejujuran terasa aman untuk diungkapkan?"
+  },
+  {
+    "id": "cmt-3-07",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Keluarga atau sahabatmu meragukan hubungan kalian. Kamu…",
+    "options": [
+      "Mendengarkan alasan mereka",
+      "Membela hubungan kalian",
+      "Memperkenalkan mereka lebih dekat",
+      "Meminta waktu untuk membuktikan"
+    ],
+    "allowText": true,
+    "followUp": "Pendapat siapa yang paling kamu dengarkan soal hubungan?"
+  },
+  {
+    "id": "cmt-3-08",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "open",
+    "prompt": "Komitmen buatmu itu perasaan, keputusan, atau keduanya? Kenapa?",
+    "followUp": "Pernah ada saat kamu tetap memilih, walau perasaan sedang naik-turun?"
+  },
+  {
+    "id": "cmt-3-09",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "open",
+    "prompt": "Hal apa yang tidak bisa ditawar dalam hubungan jangka panjang?",
+    "followUp": "Dari mana kamu belajar bahwa hal itu penting?"
+  },
+  {
+    "id": "cmt-3-10",
+    "dimension": "commitment",
+    "level": 3,
+    "type": "open",
+    "prompt": "Janji apa yang ingin kamu ucapkan dan pegang seumur hidup kepada orang yang kamu pilih?",
+    "followUp": "Apa yang akan membantumu menjaganya?"
+  }
+]
