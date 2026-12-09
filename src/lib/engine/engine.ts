@@ -2,17 +2,38 @@ import type {
   Answer, GameEvent, Match, PackConfig, Player, Question, QuestionLookup, Round, Session,
 } from './types';
 
-/** Membandingkan dua jawaban. Tidak pernah menghasilkan skor, hanya kategori netral. */
-export function compare(q: Question, a: Answer, b: Answer): Match {
-  if (a.kind === 'skipped' || b.kind === 'skipped') return 'skipped';
-  if (a.kind === 'text' || b.kind === 'text') return 'open';
-  if (a.kind === 'option' && b.kind === 'option') return a.index === b.index ? 'same' : 'different';
-  if (a.kind === 'scale' && b.kind === 'scale') {
-    const diff = Math.abs(a.value - b.value);
-    return diff === 0 ? 'same' : diff === 1 ? 'close' : 'different';
+export const MIN_PLAYERS = 2;
+export const MAX_PLAYERS = 8;
+export const isGroup = (playerCount: number) => playerCount >= 3;
+
+/**
+ * Membandingkan jawaban semua pemain. Tidak pernah menghasilkan skor, hanya kategori netral.
+ * - Jawaban yang dilewati tidak ikut dibandingkan; kurang dari 2 jawaban = "skipped".
+ *   (Untuk 2 pemain ini berarti: satu melewati = "skipped", sama seperti sebelumnya.)
+ * - Ada teks bebas = "open" (ditampilkan berdampingan).
+ * - Opsi: semua sama = "same"; grup dengan mayoritas (> separuh) sama = "close"; lainnya "different".
+ * - Skala: rentang 0 = "same", rentang 1 = "close", lebih = "different".
+ */
+export function compare(q: Question, answers: Answer[]): Match {
+  void q;
+  const given = answers.filter((a) => a.kind !== 'skipped');
+  if (given.length < 2) return 'skipped';
+  if (given.some((a) => a.kind === 'text')) return 'open';
+
+  if (given.every((a) => a.kind === 'option')) {
+    const counts = new Map<number, number>();
+    for (const a of given) counts.set(a.index, (counts.get(a.index) ?? 0) + 1);
+    const top = Math.max(...counts.values());
+    if (top === given.length) return 'same';
+    if (given.length >= 3 && top > given.length / 2) return 'close';
+    return 'different';
+  }
+  if (given.every((a) => a.kind === 'scale')) {
+    const values = given.map((a) => a.value);
+    const range = Math.max(...values) - Math.min(...values);
+    return range === 0 ? 'same' : range === 1 ? 'close' : 'different';
   }
   // Kombinasi tak terduga (mis. data rusak): tampilkan berdampingan saja.
-  void q;
   return 'open';
 }
 
@@ -24,7 +45,7 @@ export function createSession(init: {
   id: string;
   mode: Session['mode'];
   roomCode?: string;
-  players: [Player, Player];
+  players: Player[];
   config: PackConfig;
   questionIds: string[];
   at: string;
@@ -65,10 +86,9 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
       const round = s.rounds[s.qIndex];
       if (round.answers[e.playerId]) return s;
       const answers = { ...round.answers, [e.playerId]: e.answer };
-      const [a, b] = s.players.map((p) => answers[p.id]);
-      if (a && b) {
+      if (s.players.every((p) => answers[p.id])) {
         const q = lookup(s.questionIds[s.qIndex]);
-        const match = q ? compare(q, a, b) : 'open';
+        const match = q ? compare(q, s.players.map((p) => answers[p.id])) : 'open';
         return { ...withRound(s, s.qIndex, { ...round, answers, match }), phase: 'reveal' };
       }
       return withRound(s, s.qIndex, { ...round, answers });

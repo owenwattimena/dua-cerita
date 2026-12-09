@@ -466,7 +466,8 @@
       "Membicarakan prioritas bersama"
     ],
     "allowText": true,
-    "followUp": "Pengeluaran apa yang paling sulit kamu potong?"
+    "followUp": "Pengeluaran apa yang paling sulit kamu potong?",
+    "pairOnly": true
   },
   {
     "id": "fin-3-07",

@@ -369,8 +369,9 @@
       "Meminta pandangan tokoh yang dipercaya"
     ],
     "allowText": true,
+    "followUp": "Praktik apa yang paling penting buatmu untuk tetap dijalankan?",
     "sensitive": true,
-    "followUp": "Praktik apa yang paling penting buatmu untuk tetap dijalankan?"
+    "pairOnly": true
   },
   {
     "id": "spi-2-09",
@@ -458,8 +459,9 @@
       "Ikut mendalami bersama"
     ],
     "allowText": true,
+    "followUp": "Bagaimana keyakinanmu sendiri berubah dalam lima tahun terakhir?",
     "sensitive": true,
-    "followUp": "Bagaimana keyakinanmu sendiri berubah dalam lima tahun terakhir?"
+    "pairOnly": true
   },
   {
     "id": "spi-3-06",
@@ -474,8 +476,9 @@
       "Mengikuti apa yang kalian yakini benar"
     ],
     "allowText": true,
+    "followUp": "Tradisi apa yang ingin tetap kamu jaga, walau tidak semua orang memahaminya?",
     "sensitive": true,
-    "followUp": "Tradisi apa yang ingin tetap kamu jaga, walau tidak semua orang memahaminya?"
+    "pairOnly": true
   },
   {
     "id": "spi-3-07",

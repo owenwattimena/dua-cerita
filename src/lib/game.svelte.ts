@@ -1,5 +1,5 @@
 import { getQuestion, QUESTIONS } from './content';
-import { createSession, reduce } from './engine/engine';
+import { createSession, isGroup, reduce } from './engine/engine';
 import { pickQuestions } from './engine/pack';
 import type { GameEvent, PackConfig, Session } from './engine/types';
 import { newId, storage } from './storage';
@@ -10,16 +10,13 @@ import { newId, storage } from './storage';
  */
 export const game = $state<{ session: Session | null }>({ session: storage.loadActive() });
 
-export function startLocal(names: [string, string], config: PackConfig) {
-  const questionIds = pickQuestions(QUESTIONS, config, storage.seen());
+export function startLocal(names: string[], config: PackConfig) {
+  const questionIds = pickQuestions(QUESTIONS, config, storage.seen(), Math.random, { group: isGroup(names.length) });
   storage.setLocalNames(names);
   game.session = createSession({
     id: newId(),
     mode: 'local',
-    players: [
-      { id: 'p1', name: names[0] },
-      { id: 'p2', name: names[1] },
-    ],
+    players: names.map((name, i) => ({ id: `p${i + 1}`, name })),
     config: { ...config, count: questionIds.length },
     questionIds,
     at: new Date().toISOString(),

@@ -407,7 +407,8 @@
       "Menolak, demi tetap bersama",
       "Memilih karier yang paling menjanjikan"
     ],
-    "followUp": "Seberapa jauh kamu bersedia berpindah demi karier?"
+    "followUp": "Seberapa jauh kamu bersedia berpindah demi karier?",
+    "pairOnly": true
   },
   {
     "id": "car-3-03",
@@ -450,8 +451,9 @@
       "Memberi waktu untuk beristirahat"
     ],
     "allowText": true,
+    "followUp": "Pengalaman sulit apa soal pekerjaan yang pernah kamu lalui?",
     "sensitive": true,
-    "followUp": "Pengalaman sulit apa soal pekerjaan yang pernah kamu lalui?"
+    "pairOnly": true
   },
   {
     "id": "car-3-06",
@@ -466,7 +468,8 @@
       "Membiarkan, tiap orang punya waktunya"
     ],
     "allowText": true,
-    "followUp": "Perasaan apa yang mungkin muncul dalam situasi itu, dan bagaimana sebaiknya dibicarakan?"
+    "followUp": "Perasaan apa yang mungkin muncul dalam situasi itu, dan bagaimana sebaiknya dibicarakan?",
+    "pairOnly": true
   },
   {
     "id": "car-3-07",

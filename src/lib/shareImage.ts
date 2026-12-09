@@ -1,4 +1,4 @@
-import { DIMENSION_INFO, LEVEL_INFO, MATCH_INFO } from './content';
+import { DIMENSION_INFO, MATCH_INFO, formatNames, levelLabel } from './content';
 import { summarize } from './engine/engine';
 import type { Match, Session } from './engine/types';
 
@@ -78,12 +78,17 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
 
   // Nama + paket
   ctx.fillStyle = C.text; ctx.font = `800 54px ${SANS}`;
-  ctx.fillText(`${s.players[0].name} & ${s.players[1].name}`, W / 2, 400);
+  const who = formatNames(s.players);
+  // Nama panjang (grup) dikecilkan supaya muat satu baris.
+  while (ctx.measureText(who).width > W - 160 && parseInt(ctx.font.split(' ')[1]) > 34) {
+    ctx.font = `800 ${parseInt(ctx.font.split(' ')[1]) - 4}px ${SANS}`;
+  }
+  ctx.fillText(who, W / 2, 400);
   ctx.fillStyle = C.muted; ctx.font = `600 32px ${SANS}`;
   const dims = s.config.dimensions.length > 3
     ? 'Campur'
     : s.config.dimensions.map((d) => DIMENSION_INFO[d].name).join(', ');
-  const levels = s.config.dimensions.includes('icebreaker') ? '' : ` · ${s.config.levels.map((l) => LEVEL_INFO[l].name).join(', ')}`;
+  const levels = levelLabel(s.config) ? ` · ${levelLabel(s.config)}` : '';
   ctx.fillText(`${dims}${levels} · ${sum.answered} pertanyaan`, W / 2, 455);
 
   // Kartu angka (sticky note)

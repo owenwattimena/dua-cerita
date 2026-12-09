@@ -1,7 +1,7 @@
 <script lang="ts">
   import ShareButton from '../components/ShareButton.svelte';
   import SummaryView from '../components/SummaryView.svelte';
-  import { DIMENSION_INFO, LEVEL_INFO, dimColor } from '../lib/content';
+  import { DIMENSION_INFO, dimColor, formatNames, levelLabel } from '../lib/content';
   import { go, router } from '../lib/router.svelte';
   import { storage } from '../lib/storage';
 
@@ -45,11 +45,11 @@
         {#each list as h, i}
           <button class="paper no-tape item" style="transform:rotate({[0, 0.6, -0.5][i % 3]}deg)" onclick={() => go('riwayat', h.id)}>
             <span class="row" style="justify-content:space-between">
-              <b>{h.players[0].name} &amp; {h.players[1].name}</b><small class="mono">{fmt(h.startedAt)}</small>
+              <b>{formatNames(h.players)}</b><small class="mono">{fmt(h.startedAt)}</small>
             </span>
             <span class="row chips">
               {#each h.config.dimensions as d}<span class="chip" style="--c:{dimColor(d)}">{DIMENSION_INFO[d].name}</span>{/each}
-              <span class="chip">{h.config.levels.map((l) => LEVEL_INFO[l].name).join(', ')} · {h.questionIds.length} tanya</span>
+              <span class="chip">{levelLabel(h.config) ? `${levelLabel(h.config)} · ` : ''}{h.questionIds.length} tanya</span>
             </span>
           </button>
         {/each}

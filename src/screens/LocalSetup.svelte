@@ -1,13 +1,22 @@
 <script lang="ts">
   import { AVAILABLE_DIMENSIONS, DIMENSION_INFO, HAS_ICEBREAKER, LEVEL_INFO, QUESTIONS, dimColor } from '../lib/content';
+  import { MAX_PLAYERS, MIN_PLAYERS, isGroup } from '../lib/engine/engine';
   import type { Dimension, Level } from '../lib/engine/types';
   import { go } from '../lib/router.svelte';
   import { startLocal } from '../lib/game.svelte';
   import { storage } from '../lib/storage';
 
   const saved = storage.localNames();
-  let name1 = $state(saved[0]);
-  let name2 = $state(saved[1]);
+  let names = $state<string[]>(Array.from({ length: Math.max(MIN_PLAYERS, saved.length) }, (_, i) => saved[i] ?? ''));
+  /** Pilihan cepat 2/3/4; "custom" membuka tombol − / + sampai MAX_PLAYERS. */
+  let custom = $state(saved.length > 4);
+  const players = $derived(names.length);
+  const group = $derived(isGroup(players));
+
+  function setPlayers(n: number) {
+    n = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, n));
+    names = Array.from({ length: n }, (_, i) => names[i] ?? '');
+  }
   let dim = $state<Dimension | 'mix'>(HAS_ICEBREAKER ? 'icebreaker' : (AVAILABLE_DIMENSIONS[0] ?? 'mix'));
   let level = $state<Level>(0);
   let count = $state(10);
@@ -16,11 +25,23 @@
   const isIce = $derived(dim === 'icebreaker');
   /** Pemanasan hanya punya Level 1. */
   const levels = $derived<Level[]>(isIce ? [1] : [level]);
-  const available = $derived(QUESTIONS.filter((q) => dimensions.includes(q.dimension) && levels.includes(q.level)).length);
-  const ready = $derived(name1.trim() && name2.trim() && available > 0);
+  const available = $derived(
+    QUESTIONS.filter(
+      (q) =>
+        dimensions.includes(q.dimension) &&
+        levels.includes(q.level) &&
+        !(group && (q.pairOnly || q.dimension === 'intimacy')),
+    ).length,
+  );
+  const ready = $derived(names.every((n) => n.trim()) && available > 0);
+
+  // Keintiman khusus berdua: kalau grup, pindahkan pilihan.
+  $effect(() => {
+    if (group && dim === 'intimacy') dim = 'mix';
+  });
 
   function start() {
-    startLocal([name1.trim(), name2.trim()], { dimensions, levels, count });
+    startLocal(names.map((n) => n.trim()), { dimensions, levels, count });
     go('main');
   }
 </script>
@@ -32,12 +53,32 @@
       <span class="title">Main di satu HP</span><span style="width:40px"></span>
     </div>
 
-    <div class="paper names">
-      <label class="label" for="n1">Pemain pertama</label>
-      <input id="n1" class="input" bind:value={name1} maxlength="20" autocomplete="off" placeholder="Nama" />
-      <label class="label" for="n2">Pemain kedua</label>
-      <input id="n2" class="input" bind:value={name2} maxlength="20" autocomplete="off" placeholder="Nama" />
+    <div>
+      <p class="label wall">Berapa orang yang main?</p>
+      <div class="row players" role="radiogroup" aria-label="Jumlah pemain">
+        {#each [2, 3, 4] as n}
+          <button class="chip" role="radio" aria-checked={!custom && players === n} style="--c:{!custom && players === n ? 'var(--gold)' : 'var(--paper-2)'}" onclick={() => { custom = false; setPlayers(n); }}>{n}</button>
+        {/each}
+        <button class="chip" role="radio" aria-checked={custom} style="--c:{custom ? 'var(--gold)' : 'var(--paper-2)'}" onclick={() => { custom = true; if (players < 5) setPlayers(5); }}>Lainnya</button>
+        {#if custom}
+          <span class="stepper">
+            <button class="chip" aria-label="Kurangi pemain" disabled={players <= MIN_PLAYERS} onclick={() => setPlayers(players - 1)}>−</button>
+            <b aria-live="polite">{players}</b>
+            <button class="chip" aria-label="Tambah pemain" disabled={players >= MAX_PLAYERS} onclick={() => setPlayers(players + 1)}>+</button>
+          </span>
+        {/if}
+      </div>
     </div>
+
+    <div class="paper names">
+      {#each names as _, i}
+        <label class="label" for="n{i}">Pemain {i + 1}</label>
+        <input id="n{i}" class="input" bind:value={names[i]} maxlength="20" autocomplete="off" placeholder="Nama" />
+      {/each}
+    </div>
+    {#if group}
+      <div class="toast-soft">👨‍👩‍👧 Mode grup: pertanyaan khusus pasangan dan dimensi Keintiman tidak dipakai.</div>
+    {/if}
 
     <p class="hand ask">Mau ngobrol soal apa?</p>
     <div class="notes" role="radiogroup" aria-label="Paket">
@@ -47,8 +88,9 @@
         </button>
       {/if}
       {#each AVAILABLE_DIMENSIONS as d, i}
-        <button class="note pick" role="radio" aria-checked={dim === d} style="--c:{dimColor(d)};--tilt:{i % 2 ? 1 : -1.5}deg" onclick={() => (dim = d)}>
-          <b>{DIMENSION_INFO[d].name}</b><small>{DIMENSION_INFO[d].emoji} {DIMENSION_INFO[d].hint}</small>
+        {@const locked = group && d === 'intimacy'}
+        <button class="note pick" class:locked role="radio" aria-checked={dim === d} disabled={locked} style="--c:{dimColor(d)};--tilt:{i % 2 ? 1 : -1.5}deg" onclick={() => (dim = d)}>
+          <b>{locked ? '🔒 ' : ''}{DIMENSION_INFO[d].name}</b><small>{locked ? 'khusus berdua' : `${DIMENSION_INFO[d].emoji} ${DIMENSION_INFO[d].hint}`}</small>
         </button>
       {/each}
       {#if AVAILABLE_DIMENSIONS.length > 1}
@@ -108,5 +150,10 @@
   .wall { color: var(--muted); }
   .lvl { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 6px; font-size: .9rem; }
   .count { align-items: center; justify-content: space-between; }
-  .chip { border: 0; cursor: pointer; font-size: .9rem; }
+  .chip { border: 0; cursor: pointer; font-size: .9rem; min-width: 40px; justify-content: center; min-height: 36px; }
+  .chip:disabled { opacity: .4; cursor: default; }
+  .players { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stepper { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; }
+  .stepper b { font: 700 1.2rem var(--mono); min-width: 1.5ch; text-align: center; }
+  .locked { opacity: .5; cursor: not-allowed; filter: grayscale(.4); }
 </style>

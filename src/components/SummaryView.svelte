@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DIMENSION_INFO, LEVEL_INFO, MATCH_INFO, answerText, dimColor, getQuestion } from '../lib/content';
+  import { DIMENSION_INFO, MATCH_INFO, answerText, dimColor, formatNames, getQuestion, levelLabel } from '../lib/content';
   import { revealedRounds, summarize } from '../lib/engine/engine';
   import type { Match, Session } from '../lib/engine/types';
   import { headlineFor } from '../lib/shareImage';
@@ -27,8 +27,8 @@
 <div class="center">
   <h2 class="hand title">{sum.answered ? 'Malam yang seru!' : 'Sesi selesai'}</h2>
   <p class="muted sub">
-    {s.players[0].name} &amp; {s.players[1].name} · {s.config.dimensions.map((d) => DIMENSION_INFO[d].name).join(', ')} ·
-    {s.config.levels.map((l) => LEVEL_INFO[l].name).join(', ')} · {date}
+    {formatNames(s.players)} · {s.config.dimensions.map((d) => DIMENSION_INFO[d].name).join(', ')} ·
+    {levelLabel(s.config) ? `${levelLabel(s.config)} · ` : ''}{date}
   </p>
 </div>
 

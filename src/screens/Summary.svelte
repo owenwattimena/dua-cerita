@@ -31,7 +31,7 @@
       <SummaryView {s} />
       <ShareButton {s} />
       {#if saved === 'ask'}
-        <div class="toast-soft">💾 Simpan sesi ini di HP ini? Jawaban {s.players[1].name} juga ikut tersimpan.</div>
+        <div class="toast-soft">💾 Simpan sesi ini di HP ini? {s.players.length > 2 ? 'Jawaban semua pemain' : `Jawaban ${s.players[1].name}`} juga ikut tersimpan.</div>
         <div class="row">
           <button class="btn btn-paper small" onclick={save}>Simpan</button>
           <button class="btn btn-ghost small" onclick={() => (saved = 'no')}>Jangan</button>

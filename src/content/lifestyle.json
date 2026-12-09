@@ -406,7 +406,8 @@
       "Sementara tinggal dengan keluarga",
       "Berpindah-pindah mengikuti pekerjaan"
     ],
-    "followUp": "Apa yang paling penting dari sebuah rumah buatmu?"
+    "followUp": "Apa yang paling penting dari sebuah rumah buatmu?",
+    "pairOnly": true
   },
   {
     "id": "lif-3-03",
@@ -449,7 +450,8 @@
       "Menentukan area masing-masing"
     ],
     "allowText": true,
-    "followUp": "Standar “rapi” buatmu itu seperti apa, konkretnya?"
+    "followUp": "Standar “rapi” buatmu itu seperti apa, konkretnya?",
+    "pairOnly": true
   },
   {
     "id": "lif-3-06",
@@ -464,7 +466,8 @@
       "Tetap, dan mencari ketenangan di kota sekarang"
     ],
     "allowText": true,
-    "followUp": "Kota atau tempat seperti apa yang kamu bayangkan untuk menetap?"
+    "followUp": "Kota atau tempat seperti apa yang kamu bayangkan untuk menetap?",
+    "pairOnly": true
   },
   {
     "id": "lif-3-07",
@@ -479,7 +482,8 @@
       "Menerimanya sebagai fase sementara"
     ],
     "allowText": true,
-    "followUp": "Waktu bersama seperti apa yang paling kamu hargai, walau singkat?"
+    "followUp": "Waktu bersama seperti apa yang paling kamu hargai, walau singkat?",
+    "pairOnly": true
   },
   {
     "id": "lif-3-08",

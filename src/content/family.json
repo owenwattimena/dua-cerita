@@ -410,7 +410,8 @@
       "Mencari kompromi",
       "Menunda keputusan"
     ],
-    "followUp": "Seberapa penting restu keluarga buatmu, dan kenapa?"
+    "followUp": "Seberapa penting restu keluarga buatmu, dan kenapa?",
+    "pairOnly": true
   },
   {
     "id": "fam-3-03",
@@ -454,8 +455,9 @@
       "Membicarakannya dengan seluruh keluarga dulu"
     ],
     "allowText": true,
+    "followUp": "Siapa di keluargamu yang biasanya mengambil peran merawat?",
     "sensitive": true,
-    "followUp": "Siapa di keluargamu yang biasanya mengambil peran merawat?"
+    "pairOnly": true
   },
   {
     "id": "fam-3-06",
@@ -470,7 +472,8 @@
       "Mengikuti jarak yang paling memungkinkan"
     ],
     "allowText": true,
-    "followUp": "Hari raya seperti apa yang ingin kamu bangun untuk keluargamu sendiri?"
+    "followUp": "Hari raya seperti apa yang ingin kamu bangun untuk keluargamu sendiri?",
+    "pairOnly": true
   },
   {
     "id": "fam-3-07",
@@ -485,7 +488,8 @@
       "Membiarkan, selama tidak berlebihan"
     ],
     "allowText": true,
-    "followUp": "Batasan apa yang menurutmu penting dengan keluarga besar?"
+    "followUp": "Batasan apa yang menurutmu penting dengan keluarga besar?",
+    "pairOnly": true
   },
   {
     "id": "fam-3-08",

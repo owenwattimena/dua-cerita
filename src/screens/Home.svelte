@@ -1,6 +1,7 @@
 <script lang="ts">
   import { go } from '../lib/router.svelte';
   import { game } from '../lib/game.svelte';
+  import { formatNames } from '../lib/content';
 </script>
 
 <main class="dc screen">
@@ -26,7 +27,7 @@
   <div class="desk stack">
     {#if game.session}
       <button class="btn btn-primary" onclick={() => go(game.session!.phase === 'done' ? 'ringkasan' : 'main')}>
-        ▶ Lanjutkan sesi {game.session.players[0].name} &amp; {game.session.players[1].name}
+        ▶ Lanjutkan sesi {formatNames(game.session.players)}
       </button>
     {/if}
     <button class="btn {game.session ? 'btn-paper' : 'btn-primary'}" onclick={() => go('dua-hp')}>📱📱 Main dari HP masing-masing</button>

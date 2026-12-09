@@ -48,8 +48,8 @@ export const storage = {
   me: () => read<Player | null>(KEY.me, null),
   setMe: (p: Player) => write(KEY.me, p),
 
-  localNames: () => read<[string, string]>(KEY.names, ['', '']),
-  setLocalNames: (n: [string, string]) => write(KEY.names, n),
+  localNames: () => read<string[]>(KEY.names, ['', '']),
+  setLocalNames: (n: string[]) => write(KEY.names, n),
 };
 
 export const newId = () =>

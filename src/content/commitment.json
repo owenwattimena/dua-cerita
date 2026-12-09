@@ -261,7 +261,8 @@
       "Ditunjukkan",
       "Cukup kita yang tahu"
     ],
-    "followUp": "Apa yang membuatmu nyaman atau tidak nyaman membagikannya?"
+    "followUp": "Apa yang membuatmu nyaman atau tidak nyaman membagikannya?",
+    "pairOnly": true
   },
   {
     "id": "cmt-2-02",
@@ -363,7 +364,8 @@
       "Memberinya waktu untuk tenang dulu"
     ],
     "allowText": true,
-    "followUp": "Hari penting apa yang paling ingin kamu ingat bersama?"
+    "followUp": "Hari penting apa yang paling ingin kamu ingat bersama?",
+    "pairOnly": true
   },
   {
     "id": "cmt-2-09",
@@ -451,7 +453,8 @@
       "Khawatir tentang masa depan"
     ],
     "allowText": true,
-    "followUp": "Bagian mana dari dirimu yang mungkin berubah dalam sepuluh tahun?"
+    "followUp": "Bagian mana dari dirimu yang mungkin berubah dalam sepuluh tahun?",
+    "pairOnly": true
   },
   {
     "id": "cmt-3-06",
@@ -466,8 +469,9 @@
       "Memaafkan dan melanjutkan"
     ],
     "allowText": true,
+    "followUp": "Apa yang membuat kejujuran terasa aman untuk diungkapkan?",
     "sensitive": true,
-    "followUp": "Apa yang membuat kejujuran terasa aman untuk diungkapkan?"
+    "pairOnly": true
   },
   {
     "id": "cmt-3-07",
@@ -482,7 +486,8 @@
       "Meminta waktu untuk membuktikan"
     ],
     "allowText": true,
-    "followUp": "Pendapat siapa yang paling kamu dengarkan soal hubungan?"
+    "followUp": "Pendapat siapa yang paling kamu dengarkan soal hubungan?",
+    "pairOnly": true
   },
   {
     "id": "cmt-3-08",

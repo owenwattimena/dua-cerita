@@ -35,7 +35,8 @@ export interface Session {
   id: string;
   mode: 'local' | 'realtime';
   roomCode?: string;
-  players: [Player, Player];
+  /** 2–8 pemain; 3+ = mode grup. */
+  players: Player[];
   config: PackConfig;
   questionIds: string[];
   rounds: Round[];

@@ -9,9 +9,14 @@ export function pickQuestions(
   config: PackConfig,
   seen: ReadonlySet<string>,
   rng: () => number = Math.random,
+  opts: { group?: boolean } = {},
 ): string[] {
   const eligible = pool.filter(
-    (q) => config.dimensions.includes(q.dimension) && config.levels.includes(q.level),
+    (q) =>
+      config.dimensions.includes(q.dimension) &&
+      config.levels.includes(q.level) &&
+      // Mode grup: tanpa Keintiman dan tanpa pertanyaan khusus pasangan.
+      !(opts.group && (q.pairOnly || q.dimension === 'intimacy')),
   );
   const shuffled = shuffle(eligible, rng);
   const fresh = shuffled.filter((q) => !seen.has(q.id));

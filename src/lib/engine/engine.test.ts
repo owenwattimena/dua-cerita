@@ -31,20 +31,32 @@ const next = (qIndex: number, playerId: string): GameEvent => ({ type: 'next', q
 
 describe('compare', () => {
   it('opsi sama / beda', () => {
-    expect(compare(Q['com-1-01'], opt(0), opt(0))).toBe('same');
-    expect(compare(Q['com-1-01'], opt(0), opt(1))).toBe('different');
+    expect(compare(Q['com-1-01'], [opt(0), opt(0)])).toBe('same');
+    expect(compare(Q['com-1-01'], [opt(0), opt(1)])).toBe('different');
   });
   it('skala: selisih 0 sama, 1 dekat, ≥2 beda', () => {
     const s = (value: number): Answer => ({ kind: 'scale', value });
-    expect(compare(Q['com-1-02'], s(3), s(3))).toBe('same');
-    expect(compare(Q['com-1-02'], s(3), s(4))).toBe('close');
-    expect(compare(Q['com-1-02'], s(1), s(3))).toBe('different');
+    expect(compare(Q['com-1-02'], [s(3), s(3)])).toBe('same');
+    expect(compare(Q['com-1-02'], [s(3), s(4)])).toBe('close');
+    expect(compare(Q['com-1-02'], [s(1), s(3)])).toBe('different');
   });
   it('dilewati menang atas segalanya', () => {
-    expect(compare(Q['com-1-01'], skip, opt(0))).toBe('skipped');
+    expect(compare(Q['com-1-01'], [skip, opt(0)])).toBe('skipped');
   });
   it('teks (termasuk skenario campuran opsi + teks) jadi open', () => {
-    expect(compare(Q['com-1-01'], { kind: 'text', text: 'x' }, opt(0))).toBe('open');
+    expect(compare(Q['com-1-01'], [{ kind: 'text', text: 'x' }, opt(0)])).toBe('open');
+  });
+
+  describe('grup (3+ pemain)', () => {
+    const c = (...a: Answer[]) => compare(Q['com-1-01'], a);
+    const sv = (value: number): Answer => ({ kind: 'scale', value });
+    it('semua sama = same', () => expect(c(opt(1), opt(1), opt(1), opt(1))).toBe('same'));
+    it('mayoritas sama = close', () => expect(c(opt(1), opt(1), opt(1), opt(0))).toBe('close'));
+    it('separuh-separuh bukan mayoritas = different', () => expect(c(opt(1), opt(1), opt(0), opt(0))).toBe('different'));
+    it('beragam = different', () => expect(c(opt(0), opt(1), opt(2))).toBe('different'));
+    it('yang melewati tidak membatalkan perbandingan', () => expect(c(opt(1), opt(1), skip)).toBe('same'));
+    it('hanya satu yang menjawab = skipped', () => expect(c(opt(1), skip, skip)).toBe('skipped'));
+    it('skala dalam rentang 1 = close', () => expect(compare(Q['com-1-02'], [sv(3), sv(4), sv(3)])).toBe('close'));
   });
 });
 
@@ -142,8 +154,39 @@ describe('pickQuestions', () => {
     const ids = pickQuestions(pool, { ...cfg, count: 3 }, seen);
     expect(ids.every((id) => !seen.has(id))).toBe(true);
   });
+  it('mode grup membuang pertanyaan pairOnly dan Keintiman', () => {
+    const mixed = [
+      q('com-1-01', 'open'),
+      q('com-1-02', 'open', { pairOnly: true }),
+      q('int-1-01', 'open', { dimension: 'intimacy' }),
+    ];
+    const conf = { dimensions: ['communication' as const, 'intimacy' as const], levels: [1 as const], count: 10 };
+    expect(pickQuestions(mixed, conf, new Set(), Math.random, { group: true })).toEqual(['com-1-01']);
+    expect(pickQuestions(mixed, conf, new Set()).length).toBe(3);
+  });
   it('menyaring level (termasuk Level 0)', () => {
     expect(pickQuestions(pool, { ...cfg, levels: [0] }, new Set())).toEqual([]);
     expect(pickQuestions(pool, { ...cfg, levels: [2] }, new Set())).toEqual([]);
+  });
+});
+
+describe('reduce dengan 4 pemain', () => {
+  const four = () =>
+    createSession({
+      id: 'g', mode: 'local',
+      players: ['a', 'b', 'c', 'd'].map((id) => ({ id, name: id })),
+      config: { dimensions: ['communication'], levels: [1], count: 1 },
+      questionIds: ['com-1-01'], at: AT,
+    });
+  it('diungkap hanya setelah semua mengunci, selesai setelah semua lanjut', () => {
+    let s = run(four(), lock(0, 'a', opt(0)), lock(0, 'b', opt(0)), lock(0, 'c', opt(0)));
+    expect(s.phase).toBe('answering');
+    s = run(s, lock(0, 'd', opt(1)));
+    expect(s.phase).toBe('reveal');
+    expect(s.rounds[0].match).toBe('close');
+    s = run(s, next(0, 'a'), next(0, 'b'), next(0, 'c'));
+    expect(s.phase).toBe('reveal');
+    s = run(s, next(0, 'd'));
+    expect(s.phase).toBe('done');
   });
 });

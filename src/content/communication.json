@@ -433,7 +433,8 @@
       "maxLabel": "Wajar saja"
     },
     "followUp": "Siapa saja yang menurutmu boleh tahu, dan soal apa?",
-    "sensitive": true
+    "sensitive": true,
+    "pairOnly": true
   },
   {
     "id": "com-3-05",
@@ -463,7 +464,8 @@
       "Tunda sebisanya sampai ada titik temu"
     ],
     "allowText": true,
-    "followUp": "Keputusan apa di masa depan yang menurutmu paling mungkin membuat kita berbeda pendapat?"
+    "followUp": "Keputusan apa di masa depan yang menurutmu paling mungkin membuat kita berbeda pendapat?",
+    "pairOnly": true
   },
   {
     "id": "com-3-07",

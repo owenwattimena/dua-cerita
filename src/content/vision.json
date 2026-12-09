@@ -453,7 +453,8 @@
       "Khawatir, butuh diyakinkan dulu"
     ],
     "allowText": true,
-    "followUp": "Perubahan besar apa yang mungkin suatu hari ingin kamu ambil?"
+    "followUp": "Perubahan besar apa yang mungkin suatu hari ingin kamu ambil?",
+    "pairOnly": true
   },
   {
     "id": "vis-3-06",
@@ -468,7 +469,8 @@
       "Mengejarnya sendiri tanpa membebani"
     ],
     "allowText": true,
-    "followUp": "Prioritas apa yang paling ingin kamu pastikan ada di rencana bersama?"
+    "followUp": "Prioritas apa yang paling ingin kamu pastikan ada di rencana bersama?",
+    "pairOnly": true
   },
   {
     "id": "vis-3-07",
@@ -483,7 +485,8 @@
       "Mencari dukungan orang terdekat"
     ],
     "allowText": true,
-    "followUp": "Bagaimana kamu biasanya bangkit setelah kecewa?"
+    "followUp": "Bagaimana kamu biasanya bangkit setelah kecewa?",
+    "pairOnly": true
   },
   {
     "id": "vis-3-08",
@@ -507,6 +510,7 @@
     "level": 3,
     "type": "open",
     "prompt": "Mimpi apa yang hanya mungkin terwujud kalau dikerjakan berdua?",
-    "followUp": "Apa langkah kecil pertama yang bisa kita lakukan untuk mimpi itu?"
+    "followUp": "Apa langkah kecil pertama yang bisa kita lakukan untuk mimpi itu?",
+    "pairOnly": true
   }
 ]

@@ -35,6 +35,18 @@ export const DIMENSION_INFO: Record<Dimension, { name: string; emoji: string; hi
 
 export const dimColor = (d: Dimension) => `var(--dim-${d})`;
 
+/** Warna catatan jawaban per pemain (sampai 8). */
+const PLAYER_COLORS = ['vision', 'emotional', 'commitment', 'family', 'career', 'communication', 'spiritual', 'lifestyle'];
+export const playerColor = (i: number) => `var(--dim-${PLAYER_COLORS[i % PLAYER_COLORS.length]})`;
+
+/** "Andi & Maria", "Andi, Maria & Budi", "Andi, Maria & 4 lainnya". */
+export function formatNames(players: { name: string }[]): string {
+  const n = players.map((p) => p.name);
+  if (n.length <= 2) return n.join(' & ');
+  if (n.length <= 4) return `${n.slice(0, -1).join(', ')} & ${n[n.length - 1]}`;
+  return `${n.slice(0, 2).join(', ')} & ${n.length - 2} lainnya`;
+}
+
 export const LEVEL_INFO: Record<Level, { name: string; hint: string }> = {
   0: { name: 'Kenalan', hint: 'sangat ringan, untuk yang baru kenal' },
   1: { name: 'Kenal', hint: 'ringan, untuk pemanasan' },
@@ -49,6 +61,17 @@ export const MATCH_INFO: Record<Match, { label: string; stamp: string }> = {
   open: { label: 'cerita', stamp: 'Dua cerita' },
   skipped: { label: 'dilewati', stamp: 'Dilewati' },
 };
+
+/** Teks cap di layar ungkap; grup memakai kata yang pas untuk banyak orang. */
+export function stampFor(match: Match, players: number): string {
+  if (players <= 2) return MATCH_INFO[match].stamp;
+  return { same: 'Kompak!', close: 'Hampir kompak', different: 'Beragam — menarik!', open: 'Banyak cerita', skipped: 'Dilewati' }[match];
+}
+
+/** "Kenal", atau kosong untuk Pemanasan yang tidak punya level. */
+export function levelLabel(config: { dimensions: Dimension[]; levels: Level[] }): string {
+  return config.dimensions.includes('icebreaker') ? '' : config.levels.map((l) => LEVEL_INFO[l].name).join(', ');
+}
 
 /** Teks jawaban untuk ditampilkan. */
 export function answerText(q: Question | undefined, a: Answer | undefined): string {

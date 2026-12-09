@@ -34,6 +34,8 @@ export const QuestionSchema = z
     allowText: z.boolean().optional(),
     followUp: text,
     sensitive: z.boolean().optional(),
+    /** Mengandaikan pemain adalah pasangan; tidak muncul di mode grup (3+ pemain). */
+    pairOnly: z.boolean().optional(),
   })
   .strict()
   .superRefine((q, ctx) => {

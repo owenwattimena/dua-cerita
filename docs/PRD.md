@@ -1,7 +1,7 @@
 # Dua Cerita — Product Requirement Document
 
 > *"Kenali Ceritanya, Pahami Orangnya."*
-> Versi dokumen: 0.4 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Pemanasan, v0.4: Level 0 Kenalan)
+> Versi dokumen: 0.5 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Pemanasan, v0.4: Level 0 Kenalan, v0.5: 2–8 pemain)
 
 ---
 
@@ -21,7 +21,7 @@ Aplikasi berjalan sebagai situs statis di GitHub Pages (`owenwattimena.github.io
 **Non-tujuan (versi 1)**
 - Akun pengguna, login, profil.
 - Menyimpan jawaban di server.
-- Lebih dari dua pemain, mode grup, atau chat di dalam aplikasi.
+- Chat di dalam aplikasi.
 - Monetisasi.
 
 **Anti-tujuan (dianggap gagal walaupun "berfungsi")**
@@ -47,6 +47,19 @@ Aplikasi berjalan sebagai situs statis di GitHub Pages (`owenwattimena.github.io
 | **Satu HP** | HP dioper bergantian dengan layar perantara "Berikan HP ke …". | Tidak (setelah aplikasi termuat) |
 
 Kedua mode memakai mesin permainan yang sama. Bedanya hanya di *transport* (lokal vs realtime).
+
+## 4a. Jumlah pemain (v0.5)
+- **2 pemain (bawaan)**, pilihan cepat 3 dan 4, atau "Lainnya" dengan tombol −/+ sampai **8 pemain**.
+- **Mode grup (3+ pemain)** ditujukan untuk teman dan keluarga:
+  - Dimensi **Keintiman dikunci** ("khusus berdua").
+  - Pertanyaan bertanda `pairOnly` (mengandaikan para pemain adalah pasangan, mis. "salah satu dari kalian", "rumah tangga kalian") tidak muncul. Pertanyaan pendapat umum tetap muncul.
+- **Perbandingan** (berlaku untuk 2 pemain juga, hasilnya sama seperti sebelumnya):
+  - Jawaban dilewati tidak ikut dibandingkan; kurang dari 2 jawaban = *dilewati*.
+  - Ada teks bebas = *cerita* (ditampilkan berdampingan).
+  - Opsi: semua sama = *sama*; grup dengan mayoritas (> separuh) sama = *dekat*; lainnya *beda*.
+  - Skala: rentang 0 = *sama*, rentang 1 = *dekat*, lebih = *beda*.
+- Cap di layar ungkap untuk grup: "Kompak!", "Hampir kompak", "Beragam — menarik!", "Banyak cerita".
+- Mode Dua HP (M4) dirancang sebagai **satu ruang, sampai 8 HP**.
 
 ## 5. Konten
 
@@ -214,7 +227,7 @@ Kanal: `room:<kode>`. Presence membawa `{ playerId, name, role: 'host'|'guest' }
 - **Pulih dari putus koneksi**: state sesi disimpan lokal per kode ruang. Saat tersambung ulang, klien mengirim `sync-request`; pemain lain membalas `sync-state`. Snapshot digabung (union jawaban per `qIndex`), bukan sekadar mengambil `qIndex` tertinggi, sehingga tidak ada jawaban yang hilang. Jika terjadi konflik, snapshot host yang dipakai.
 - **Kode ruang**: `DC-` + 4 karakter dari alfabet tanpa huruf/angka mirip (tanpa O/0/I/1), ±1 juta kombinasi. Saat membuat ruang, klien bergabung ke kanal dan memeriksa presence terlebih dahulu; jika sudah ada orang, kode diacak ulang. Ruang hanya ada selama ada yang terhubung; tidak ada data tersisa di server.
 - **Supabase tidak tersedia**: proyek Supabase gratis dapat dijeda bila tidak aktif (perlu diverifikasi apakah koneksi Realtime dihitung aktivitas). Aplikasi menampilkan pesan jelas "Mode Dua HP sedang tidak tersedia, coba Mode Satu HP". Opsional: GitHub Actions terjadwal untuk ping berkala.
-- **Batas**: maksimal 2 pemain per ruang; pemain ketiga melihat "Ruang sudah penuh".
+- **Batas**: maksimal 8 pemain per ruang (jumlah ditentukan host); pemain berikutnya melihat "Ruang sudah penuh".
 
 ## 10. Struktur data
 
@@ -235,6 +248,7 @@ interface Question {
   allowText?: boolean;        // scenario: boleh jawaban teks sendiri
   followUp: string;
   sensitive?: boolean;
+  pairOnly?: boolean;          // tidak dipakai di mode grup
 }
 
 type Answer =
@@ -251,7 +265,7 @@ interface Session {
   id: string;
   mode: 'local' | 'realtime';
   roomCode?: string;
-  players: [Player, Player];
+  players: Player[];           // 2–8
   config: { dimensions: Dimension[]; levels: Level[]; count: number };
   questionIds: string[];
   rounds: Array<{

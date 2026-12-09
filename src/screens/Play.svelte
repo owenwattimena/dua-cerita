@@ -1,7 +1,7 @@
 <script lang="ts">
   import AnswerInput from '../components/AnswerInput.svelte';
   import Progress from '../components/Progress.svelte';
-  import { DIMENSION_INFO, MATCH_INFO, answerText, dimColor, getQuestion } from '../lib/content';
+  import { DIMENSION_INFO, answerText, dimColor, getQuestion, playerColor, stampFor } from '../lib/content';
   import type { Answer } from '../lib/engine/types';
   import { dispatch, game } from '../lib/game.svelte';
   import { go } from '../lib/router.svelte';
@@ -12,6 +12,12 @@
   /** Pemain yang belum menjawab pertanyaan ini (mode satu HP: bergantian). */
   const turn = $derived(s && round ? s.players.find((p) => !round.answers[p.id]) : undefined);
   const first = $derived(s && round ? Object.keys(round.answers).length === 0 : false);
+  /** Pemain sebelumnya yang baru saja mengunci (untuk layar oper). */
+  const previous = $derived.by(() => {
+    if (!s || !turn) return undefined;
+    const i = s.players.findIndex((p) => p.id === turn.id);
+    return i > 0 ? s.players[i - 1] : undefined;
+  });
 
   /** Siapa yang sudah menyatakan "ini aku" di layar oper. */
   let readyFor = $state<string | null>(null);
@@ -67,10 +73,9 @@
           <h2 class="hand big">Giliran {turn.name}</h2>
           <p class="muted">Yang lain, jangan diintip dulu ya 🙈</p>
         {:else}
-          {@const other = s.players.find((p) => p.id !== turn.id)!}
-          <p class="hand sub">Jawaban {other.name} sudah disimpan rapat.</p>
+          <p class="hand sub">Jawaban {previous?.name ?? 'sebelumnya'} sudah disimpan rapat.</p>
           <h2 class="hand big">Berikan HP ke {turn.name}</h2>
-          <p class="muted">{other.name}, jangan diintip ya 🙈</p>
+          <p class="muted">{s.players.length > 2 ? 'Yang lain' : previous?.name}, jangan diintip ya 🙈</p>
         {/if}
         <div class="spacer"></div>
       </div>
@@ -116,15 +121,15 @@
       <div class="screen-body">
         <div class="topbar"><button class="icon-btn" aria-label="Akhiri sesi" onclick={end}>✕</button><Progress {s} /></div>
         <p class="prompt-small">{question.prompt}</p>
-        <div class="reveal-pair">
+        <div class="reveal-pair" class:many={s.players.length > 2}>
           {#each s.players as p, i}
-            <div class="note answer-note" style="--c:{i ? 'var(--dim-emotional)' : 'var(--dim-vision)'};--tilt:{i ? 2 : -2}deg">
+            <div class="note answer-note" style="--c:{playerColor(i)};--tilt:{i % 2 ? 2 : -2}deg">
               <span class="who">{p.name}</span>
               <span class="what">{answerText(question, round.answers[p.id])}</span>
             </div>
           {/each}
         </div>
-        <div class="center"><span class="stamp {round.match === 'open' ? 'close' : round.match}">{MATCH_INFO[round.match].stamp}</span></div>
+        <div class="center"><span class="stamp {round.match === 'open' ? 'close' : round.match}">{stampFor(round.match, s.players.length)}</span></div>
         <div class="paper no-tape follow">
           <p class="hand coba">Coba bahas:</p>
           <p class="followup">{question.followUp}</p>
@@ -153,4 +158,6 @@
   .follow { padding: 14px 16px; }
   .coba { margin: 0 0 6px; color: var(--ink-soft); font-weight: 400; }
   .followup { margin: 0; }
+  .many .answer-note { min-height: 0; padding: 10px 12px 12px; }
+  .many .answer-note :global(.what) { font-size: .92rem; }
 </style>
