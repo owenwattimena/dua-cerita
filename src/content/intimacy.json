@@ -1,0 +1,511 @@
+[
+  {
+    "id": "int-0-01",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Hadiah yang lebih berkesan buatmu…",
+    "options": [
+      "Buatan tangan sendiri",
+      "Dibeli di toko"
+    ],
+    "followUp": "Hadiah buatan tangan apa yang pernah kamu buat atau terima?"
+  },
+  {
+    "id": "int-0-02",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Film cinta favoritmu biasanya…",
+    "options": [
+      "Komedi romantis",
+      "Drama yang mengharukan"
+    ],
+    "followUp": "Film cinta apa yang paling kamu ingat?"
+  },
+  {
+    "id": "int-0-03",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Lagu cinta favorit, lebih sering…",
+    "options": [
+      "Lagu lawas",
+      "Lagu baru"
+    ],
+    "followUp": "Lagu apa yang paling sering kamu nyanyikan diam-diam?"
+  },
+  {
+    "id": "int-0-04",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Ucapan ulang tahun yang paling menyentuh…",
+    "options": [
+      "Pesan panjang yang tulus",
+      "Telepon atau video call"
+    ],
+    "followUp": "Ucapan ulang tahun mana yang masih kamu ingat?"
+  },
+  {
+    "id": "int-0-05",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Bentuk perhatian dari keluarga atau teman yang paling bikin hangat?",
+    "options": [
+      "Dibuatkan makanan",
+      "Diantar atau dijemput",
+      "Ditanya “sudah makan?”",
+      "Dibawakan oleh-oleh"
+    ],
+    "followUp": "Siapa yang paling sering melakukannya untukmu?"
+  },
+  {
+    "id": "int-0-06",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Caramu menunjukkan sayang ke sahabat?",
+    "options": [
+      "Meledek",
+      "Mentraktir",
+      "Selalu datang saat dibutuhkan",
+      "Mengirim meme"
+    ],
+    "followUp": "Sahabatmu biasanya membalas dengan cara apa?"
+  },
+  {
+    "id": "int-0-07",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Panggilan kesayangan untukmu di rumah atau di antara teman?",
+    "options": [
+      "Nama kecil",
+      "Julukan lucu",
+      "Nama asli saja",
+      "Rahasia 😄"
+    ],
+    "followUp": "Ada cerita di balik panggilan itu?"
+  },
+  {
+    "id": "int-0-08",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa suka kamu dipeluk oleh keluarga atau sahabat?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kurang nyaman",
+      "maxLabel": "Suka sekali"
+    },
+    "followUp": "Siapa pemberi pelukan terbaik yang kamu kenal?"
+  },
+  {
+    "id": "int-0-09",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa romantis kamu, menurut dirimu sendiri?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kaku",
+      "maxLabel": "Puitis"
+    },
+    "followUp": "Hal romantis apa yang pernah kamu lakukan, walau untuk teman atau keluarga?"
+  },
+  {
+    "id": "int-0-10",
+    "dimension": "intimacy",
+    "level": 0,
+    "type": "open",
+    "prompt": "Lagu cinta apa yang menurutmu paling indah?",
+    "followUp": "Bagian lirik mana yang paling kamu suka?"
+  },
+  {
+    "id": "int-1-01",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kamu lebih merasa disayangi lewat…",
+    "options": [
+      "Kata-kata manis",
+      "Tindakan nyata"
+    ],
+    "followUp": "Kapan terakhir kali kamu merasakannya?"
+  },
+  {
+    "id": "int-1-02",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kencan ideal buatmu…",
+    "options": [
+      "Makan malam yang tenang berdua",
+      "Petualangan yang seru"
+    ],
+    "followUp": "Seperti apa kencan paling berkesan yang bisa kamu bayangkan?"
+  },
+  {
+    "id": "int-1-03",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Menunjukkan sayang di depan umum, seperti bergandengan tangan…",
+    "options": [
+      "Nyaman saja",
+      "Lebih suka di ruang pribadi"
+    ],
+    "followUp": "Apa yang membuatmu nyaman atau tidak nyaman?"
+  },
+  {
+    "id": "int-1-04",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau sedang rindu, kamu…",
+    "options": [
+      "Langsung bilang",
+      "Menunjukkannya lewat perhatian"
+    ],
+    "followUp": "Bagaimana orang biasanya tahu kamu sedang rindu?"
+  },
+  {
+    "id": "int-1-05",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Bahasa kasih utamamu?",
+    "options": [
+      "Kata-kata yang menguatkan",
+      "Waktu berkualitas",
+      "Hadiah",
+      "Bantuan dan tindakan",
+      "Sentuhan, seperti pelukan atau genggaman"
+    ],
+    "followUp": "Bagaimana kamu biasanya menunjukkan bahasa kasih itu ke orang lain?"
+  },
+  {
+    "id": "int-1-06",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Panggilan sayang favoritmu?",
+    "options": [
+      "“Sayang”",
+      "Nama asli",
+      "Nama lucu buatan berdua",
+      "Tidak suka panggilan sayang"
+    ],
+    "followUp": "Panggilan apa yang justru bikin kamu geli?"
+  },
+  {
+    "id": "int-1-07",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Kejutan romantis yang paling kamu suka?",
+    "options": [
+      "Surat tulisan tangan",
+      "Makan malam yang disiapkan",
+      "Kado kecil tak terduga",
+      "Kunjungan mendadak"
+    ],
+    "followUp": "Kejutan apa yang ingin kamu berikan untuk seseorang suatu hari?"
+  },
+  {
+    "id": "int-1-08",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa penting momen romantis direncanakan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Spontan saja",
+      "maxLabel": "Harus direncanakan"
+    },
+    "followUp": "Momen spontan apa yang pernah terasa lebih romantis dari yang direncanakan?"
+  },
+  {
+    "id": "int-1-09",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa cepat kamu merasa dekat secara emosional dengan seseorang?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Butuh waktu lama",
+      "maxLabel": "Cepat sekali"
+    },
+    "followUp": "Apa yang biasanya membuatmu mulai merasa dekat?"
+  },
+  {
+    "id": "int-1-10",
+    "dimension": "intimacy",
+    "level": 1,
+    "type": "open",
+    "prompt": "Hal kecil apa yang bisa membuatmu merasa sangat disayangi?",
+    "followUp": "Kenapa hal kecil itu terasa besar buatmu?"
+  },
+  {
+    "id": "int-2-01",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Waktu berdua, kamu lebih suka…",
+    "options": [
+      "Mencoba kegiatan baru",
+      "Ritual yang sama dan nyaman"
+    ],
+    "followUp": "Kegiatan apa yang ingin kamu coba berdua?"
+  },
+  {
+    "id": "int-2-02",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Saat rindu tapi tidak bisa bertemu, kamu…",
+    "options": [
+      "Video call lama",
+      "Mengirim pesan suara",
+      "Mengirim sesuatu",
+      "Menahan sampai bertemu"
+    ],
+    "followUp": "Hal apa yang paling membuatmu merasa dekat walau berjauhan?"
+  },
+  {
+    "id": "int-2-03",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Soal batasan sentuhan fisik sebelum menikah, kamu…",
+    "options": [
+      "Bergandengan tangan pun nanti saja",
+      "Sebatas gandengan dan pelukan",
+      "Sesuai kesepakatan berdua",
+      "Mengikuti ajaran keyakinanku"
+    ],
+    "sensitive": true,
+    "followUp": "Apa yang membentuk pandanganmu soal ini?"
+  },
+  {
+    "id": "int-2-04",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Hal yang paling membuatmu merasa dekat secara emosional?",
+    "options": [
+      "Obrolan sampai larut malam",
+      "Saling berbagi rahasia",
+      "Tertawa bersama",
+      "Melewati masa sulit bersama"
+    ],
+    "followUp": "Kapan terakhir kali kamu merasakannya?"
+  },
+  {
+    "id": "int-2-05",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu menunjukkan sisi rapuhmu kepada orang terdekat?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Masih sulit",
+      "maxLabel": "Nyaman"
+    },
+    "followUp": "Apa yang membuatmu merasa aman untuk terlihat rapuh?"
+  },
+  {
+    "id": "int-2-06",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa penting waktu berdua tanpa HP?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak terlalu",
+      "maxLabel": "Sangat penting"
+    },
+    "followUp": "Kegiatan apa yang paling enak dilakukan tanpa HP?"
+  },
+  {
+    "id": "int-2-07",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Bahasa kasih kalian berbeda: kamu butuh kata-kata, dia menunjukkan lewat tindakan (atau sebaliknya). Kamu…",
+    "options": [
+      "Belajar membaca caranya",
+      "Menyampaikan kebutuhanku",
+      "Saling mengajari cara masing-masing",
+      "Diam-diam merasa kurang disayangi"
+    ],
+    "allowText": true,
+    "followUp": "Tindakan atau kata apa yang paling ingin kamu terima minggu ini?"
+  },
+  {
+    "id": "int-2-08",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Orang terdekatmu kurang nyaman bermesraan di depan umum, padahal kamu suka (atau sebaliknya). Kamu…",
+    "options": [
+      "Mengikuti yang paling tidak nyaman",
+      "Mencari jalan tengah",
+      "Membicarakan alasannya",
+      "Menyimpannya untuk ruang pribadi"
+    ],
+    "allowText": true,
+    "followUp": "Di mana batas yang terasa nyaman buatmu?"
+  },
+  {
+    "id": "int-2-09",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "open",
+    "prompt": "Kapan terakhir kali kamu merasa sangat dekat dengan seseorang secara emosional?",
+    "followUp": "Apa yang terjadi saat itu?"
+  },
+  {
+    "id": "int-2-10",
+    "dimension": "intimacy",
+    "level": 2,
+    "type": "open",
+    "prompt": "Kebiasaan manis apa yang ingin kamu jaga dalam sebuah hubungan?",
+    "followUp": "Dari mana kamu mendapat ide kebiasaan itu?"
+  },
+  {
+    "id": "int-3-01",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Setelah bertahun-tahun bersama, romantisme…",
+    "options": [
+      "Perlu terus diupayakan",
+      "Berubah jadi kenyamanan, dan itu cukup"
+    ],
+    "followUp": "Contoh pasangan lama siapa yang romantismenya kamu kagumi?"
+  },
+  {
+    "id": "int-3-02",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Cara menjaga kehangatan dalam hubungan yang panjang?",
+    "options": [
+      "Kencan rutin",
+      "Saling menulis pesan atau surat",
+      "Ritual kecil setiap hari",
+      "Liburan berdua secara berkala"
+    ],
+    "followUp": "Ritual apa yang ingin kalian mulai?"
+  },
+  {
+    "id": "int-3-03",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa penting kedekatan fisik, seperti pelukan dan sentuhan, dalam pernikahan bagimu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak terlalu",
+      "maxLabel": "Sangat penting"
+    },
+    "sensitive": true,
+    "followUp": "Bagaimana kamu ingin kebutuhan ini dibicarakan?"
+  },
+  {
+    "id": "int-3-04",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa terbuka kamu membicarakan kebutuhan keintiman dengan pasangan kelak?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sulit",
+      "maxLabel": "Sangat terbuka"
+    },
+    "sensitive": true,
+    "followUp": "Apa yang membuat topik ini terasa aman untuk dibicarakan?"
+  },
+  {
+    "id": "int-3-05",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Setelah sibuk dengan pekerjaan atau anak, waktu berdua hampir hilang. Kamu…",
+    "options": [
+      "Menjadwalkan kencan rutin",
+      "Meminta bantuan keluarga",
+      "Membuat ritual kecil setiap hari",
+      "Menerimanya sementara"
+    ],
+    "allowText": true,
+    "followUp": "Sekecil apa pun, waktu berdua seperti apa yang paling berarti?"
+  },
+  {
+    "id": "int-3-06",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Salah satu dari kalian merasa kurang disayangi akhir-akhir ini, padahal yang lain merasa sudah berusaha. Kamu…",
+    "options": [
+      "Duduk dan membicarakan cara masing-masing merasa disayangi",
+      "Meminta contoh yang konkret",
+      "Mencoba hal baru",
+      "Mencari bantuan konselor"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Apa yang paling membuatmu merasa disayangi, secara konkret?"
+  },
+  {
+    "id": "int-3-07",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Masa sulit, seperti sakit atau stres panjang, membuat salah satu dari kalian tidak bisa menunjukkan sayang seperti biasa. Kamu…",
+    "options": [
+      "Memahami dan bersabar",
+      "Tetap menunjukkan sayang tanpa menuntut",
+      "Membicarakan kebutuhan masing-masing",
+      "Mencari dukungan dari orang lain juga"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Kalau kamu yang sedang di masa itu, apa yang kamu harapkan?"
+  },
+  {
+    "id": "int-3-08",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "open",
+    "prompt": "Seperti apa rasanya dicintai dengan baik, menurutmu?",
+    "followUp": "Siapa yang pernah membuatmu merasakannya?"
+  },
+  {
+    "id": "int-3-09",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa yang ingin tetap kalian lakukan berdua, bahkan saat sudah tua nanti?",
+    "followUp": "Bisakah dimulai dari sekarang?"
+  },
+  {
+    "id": "int-3-10",
+    "dimension": "intimacy",
+    "level": 3,
+    "type": "open",
+    "prompt": "Hal apa yang paling ingin kamu syukuri dari orang yang kamu sayangi saat ini?",
+    "followUp": "Sudahkah kamu mengatakannya langsung kepadanya?"
+  }
+]

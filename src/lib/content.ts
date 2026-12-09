@@ -12,7 +12,12 @@ const present = new Set(QUESTIONS.map((q) => q.dimension));
 /** Paket Pemanasan tersedia? (ditampilkan paling atas, terpisah) */
 export const HAS_ICEBREAKER = present.has('icebreaker');
 /** Dimensi utama yang sudah punya konten (tanpa Pemanasan). */
-export const AVAILABLE_DIMENSIONS = [...present].filter((d) => d !== 'icebreaker');
+/** Urutan tampil: dari yang paling ringan ke yang paling pribadi. */
+const DISPLAY_ORDER: Dimension[] = [
+  'communication', 'lifestyle', 'vision', 'family', 'emotional',
+  'career', 'commitment', 'financial', 'spiritual', 'intimacy',
+];
+export const AVAILABLE_DIMENSIONS = DISPLAY_ORDER.filter((d) => present.has(d));
 
 export const DIMENSION_INFO: Record<Dimension, { name: string; emoji: string; hint: string }> = {
   icebreaker: { name: 'Pemanasan', emoji: '👋', hint: 'ringan, untuk yang baru kenal' },
