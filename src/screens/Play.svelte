@@ -10,14 +10,20 @@
   const s = $derived(game.session);
   const question = $derived(s ? getQuestion(s.questionIds[s.qIndex]) : undefined);
   const round = $derived(s?.rounds[s.qIndex]);
+  const tebak = $derived(s?.game === 'tebak');
+  /** Tebak Aku: tokoh pertanyaan ini. */
+  const target = $derived(tebak && s && round?.target ? s.players.find((p) => p.id === round.target) : undefined);
+  /** Urutan oper: di Tebak Aku tokoh menjawab dulu, lalu para penebak. */
+  const order = $derived(s ? (target ? [target, ...s.players.filter((p) => p.id !== target.id)] : s.players) : []);
   /** Pemain yang belum menjawab pertanyaan ini (mode satu HP: bergantian). */
-  const turn = $derived(s && round ? s.players.find((p) => !round.answers[p.id]) : undefined);
+  const turn = $derived(round ? order.find((p) => !round.answers[p.id]) : undefined);
+  const guessing = $derived(!!target && !!turn && turn.id !== target.id);
   const first = $derived(s && round ? Object.keys(round.answers).length === 0 : false);
   /** Pemain sebelumnya yang baru saja mengunci (untuk layar oper). */
   const previous = $derived.by(() => {
     if (!s || !turn) return undefined;
-    const i = s.players.findIndex((p) => p.id === turn.id);
-    return i > 0 ? s.players[i - 1] : undefined;
+    const i = order.findIndex((p) => p.id === turn.id);
+    return i > 0 ? order[i - 1] : undefined;
   });
 
   /** Siapa yang sudah menyatakan "ini aku" di layar oper. */
@@ -72,10 +78,12 @@
         {#if first}
           <p class="hand sub">Pertanyaan {s.qIndex + 1}</p>
           <h2 class="hand big">Giliran {turn.name}</h2>
+          {#if target}<p class="hand sub">🔮 Jawab tentang dirimu, nanti yang lain menebak.</p>{/if}
           <p class="muted">Yang lain, jangan diintip dulu ya 🙈</p>
         {:else}
           <p class="hand sub">Jawaban {previous?.name ?? 'sebelumnya'} sudah disimpan rapat.</p>
           <h2 class="hand big">Berikan HP ke {turn.name}</h2>
+          {#if guessing && target}<p class="hand sub">🔮 Giliranmu menebak jawaban {target.name}.</p>{/if}
           <p class="muted">{s.players.length > 2 ? 'Yang lain' : previous?.name}, jangan diintip ya 🙈</p>
         {/if}
         <div class="spacer"></div>
@@ -92,6 +100,9 @@
           <button class="icon-btn" aria-label="Akhiri sesi" onclick={end}>✕</button>
           <Progress {s} />
         </div>
+        {#if guessing && target}
+          <p class="hand guess-label">🔮 Tebak jawaban {target.name}:</p>
+        {/if}
         {#if question.sensitive}
           <div class="toast-soft">🌙 Pertanyaan ini cukup pribadi. Boleh dilewati, ya.</div>
         {/if}
@@ -104,11 +115,11 @@
           </div>
           <p class="q-prompt">{question.prompt}</p>
         </div>
-        {#if question.type === 'wyr'}
+        {#if question.type === 'wyr' && !guessing}
           <div class="toast-soft">✍️ Tidak ada pilihan yang lebih baik. Pilih yang paling “kamu”.</div>
         {/if}
         {#key `${s.qIndex}-${turn.id}`}
-          <AnswerInput {question} bind:answer />
+          <AnswerInput {question} bind:answer guess={guessing} />
         {/key}
       </div>
       <div class="desk row">
@@ -141,5 +152,6 @@
   .sub { font-size: 1.2rem; margin: 8px 0 0; color: var(--gold); font-weight: 400; }
   .big { font-size: 2.3rem; margin: 4px 0; color: var(--paper); line-height: 1.15; }
   .meta { align-items: center; }
+  .guess-label { margin: 0; font-size: 1.3rem; color: var(--gold); font-weight: 400; }
   .who { font-size: 1.1rem; color: var(--ink-soft); }
 </style>

@@ -1,19 +1,23 @@
 <script lang="ts">
   import { AVAILABLE_DIMENSIONS, DIMENSION_INFO, HAS_ICEBREAKER, LEVEL_INFO, QUESTIONS, dimColor } from '../lib/content';
-  import type { Dimension, Level, PackConfig } from '../lib/engine/types';
+  import type { Dimension, GameKind, Level, PackConfig } from '../lib/engine/types';
 
   /** Pemilih paket (dimensi, level, jumlah). Mengeluarkan config + jumlah pertanyaan tersedia. */
   let {
     group,
     config = $bindable(),
     available = $bindable(0),
-  }: { group: boolean; config?: PackConfig; available?: number } = $props();
+    game = $bindable<GameKind>('cerita'),
+    showGame = true,
+  }: { group: boolean; config?: PackConfig; available?: number; game?: GameKind; showGame?: boolean } = $props();
 
   let dim = $state<Dimension | 'mix'>(HAS_ICEBREAKER ? 'icebreaker' : (AVAILABLE_DIMENSIONS[0] ?? 'mix'));
   let level = $state<Level>(0);
   let count = $state(10);
 
-  const dimensions = $derived<Dimension[]>(dim === 'mix' ? AVAILABLE_DIMENSIONS : [dim]);
+  const dimensions = $derived<Dimension[]>(
+    dim === 'mix' ? AVAILABLE_DIMENSIONS.filter((d) => !(group && d === 'intimacy')) : [dim],
+  );
   const isIce = $derived(dim === 'icebreaker');
   /** Pemanasan hanya punya Level 1. */
   const levels = $derived<Level[]>(isIce ? [1] : [level]);
@@ -25,10 +29,26 @@
   $effect(() => {
     config = { dimensions, levels, count };
     available = QUESTIONS.filter(
-      (q) => dimensions.includes(q.dimension) && levels.includes(q.level) && !(group && (q.pairOnly || q.dimension === 'intimacy')),
+      (q) =>
+        dimensions.includes(q.dimension) &&
+        levels.includes(q.level) &&
+        !(group && (q.pairOnly || q.dimension === 'intimacy')) &&
+        !(game === 'tebak' && q.type === 'open'),
     ).length;
   });
 </script>
+
+{#if showGame}
+<p class="hand ask">Mau main apa?</p>
+<div class="notes" role="radiogroup" aria-label="Mode main">
+  <button class="note pick" role="radio" aria-checked={game === 'cerita'} style="--c:var(--paper);--tilt:-1deg" onclick={() => (game = 'cerita')}>
+    <b>💬 Dua Cerita</b><small>Semua menjawab, lalu dibandingkan.</small>
+  </button>
+  <button class="note pick" role="radio" aria-checked={game === 'tebak'} style="--c:var(--gold);--tilt:1deg" onclick={() => (game = 'tebak')}>
+    <b>🔮 Tebak Aku</b><small>Satu menjawab tentang dirinya, yang lain menebak.</small>
+  </button>
+</div>
+{/if}
 
 {#if group}
   <div class="toast-soft">👨‍👩‍👧 Mode grup: pertanyaan khusus pasangan dan dimensi Keintiman tidak dipakai.</div>

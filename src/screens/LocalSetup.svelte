@@ -1,7 +1,7 @@
 <script lang="ts">
   import PackPicker from '../components/PackPicker.svelte';
   import { MAX_PLAYERS, MIN_PLAYERS, isGroup } from '../lib/engine/engine';
-  import type { PackConfig } from '../lib/engine/types';
+  import type { GameKind, PackConfig } from '../lib/engine/types';
   import { go } from '../lib/router.svelte';
   import { startLocal } from '../lib/game.svelte';
   import { storage } from '../lib/storage';
@@ -19,10 +19,11 @@
   }
   let config = $state<PackConfig>();
   let available = $state(0);
+  let gameKind = $state<GameKind>('cerita');
   const ready = $derived(names.every((n) => n.trim()) && available > 0 && !!config);
 
   function start() {
-    if (config) startLocal(names.map((n) => n.trim()), config);
+    if (config) startLocal(names.map((n) => n.trim()), config, gameKind);
     go('main');
   }
 </script>
@@ -57,7 +58,7 @@
         <input id="n{i}" class="input" bind:value={names[i]} maxlength="20" autocomplete="off" placeholder="Nama" />
       {/each}
     </div>
-    <PackPicker {group} bind:config bind:available />
+    <PackPicker {group} bind:config bind:available bind:game={gameKind} />
   </div>
   <div class="desk">
     <button class="btn btn-primary" disabled={!ready} onclick={start}>Mulai</button>

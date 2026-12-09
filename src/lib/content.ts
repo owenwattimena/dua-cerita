@@ -1,5 +1,5 @@
 import type { Dimension, Level, Question } from '../content/schema';
-import type { Answer, Match } from './engine/types';
+import type { Answer, Guess, Match } from './engine/types';
 
 // Semua file konten dimuat. Dengan 300 pertanyaan ukurannya masih kecil (±100 KB mentah).
 const files = import.meta.glob<{ default: Question[] }>('../content/*.json', { eager: true });
@@ -66,6 +66,19 @@ export const MATCH_INFO: Record<Match, { label: string; stamp: string }> = {
 export function stampFor(match: Match, players: number): string {
   if (players <= 2) return MATCH_INFO[match].stamp;
   return { same: 'Kompak!', close: 'Hampir kompak', different: 'Beragam — menarik!', open: 'Banyak cerita', skipped: 'Dilewati' }[match];
+}
+
+/** Tebak Aku: cap ronde, dari sudut pandang tokoh. */
+export function guessStamp(match: Match): string {
+  return { same: 'Tepat semua!', close: 'Ada yang kena', different: 'Meleset — ceritakan!', open: 'Lain dari dugaan', skipped: 'Dilewati' }[match];
+}
+
+/** Tebak Aku: label kecil di tiap tebakan. */
+export function guessLabel(g: Guess | undefined, target: Answer | undefined): string {
+  if (g === 'exact') return 'Tepat';
+  if (g === 'near') return 'Hampir';
+  if (g === 'miss') return target?.kind === 'text' ? 'Lain dari dugaan' : 'Meleset';
+  return 'Dilewati';
 }
 
 /** "Kenal", atau kosong untuk Pemanasan yang tidak punya level. */

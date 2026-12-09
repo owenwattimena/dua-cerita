@@ -2,7 +2,8 @@
   import type { Answer, Question } from '../lib/engine/types';
   import { dimColor } from '../lib/content';
 
-  let { question, answer = $bindable(null) }: { question: Question; answer?: Answer | null } = $props();
+  /** `guess`: menebak jawaban orang lain, jadi tanpa opsi tulis sendiri. */
+  let { question, answer = $bindable(null), guess = false }: { question: Question; answer?: Answer | null; guess?: boolean } = $props();
 
   const MAX = 280;
   let option = $state<number | null>(null);
@@ -51,7 +52,7 @@
           <span class="key">{keys[i]}</span>{label}
         </button>
       {/each}
-      {#if question.allowText}
+      {#if question.allowText && !guess}
         <button class="opt" role="radio" aria-checked={writeOwn} onclick={() => { writeOwn = true; option = null; }}>
           <span class="key">✎</span>Tulis jawabanku sendiri
         </button>
