@@ -126,7 +126,32 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
 
     case 'end':
       return { ...s, phase: 'done', endedAt: e.at };
+
+    case 'remove': {
+      if (!isPlayer(s, e.playerId)) return s;
+      const players = s.players.filter((p) => p.id !== e.playerId);
+      if (players.length < MIN_PLAYERS) return { ...s, players, phase: 'done', endedAt: e.at };
+      return settle({ ...s, players }, lookup, e.at);
+    }
   }
+}
+
+/**
+ * Setelah daftar pemain berubah: kalau semua yang tersisa sudah mengunci, ungkap;
+ * kalau semua sudah menekan Lanjut, maju.
+ */
+function settle(s: Session, lookup: QuestionLookup, at: string): Session {
+  const round = s.rounds[s.qIndex];
+  if (s.phase === 'answering' && s.players.every((p) => round.answers[p.id])) {
+    const q = lookup(s.questionIds[s.qIndex]);
+    const match = q ? compare(q, s.players.map((p) => round.answers[p.id])) : 'open';
+    return { ...withRound(s, s.qIndex, { ...round, match }), phase: 'reveal' };
+  }
+  if (s.phase === 'reveal' && s.players.every((p) => round.nextBy.includes(p.id))) {
+    const last = s.qIndex >= s.questionIds.length - 1;
+    return last ? { ...s, phase: 'done', endedAt: at } : { ...s, qIndex: s.qIndex + 1, phase: 'answering' };
+  }
+  return s;
 }
 
 /** Ronde yang sudah diungkap (punya hasil). */

@@ -1,7 +1,7 @@
 # Dua Cerita — Product Requirement Document
 
 > *"Kenali Ceritanya, Pahami Orangnya."*
-> Versi dokumen: 0.5 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Pemanasan, v0.4: Level 0 Kenalan, v0.5: 2–8 pemain)
+> Versi dokumen: 0.6 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Pemanasan, v0.4: Level 0 Kenalan, v0.5: 2–8 pemain, v0.6: protokol realtime host sebagai sumber kebenaran)
 
 ---
 
@@ -205,29 +205,26 @@ GitHub Pages (statis)                       Supabase
 - **Penyimpanan lokal**: sesi aktif (untuk pulih setelah refresh) dan riwayat sesi.
 - **Deploy**: GitHub Actions → build → GitHub Pages. `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dari repo secrets (anon key memang publik; keamanan bergantung pada tidak adanya data di server).
 
-### 9.1 Protokol realtime
-Kanal: `room:<kode>`. Presence membawa `{ playerId, name, role: 'host'|'guest' }`.
+### 9.1 Protokol realtime (v0.6: host sebagai sumber kebenaran)
+Kanal: `room:<kode>`. Presence membawa `{ id, name, joinedAt }`. `joinedAt` disimpan per ruang di perangkat (`dc:room:<kode>`), jadi tetap sama saat halaman dimuat ulang.
+
+**Host** = pemain hadir yang paling awal bergabung (setelah sesi mulai: hanya di antara pemain sesi). Tidak ada peran tetap, jadi bila host keluar, pemain berikutnya otomatis menjadi host dan melanjutkan dari snapshot terakhir yang ia punya.
 
 | Event broadcast | Pengirim | Isi |
 |---|---|---|
-| `hello` | keduanya | `playerId, name` (saat bergabung/terhubung ulang) |
-| `config` | host | paket: `dimensions, levels, count, questionIds[]` |
-| `ready` | keduanya | `playerId` |
-| `lock` | keduanya | `qIndex, playerId, answer` atau `skipped` |
-| `star` | keduanya | `qIndex, playerId, starred` |
-| `next` | keduanya | `qIndex, playerId` |
-| `end` | keduanya | — |
-| `ack` | penerima | `type, qIndex` (tanda terima untuk event penting) |
-| `sync-request` / `sync-state` | klien yang baru terhubung / klien lain | snapshot state lengkap |
+| `intent` | pemain → host | satu `GameEvent`: `lock`, `unlock`, `star`, `next`, `remove`, `end` |
+| `state` | host → semua | `{ rev, session }` snapshot sesi lengkap (`session = null` berarti lobi) |
+| `hello` | pemain yang baru tersambung | minta host menyiarkan `state` |
 
-- **Tidak bergantung urutan pesan**: Supabase broadcast tidak menjamin urutan maupun pengiriman. Karena itu setiap event diidentifikasi oleh `(type, qIndex, playerId)` dan bersifat idempoten: menerima dua kali atau dalam urutan berbeda menghasilkan state yang sama. Reducer menggabungkan, bukan menimpa.
-- **Pengiriman andal**: `lock`, `next`, dan `config` dikirim ulang (interval 2 detik, maks. 5 kali) sampai pemain lain membalas `ack { type, qIndex }`. Jika tetap gagal, klien mengirim `sync-request`.
-- **Jawaban tersembunyi**: `lock` membawa isi jawaban, tetapi UI tidak menampilkannya sampai state memuat dua `lock` untuk `qIndex` yang sama. (Model kepercayaan: kedua pemain saling percaya; ini bukan perlindungan terhadap pemain yang membongkar aplikasi.)
-- **Urutan pertanyaan** ditentukan host dan dikirim sebagai `questionIds[]`, sehingga kedua klien identik.
-- **Pulih dari putus koneksi**: state sesi disimpan lokal per kode ruang. Saat tersambung ulang, klien mengirim `sync-request`; pemain lain membalas `sync-state`. Snapshot digabung (union jawaban per `qIndex`), bukan sekadar mengambil `qIndex` tertinggi, sehingga tidak ada jawaban yang hilang. Jika terjadi konflik, snapshot host yang dipakai.
-- **Kode ruang**: `DC-` + 4 karakter dari alfabet tanpa huruf/angka mirip (tanpa O/0/I/1), ±1 juta kombinasi. Saat membuat ruang, klien bergabung ke kanal dan memeriksa presence terlebih dahulu; jika sudah ada orang, kode diacak ulang. Ruang hanya ada selama ada yang terhubung; tidak ada data tersisa di server.
+- **Satu reducer, satu pemutus**: hanya host yang menjalankan reducer untuk semua pemain, lalu menyiarkan snapshot dengan `rev` yang naik. Pemain menerima snapshot yang `rev`-nya lebih tinggi. Tidak perlu menggabungkan state, sehingga tidak ada konflik.
+- **Pengiriman andal**: pemain langsung menerapkan aksinya di HP sendiri (terasa cepat), menyimpannya sebagai *pending*, dan mengirim ulang tiap 2 detik sampai snapshot dari host memuatnya. Reducer idempoten, jadi kiriman ganda aman. Host juga menyiarkan `state` tiap 2 detik.
+- **Pulih dari putus koneksi**: snapshot disimpan di `dc:active:<kode>`. Saat ada yang datang/pergi, setiap HP yang memegang snapshot ikut menyiarkannya dan yang `rev`-nya tertinggi menang, sehingga host yang kembali setelah terputus tidak memakai sesi basi.
+- **Pemain terputus**: pemain lain melihat "X terputus" dengan tombol "Lanjut tanpa X" (event `remove`). Kurang dari 2 pemain tersisa = sesi selesai.
+- **Jawaban tersembunyi**: snapshot memuat isi jawaban, tetapi UI baru menampilkannya setelah semua pemain mengunci. (Model kepercayaan: para pemain saling percaya.)
+- **Urutan pertanyaan** ditentukan host saat menekan Mulai dan ikut di snapshot.
+- **Kode ruang**: `DC-` + 4 karakter dari alfabet tanpa huruf/angka mirip (tanpa O/0/I/1), ±1 juta kombinasi. QR berisi tautan `#/dua-hp/<kode>` yang langsung mengisi kode. Ruang hanya ada selama ada yang terhubung; tidak ada data tersisa di server.
 - **Supabase tidak tersedia**: proyek Supabase gratis dapat dijeda bila tidak aktif (perlu diverifikasi apakah koneksi Realtime dihitung aktivitas). Aplikasi menampilkan pesan jelas "Mode Dua HP sedang tidak tersedia, coba Mode Satu HP". Opsional: GitHub Actions terjadwal untuk ping berkala.
-- **Batas**: maksimal 8 pemain per ruang (jumlah ditentukan host); pemain berikutnya melihat "Ruang sudah penuh".
+- **Batas**: maksimal 8 pemain per ruang; yang bergabung ke-9 dan seterusnya melihat "Ruang sudah penuh". Yang datang saat sesi berjalan menunggu ronde berikutnya.
 
 ## 10. Struktur data
 
@@ -285,6 +282,7 @@ interface Session {
 - `dc:history` → `Session[]` (maks. 20, yang terlama dibuang).
 - `dc:seen` → `string[]` id pertanyaan yang pernah dimainkan di perangkat ini.
 - `dc:me` → `{ id, name }` untuk mengisi nama otomatis.
+- `dc:room:<kode>` → `{ id, name, joinedAt }` identitas pemain di ruang itu.
 
 ## 11. Privasi & keamanan
 - Jawaban hanya melewati Supabase sebagai pesan broadcast; **tidak ada tabel, tidak ada penyimpanan server**.

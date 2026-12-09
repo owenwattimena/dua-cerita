@@ -1,7 +1,7 @@
 // Hash routing sederhana: aman di GitHub Pages tanpa konfigurasi 404.
-export type Route = 'beranda' | 'lokal' | 'main' | 'ringkasan' | 'riwayat' | 'tentang' | 'dua-hp';
+export type Route = 'beranda' | 'lokal' | 'main' | 'ringkasan' | 'riwayat' | 'tentang' | 'dua-hp' | 'ruang';
 
-const ROUTES: Route[] = ['beranda', 'lokal', 'main', 'ringkasan', 'riwayat', 'tentang', 'dua-hp'];
+const ROUTES: Route[] = ['beranda', 'lokal', 'main', 'ringkasan', 'riwayat', 'tentang', 'dua-hp', 'ruang'];
 
 function parse(): { route: Route; param?: string } {
   const [name, param] = location.hash.replace(/^#\/?/, '').split('/');

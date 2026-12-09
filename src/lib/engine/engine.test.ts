@@ -190,3 +190,29 @@ describe('reduce dengan 4 pemain', () => {
     expect(s.phase).toBe('done');
   });
 });
+
+describe('remove (lanjut tanpa pemain)', () => {
+  const three = () =>
+    createSession({
+      id: 'g', mode: 'realtime',
+      players: ['a', 'b', 'c'].map((id) => ({ id, name: id })),
+      config: { dimensions: ['communication'], levels: [1], count: 2 },
+      questionIds: ['com-1-01', 'com-1-03'], at: AT,
+    });
+  it('mengungkap kalau sisa pemain sudah mengunci semua', () => {
+    let s = run(three(), lock(0, 'a', opt(0)), lock(0, 'b', opt(0)));
+    s = run(s, { type: 'remove', playerId: 'c', at: AT });
+    expect(s.players.map((p) => p.id)).toEqual(['a', 'b']);
+    expect(s.phase).toBe('reveal');
+    expect(s.rounds[0].match).toBe('same');
+  });
+  it('maju kalau sisa pemain sudah menekan Lanjut', () => {
+    let s = run(three(), lock(0, 'a', opt(0)), lock(0, 'b', opt(0)), lock(0, 'c', opt(0)), next(0, 'a'), next(0, 'b'));
+    s = run(s, { type: 'remove', playerId: 'c', at: AT });
+    expect(s.qIndex).toBe(1);
+  });
+  it('selesai kalau tinggal satu pemain', () => {
+    const s = run(three(), { type: 'remove', playerId: 'c', at: AT }, { type: 'remove', playerId: 'b', at: AT });
+    expect(s.phase).toBe('done');
+  });
+});

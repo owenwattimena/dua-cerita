@@ -52,6 +52,8 @@ export type GameEvent =
   | { type: 'unlock'; qIndex: number; playerId: string }
   | { type: 'star'; qIndex: number; playerId: string; starred: boolean }
   | { type: 'next'; qIndex: number; playerId: string; at: string }
-  | { type: 'end'; at: string };
+  | { type: 'end'; at: string }
+  /** Mode Dua HP: lanjut tanpa pemain yang keluar dan tidak kembali. */
+  | { type: 'remove'; playerId: string; at: string };
 
 export type QuestionLookup = (id: string) => Question | undefined;
