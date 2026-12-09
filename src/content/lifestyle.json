@@ -1,0 +1,508 @@
+[
+  {
+    "id": "lif-0-01",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Tidur paling nyenyak pakai…",
+    "options": [
+      "AC yang dingin",
+      "Kipas angin"
+    ],
+    "followUp": "Ada ritual kecil sebelum tidur?"
+  },
+  {
+    "id": "lif-0-02",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Mandi yang paling segar itu…",
+    "options": [
+      "Pagi, biar langsung melek",
+      "Malam, biar tidur nyenyak"
+    ],
+    "followUp": "Kalau sedang malas, mandi bisa ditunda sampai kapan?"
+  },
+  {
+    "id": "lif-0-03",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Kalau belanja kebutuhan, lebih suka…",
+    "options": [
+      "Online, tinggal tunggu di rumah",
+      "Datang langsung ke toko"
+    ],
+    "followUp": "Barang apa yang terakhir kamu beli dan bikin senang?"
+  },
+  {
+    "id": "lif-0-04",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Waktu tidur, lampunya…",
+    "options": [
+      "Mati total, gelap gulita",
+      "Ada lampu kecil yang menyala"
+    ],
+    "followUp": "Bisa tidur di mana saja, atau harus di tempat sendiri?"
+  },
+  {
+    "id": "lif-0-05",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Kendaraan andalanmu sehari-hari?",
+    "options": [
+      "Motor",
+      "Mobil",
+      "Ojek online",
+      "Kendaraan umum",
+      "Jalan kaki"
+    ],
+    "followUp": "Perjalanan harian paling lucu atau paling apes yang pernah kamu alami?"
+  },
+  {
+    "id": "lif-0-06",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Kalau di rumah, kamu paling sering ada di…",
+    "options": [
+      "Kamar",
+      "Depan TV",
+      "Dapur",
+      "Teras atau halaman"
+    ],
+    "followUp": "Apa yang bikin tempat itu nyaman buatmu?"
+  },
+  {
+    "id": "lif-0-07",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Olahraga yang paling mungkin kamu lakukan minggu ini?",
+    "options": [
+      "Jalan kaki atau lari",
+      "Gym",
+      "Futsal, badminton, atau olahraga bareng",
+      "Yoga atau peregangan",
+      "Olahraga jempol: scroll HP"
+    ],
+    "followUp": "Olahraga apa yang dulu sering kamu lakukan tapi sekarang jarang?"
+  },
+  {
+    "id": "lif-0-08",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa banyak aplikasi atau tab yang terbuka di HP-mu sekarang?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sedikit dan rapi",
+      "maxLabel": "Tak terhitung"
+    },
+    "followUp": "Aplikasi apa yang paling sering kamu buka?"
+  },
+  {
+    "id": "lif-0-09",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa butuh kamu alarm untuk bangun pagi?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Bangun sendiri",
+      "maxLabel": "Lima alarm pun kurang"
+    },
+    "followUp": "Berapa kali biasanya kamu tekan snooze?"
+  },
+  {
+    "id": "lif-0-10",
+    "dimension": "lifestyle",
+    "level": 0,
+    "type": "open",
+    "prompt": "Barang apa yang selalu ada di tasmu?",
+    "followUp": "Ada barang di tas yang punya cerita?"
+  },
+  {
+    "id": "lif-1-01",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Tempat tinggal impian…",
+    "options": [
+      "Di tengah kota, dekat ke mana-mana",
+      "Di pinggir kota, tenang dan hijau"
+    ],
+    "followUp": "Apa yang paling kamu suka dari tempat tinggalmu sekarang?"
+  },
+  {
+    "id": "lif-1-02",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Liburan panjang, lebih pilih…",
+    "options": [
+      "Satu tempat, menetap lama",
+      "Banyak tempat, singkat-singkat"
+    ],
+    "followUp": "Liburan mana yang paling membekas buatmu?"
+  },
+  {
+    "id": "lif-1-03",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Rutinitas yang sama setiap hari itu…",
+    "options": [
+      "Menenangkan",
+      "Membosankan"
+    ],
+    "followUp": "Bagian mana dari harimu yang paling kamu tunggu?"
+  },
+  {
+    "id": "lif-1-04",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Malam minggu yang menyenangkan…",
+    "options": [
+      "Di tempat ramai yang hidup",
+      "Di tempat tenang, bisa ngobrol"
+    ],
+    "followUp": "Kapan terakhir kali malam minggumu terasa pas?"
+  },
+  {
+    "id": "lif-1-05",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Cara paling ampuh melepas penat setelah hari yang panjang?",
+    "options": [
+      "Mandi lalu rebahan",
+      "Makan enak",
+      "Cerita ke teman",
+      "Olahraga",
+      "Tenggelam dalam hobi"
+    ],
+    "followUp": "Apa yang biasanya bikin harimu terasa panjang?"
+  },
+  {
+    "id": "lif-1-06",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Biasanya kamu tidur jam berapa?",
+    "options": [
+      "Sebelum jam 10",
+      "Jam 10 sampai 12",
+      "Lewat tengah malam",
+      "Tidak tentu"
+    ],
+    "followUp": "Kalau bisa memilih, idealnya tidur jam berapa?"
+  },
+  {
+    "id": "lif-1-07",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Seberapa sering kamu ingin kumpul dengan teman-teman?",
+    "options": [
+      "Tiap minggu",
+      "Dua minggu sekali",
+      "Sebulan sekali",
+      "Kalau ada momen saja"
+    ],
+    "followUp": "Siapa teman yang paling lama kamu kenal?"
+  },
+  {
+    "id": "lif-1-08",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa penting buatmu rumah selalu rapi?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Santai saja",
+      "maxLabel": "Wajib rapi"
+    },
+    "followUp": "Bagian rumah mana yang paling tidak boleh berantakan?"
+  },
+  {
+    "id": "lif-1-09",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa lama kamu bisa jauh dari HP dengan nyaman?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sebentar saja gelisah",
+      "maxLabel": "Seharian pun santai"
+    },
+    "followUp": "Kapan terakhir kali kamu benar-benar lepas dari HP?"
+  },
+  {
+    "id": "lif-1-10",
+    "dimension": "lifestyle",
+    "level": 1,
+    "type": "open",
+    "prompt": "Kebiasaan kecil apa yang selalu kamu jaga setiap hari?",
+    "followUp": "Sejak kapan kebiasaan itu dimulai?"
+  },
+  {
+    "id": "lif-2-01",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Kalau tinggal bersama, pekerjaan rumah sebaiknya…",
+    "options": [
+      "Dibagi tetap: masing-masing punya tugas",
+      "Dikerjakan siapa saja yang sempat"
+    ],
+    "followUp": "Pekerjaan rumah mana yang paling kamu suka, dan yang paling kamu hindari?"
+  },
+  {
+    "id": "lif-2-02",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Seberapa sering kamu butuh waktu sendiri?",
+    "options": [
+      "Setiap hari, walau sebentar",
+      "Beberapa kali seminggu",
+      "Sesekali saja",
+      "Jarang butuh"
+    ],
+    "followUp": "Apa yang biasanya kamu lakukan saat sendirian?"
+  },
+  {
+    "id": "lif-2-03",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Kalau sedang sakit ringan, kamu…",
+    "options": [
+      "Istirahat dan ingin ditemani",
+      "Istirahat sendiri saja",
+      "Tetap beraktivitas seperti biasa",
+      "Langsung ke dokter"
+    ],
+    "followUp": "Apa yang paling membantumu cepat pulih?"
+  },
+  {
+    "id": "lif-2-04",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Hari libur bersama orang terdekat, idealnya…",
+    "options": [
+      "Di rumah saja seharian",
+      "Keluar dari pagi sampai malam",
+      "Setengah di luar, setengah di rumah",
+      "Di tempat yang sama, tapi kegiatan masing-masing"
+    ],
+    "followUp": "Kapan terakhir kali kamu merasa liburmu benar-benar pas?"
+  },
+  {
+    "id": "lif-2-05",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu kalau rencana tiba-tiba berubah?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Bikin gelisah",
+      "maxLabel": "Malah seru"
+    },
+    "followUp": "Perubahan rencana seperti apa yang paling bikin kesal?"
+  },
+  {
+    "id": "lif-2-06",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa penting pola hidup sehat (makan, olahraga, tidur) buatmu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Santai saja",
+      "maxLabel": "Sangat penting"
+    },
+    "followUp": "Satu kebiasaan sehat yang ingin kamu mulai?"
+  },
+  {
+    "id": "lif-2-07",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kamu sudah merencanakan malam santai di rumah, tapi teman tiba-tiba mengajak nongkrong. Kamu…",
+    "options": [
+      "Ikut, rencana bisa ditunda",
+      "Menolak dengan halus",
+      "Mengajak mereka ke rumah saja",
+      "Ikut sebentar, lalu pulang"
+    ],
+    "allowText": true,
+    "followUp": "Kalau aku yang tiba-tiba mengubah rencana, kamu ingin aku menyampaikannya bagaimana?"
+  },
+  {
+    "id": "lif-2-08",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kamu suka tidur cepat, tapi orang yang tinggal bersamamu suka begadang (atau sebaliknya). Supaya sama-sama nyaman, kamu…",
+    "options": [
+      "Menyesuaikan diri",
+      "Membuat kesepakatan jam tenang",
+      "Membiarkan masing-masing dengan polanya",
+      "Mencari kegiatan malam yang bisa dilakukan bersama"
+    ],
+    "allowText": true,
+    "followUp": "Bagaimana kebiasaan tidur di rumahmu dulu?"
+  },
+  {
+    "id": "lif-2-09",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "open",
+    "prompt": "Kebiasaan orang lain yang paling sulit kamu toleransi kalau tinggal satu atap?",
+    "followUp": "Kebiasaanmu sendiri yang mungkin sulit ditoleransi orang lain?"
+  },
+  {
+    "id": "lif-2-10",
+    "dimension": "lifestyle",
+    "level": 2,
+    "type": "open",
+    "prompt": "Seperti apa hari Minggu yang paling “kamu” banget?",
+    "followUp": "Bagian mana yang tidak boleh dilewatkan?"
+  },
+  {
+    "id": "lif-3-01",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Untuk hidup jangka panjang, kamu lebih memilih…",
+    "options": [
+      "Hidup sederhana yang tenang",
+      "Hidup sibuk yang penuh peluang"
+    ],
+    "followUp": "Apa yang membuatmu yakin dengan pilihan itu?"
+  },
+  {
+    "id": "lif-3-02",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kalau nanti tinggal bersama, tempat tinggal paling ideal di awal…",
+    "options": [
+      "Rumah sendiri, walau kecil",
+      "Kontrak atau sewa dekat tempat kerja",
+      "Sementara tinggal dengan keluarga",
+      "Berpindah-pindah mengikuti pekerjaan"
+    ],
+    "followUp": "Apa yang paling penting dari sebuah rumah buatmu?"
+  },
+  {
+    "id": "lif-3-03",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa besar kamu ingin gaya hidupmu berubah lima tahun lagi?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Hampir sama seperti sekarang",
+      "maxLabel": "Sangat berbeda"
+    },
+    "followUp": "Perubahan apa yang paling kamu harapkan?"
+  },
+  {
+    "id": "lif-3-04",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa penting punya kegiatan dan teman masing-masing, di luar waktu bersama?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Lebih banyak bersama",
+      "maxLabel": "Sangat penting punya ruang sendiri"
+    },
+    "followUp": "Kegiatan apa yang ingin tetap kamu jaga apa pun yang terjadi?"
+  },
+  {
+    "id": "lif-3-05",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Setelah tinggal bersama, ternyata standar kebersihan kalian sangat berbeda dan mulai jadi sumber kesal. Langkah pertamamu…",
+    "options": [
+      "Membahasnya dan membuat pembagian tugas",
+      "Menyewa jasa bersih-bersih",
+      "Mengerjakan lebih banyak, asal tenang",
+      "Menentukan area masing-masing"
+    ],
+    "allowText": true,
+    "followUp": "Standar “rapi” buatmu itu seperti apa, konkretnya?"
+  },
+  {
+    "id": "lif-3-06",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Salah satu dari kalian ingin pindah ke kota yang lebih tenang, yang lain nyaman di kota sekarang. Kamu…",
+    "options": [
+      "Mencoba dulu beberapa bulan",
+      "Mengikuti yang paling diuntungkan",
+      "Mencari kota yang jadi jalan tengah",
+      "Tetap, dan mencari ketenangan di kota sekarang"
+    ],
+    "allowText": true,
+    "followUp": "Kota atau tempat seperti apa yang kamu bayangkan untuk menetap?"
+  },
+  {
+    "id": "lif-3-07",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Jadwal kerja kalian bertabrakan sehingga waktu bersama di hari kerja tinggal sedikit. Kamu…",
+    "options": [
+      "Menjadwalkan waktu khusus setiap minggu",
+      "Memaksimalkan akhir pekan",
+      "Membuat ritual kecil harian, misalnya sarapan bersama",
+      "Menerimanya sebagai fase sementara"
+    ],
+    "allowText": true,
+    "followUp": "Waktu bersama seperti apa yang paling kamu hargai, walau singkat?"
+  },
+  {
+    "id": "lif-3-08",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "open",
+    "prompt": "Kebiasaan apa yang ingin kamu tinggalkan, dan apa yang ingin kamu mulai, dalam beberapa tahun ke depan?",
+    "followUp": "Apa yang bisa membantumu benar-benar melakukannya?"
+  },
+  {
+    "id": "lif-3-09",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "open",
+    "prompt": "Seperti apa hari biasa yang kamu bayangkan sepuluh tahun lagi, dari bangun sampai tidur?",
+    "followUp": "Bagian mana dari bayangan itu yang sudah mulai kamu jalani sekarang?"
+  },
+  {
+    "id": "lif-3-10",
+    "dimension": "lifestyle",
+    "level": 3,
+    "type": "open",
+    "prompt": "Hal apa dari gaya hidupmu yang paling perlu dipahami orang yang kelak hidup bersamamu?",
+    "followUp": "Bagaimana cara terbaik untuk memahaminya?"
+  }
+]
