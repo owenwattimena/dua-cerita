@@ -1,0 +1,511 @@
+[
+  {
+    "id": "fin-0-01",
+    "dimension": "financial",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Kalau bayar, lebih suka…",
+    "options": [
+      "Uang tunai",
+      "QRIS atau dompet digital"
+    ],
+    "followUp": "Pernah ada momen lucu atau apes gara-gara cara bayar?"
+  },
+  {
+    "id": "fin-0-02",
+    "dimension": "financial",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Lihat diskon 50%, kamu…",
+    "options": [
+      "Langsung beli",
+      "Tetap pikir-pikir dulu"
+    ],
+    "followUp": "Barang diskon apa yang ternyata paling berguna?"
+  },
+  {
+    "id": "fin-0-03",
+    "dimension": "financial",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Uang kembalian receh biasanya…",
+    "options": [
+      "Dikumpulkan",
+      "Entah ke mana"
+    ],
+    "followUp": "Pernah menemukan uang “hilang” di saku baju?"
+  },
+  {
+    "id": "fin-0-04",
+    "dimension": "financial",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Belanja bulanan, kamu…",
+    "options": [
+      "Ikut daftar belanja dengan disiplin",
+      "Lihat-lihat dulu di tempat"
+    ],
+    "followUp": "Barang apa yang selalu masuk keranjang padahal tidak direncanakan?"
+  },
+  {
+    "id": "fin-0-05",
+    "dimension": "financial",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Pengeluaran yang paling sering bikin dompet tipis?",
+    "options": [
+      "Makanan dan jajan",
+      "Belanja online",
+      "Nongkrong",
+      "Hobi",
+      "Transportasi"
+    ],
+    "followUp": "Pengeluaran itu sepadan dengan senangnya?"
+  },
+  {
+    "id": "fin-0-06",
+    "dimension": "financial",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Barang termahal yang pernah kamu beli dengan uang sendiri?",
+    "options": [
+      "Gadget",
+      "Kendaraan",
+      "Perjalanan",
+      "Kursus atau pendidikan",
+      "Belum ada yang besar"
+    ],
+    "followUp": "Bagaimana rasanya waktu membelinya?"
+  },
+  {
+    "id": "fin-0-07",
+    "dimension": "financial",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Tiba-tiba dapat uang 100 ribu, kamu…",
+    "options": [
+      "Jajan",
+      "Menabung",
+      "Memberi ke orang lain",
+      "Membeli barang kecil incaran"
+    ],
+    "followUp": "Apa yang terakhir kamu beli dengan uang segitu?"
+  },
+  {
+    "id": "fin-0-08",
+    "dimension": "financial",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa sering kamu mengecek saldo?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Jarang",
+      "maxLabel": "Setiap hari"
+    },
+    "followUp": "Perasaan apa yang muncul saat mengecek saldo? 😄"
+  },
+  {
+    "id": "fin-0-09",
+    "dimension": "financial",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa tergoda kamu checkout keranjang belanja tengah malam?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kuat iman",
+      "maxLabel": "Jari bergerak sendiri"
+    },
+    "followUp": "Barang apa yang paling sering kamu beli tengah malam?"
+  },
+  {
+    "id": "fin-0-10",
+    "dimension": "financial",
+    "level": 0,
+    "type": "open",
+    "prompt": "Barang murah apa yang ternyata paling berguna buatmu?",
+    "followUp": "Di mana kamu menemukannya?"
+  },
+  {
+    "id": "fin-1-01",
+    "dimension": "financial",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Begitu uang bulanan masuk, kamu…",
+    "options": [
+      "Langsung menyisihkan untuk tabungan",
+      "Menabung sisanya di akhir bulan"
+    ],
+    "followUp": "Pernah berhasil menabung untuk sesuatu? Apa itu?"
+  },
+  {
+    "id": "fin-1-02",
+    "dimension": "financial",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kamu lebih suka punya…",
+    "options": [
+      "Sedikit barang yang berkualitas",
+      "Banyak barang yang terjangkau"
+    ],
+    "followUp": "Barang apa yang paling awet kamu miliki?"
+  },
+  {
+    "id": "fin-1-03",
+    "dimension": "financial",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kencan pertama, sebaiknya…",
+    "options": [
+      "Dibayar salah satu",
+      "Dibagi dua"
+    ],
+    "followUp": "Dari mana pandanganmu soal ini terbentuk?"
+  },
+  {
+    "id": "fin-1-04",
+    "dimension": "financial",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau diberi hadiah, kamu lebih senang…",
+    "options": [
+      "Barang yang dipilihkan",
+      "Uang atau voucher, biar pilih sendiri"
+    ],
+    "followUp": "Hadiah paling berkesan yang pernah kamu terima?"
+  },
+  {
+    "id": "fin-1-05",
+    "dimension": "financial",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Caramu mencatat keuangan?",
+    "options": [
+      "Rinci, pakai aplikasi atau spreadsheet",
+      "Kira-kira di kepala",
+      "Cek mutasi rekening saja",
+      "Tidak mencatat"
+    ],
+    "followUp": "Pernah kaget melihat ke mana uangmu pergi?"
+  },
+  {
+    "id": "fin-1-06",
+    "dimension": "financial",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Paling banyak belajar soal uang dari…",
+    "options": [
+      "Orang tua",
+      "Pengalaman sendiri",
+      "Internet atau buku",
+      "Teman"
+    ],
+    "followUp": "Pelajaran apa yang paling kamu ingat?"
+  },
+  {
+    "id": "fin-1-07",
+    "dimension": "financial",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Teman meminjam uang dalam jumlah kecil. Kamu…",
+    "options": [
+      "Memberi, tanpa berharap kembali",
+      "Meminjamkan, lalu mengingatkan",
+      "Menolak dengan halus",
+      "Tergantung temannya"
+    ],
+    "followUp": "Pernah punya pengalaman pinjam-meminjam yang canggung?"
+  },
+  {
+    "id": "fin-1-08",
+    "dimension": "financial",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa hemat kamu, menurut dirimu sendiri?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Boros",
+      "maxLabel": "Sangat hemat"
+    },
+    "followUp": "Di bagian mana kamu paling hemat, dan paling boros?"
+  },
+  {
+    "id": "fin-1-09",
+    "dimension": "financial",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu membicarakan uang dengan orang lain?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Canggung",
+      "maxLabel": "Santai saja"
+    },
+    "followUp": "Apa yang membuat topik uang terasa canggung?"
+  },
+  {
+    "id": "fin-1-10",
+    "dimension": "financial",
+    "level": 1,
+    "type": "open",
+    "prompt": "Pengalaman soal uang apa yang paling membentuk kebiasaanmu sekarang?",
+    "followUp": "Apa yang kamu pelajari dari pengalaman itu?"
+  },
+  {
+    "id": "fin-2-01",
+    "dimension": "financial",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Saat jalan berdua, pembayaran sebaiknya…",
+    "options": [
+      "Bergantian",
+      "Dibagi rata setiap kali"
+    ],
+    "followUp": "Bagaimana kebiasaanmu dengan teman-teman selama ini?"
+  },
+  {
+    "id": "fin-2-02",
+    "dimension": "financial",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Utang, buatmu…",
+    "options": [
+      "Dihindari sama sekali",
+      "Boleh untuk hal produktif, seperti rumah atau usaha",
+      "Wajar, asal terkendali",
+      "Pernah menjadi beban"
+    ],
+    "sensitive": true,
+    "followUp": "Dari mana pandanganmu soal utang terbentuk?"
+  },
+  {
+    "id": "fin-2-03",
+    "dimension": "financial",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Soal dana darurat, kamu…",
+    "options": [
+      "Sudah punya",
+      "Sedang mengumpulkan",
+      "Belum terpikir",
+      "Baru dengar istilahnya"
+    ],
+    "followUp": "Berapa lama menurutmu dana darurat yang ideal?"
+  },
+  {
+    "id": "fin-2-04",
+    "dimension": "financial",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Pengeluaran yang menurutmu layak, walau mahal?",
+    "options": [
+      "Makanan enak",
+      "Pengalaman dan perjalanan",
+      "Kesehatan",
+      "Pendidikan",
+      "Hobi"
+    ],
+    "followUp": "Pengeluaran mahal mana yang tidak pernah kamu sesali?"
+  },
+  {
+    "id": "fin-2-05",
+    "dimension": "financial",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa terbuka kamu soal penghasilan dan tabungan dengan orang terdekat?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kusimpan sendiri",
+      "maxLabel": "Terbuka"
+    },
+    "followUp": "Kapan menurutmu waktu yang tepat untuk saling terbuka soal ini?"
+  },
+  {
+    "id": "fin-2-06",
+    "dimension": "financial",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa besar rasa amanmu dipengaruhi kondisi keuangan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kecil",
+      "maxLabel": "Sangat besar"
+    },
+    "followUp": "Apa yang membuatmu merasa aman, selain uang?"
+  },
+  {
+    "id": "fin-2-07",
+    "dimension": "financial",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kamu dapat bonus tak terduga 5 juta. Apa yang pertama kamu lakukan?",
+    "options": [
+      "Tabung atau investasikan",
+      "Bayar utang atau cicilan",
+      "Bantu keluarga",
+      "Hadiahi diri sendiri"
+    ],
+    "allowText": true,
+    "followUp": "Dari mana kebiasaan itu terbentuk — keluarga, pengalaman, atau keputusan sendiri?"
+  },
+  {
+    "id": "fin-2-08",
+    "dimension": "financial",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Orang terdekatmu membeli barang mahal tanpa berdiskusi dulu. Kamu…",
+    "options": [
+      "Menanyakan alasannya",
+      "Menyampaikan bahwa sebaiknya diskusi dulu",
+      "Membiarkan, itu uangnya sendiri",
+      "Ikut senang"
+    ],
+    "allowText": true,
+    "followUp": "Di atas berapa rupiah menurutmu sebuah pembelian perlu didiskusikan?"
+  },
+  {
+    "id": "fin-2-09",
+    "dimension": "financial",
+    "level": 2,
+    "type": "open",
+    "prompt": "Satu kebiasaan keuangan apa yang ingin kamu perbaiki?",
+    "followUp": "Apa yang bisa membantumu memulainya?"
+  },
+  {
+    "id": "fin-2-10",
+    "dimension": "financial",
+    "level": 2,
+    "type": "open",
+    "prompt": "Apa arti “cukup” buatmu, soal uang?",
+    "followUp": "Apakah kamu sudah merasa cukup sekarang?"
+  },
+  {
+    "id": "fin-3-01",
+    "dimension": "financial",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Setelah menikah, keuangan sebaiknya…",
+    "options": [
+      "Digabung semua",
+      "Masing-masing, ditambah rekening bersama"
+    ],
+    "followUp": "Pos pengeluaran apa yang menurutmu harus ditanggung bersama?"
+  },
+  {
+    "id": "fin-3-02",
+    "dimension": "financial",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Biaya pernikahan, menurutmu, sebaiknya…",
+    "options": [
+      "Sederhana, sisanya untuk masa depan",
+      "Mengikuti harapan keluarga",
+      "Meriah, karena sekali seumur hidup",
+      "Sesuai kemampuan, tanpa berutang"
+    ],
+    "followUp": "Bagian mana dari pernikahan yang menurutmu paling layak dibiayai?"
+  },
+  {
+    "id": "fin-3-03",
+    "dimension": "financial",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa penting saling terbuka sepenuhnya soal pemasukan, utang, dan tabungan sebelum menikah?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak harus semua",
+      "maxLabel": "Wajib terbuka penuh"
+    },
+    "followUp": "Hal keuangan apa yang paling penting untuk diketahui sejak awal?"
+  },
+  {
+    "id": "fin-3-04",
+    "dimension": "financial",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa berani kamu berinvestasi pada hal yang berisiko?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Main aman",
+      "maxLabel": "Berani ambil risiko"
+    },
+    "followUp": "Investasi apa yang pernah kamu coba, atau ingin kamu coba?"
+  },
+  {
+    "id": "fin-3-05",
+    "dimension": "financial",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Kamu mengetahui orang terdekatmu punya utang cukup besar yang belum pernah ia ceritakan. Kamu…",
+    "options": [
+      "Bicara dengan tenang dan bertanya",
+      "Membantu menyusun rencana pelunasan",
+      "Kecewa karena tidak terbuka",
+      "Butuh waktu untuk berpikir"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Apa yang membuat seseorang sulit terbuka soal utang?"
+  },
+  {
+    "id": "fin-3-06",
+    "dimension": "financial",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Penghasilan kalian turun drastis selama beberapa bulan. Hal pertama yang kamu lakukan…",
+    "options": [
+      "Memotong pengeluaran",
+      "Mencari penghasilan tambahan",
+      "Memakai dana darurat",
+      "Membicarakan prioritas bersama"
+    ],
+    "allowText": true,
+    "followUp": "Pengeluaran apa yang paling sulit kamu potong?"
+  },
+  {
+    "id": "fin-3-07",
+    "dimension": "financial",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Salah satu ingin segera membeli rumah dengan cicilan, yang lain ingin menabung atau menyewa dulu. Kamu…",
+    "options": [
+      "Ikut membeli sekarang",
+      "Menabung dulu",
+      "Mencari jalan tengah, misalnya rumah yang lebih kecil",
+      "Menghitung bersama, kalau perlu dengan perencana keuangan"
+    ],
+    "allowText": true,
+    "followUp": "Rumah seperti apa yang kamu bayangkan, dan kapan?"
+  },
+  {
+    "id": "fin-3-08",
+    "dimension": "financial",
+    "level": 3,
+    "type": "open",
+    "prompt": "Kebiasaan keuangan dari keluargamu apa yang ingin kamu bawa, dan apa yang ingin kamu tinggalkan?",
+    "followUp": "Bagaimana kebiasaan itu memengaruhimu sekarang?"
+  },
+  {
+    "id": "fin-3-09",
+    "dimension": "financial",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa ketakutan terbesarmu soal uang di masa depan?",
+    "sensitive": true,
+    "followUp": "Apa yang bisa kita lakukan dari sekarang untuk menghadapinya?"
+  },
+  {
+    "id": "fin-3-10",
+    "dimension": "financial",
+    "level": 3,
+    "type": "open",
+    "prompt": "Seberapa penting berbagi atau menyisihkan untuk orang lain dalam pengaturan keuanganmu?",
+    "followUp": "Dari mana nilai itu kamu pelajari?"
+  }
+]
