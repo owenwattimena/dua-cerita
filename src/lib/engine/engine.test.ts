@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compare, createSession, reduce, summarize } from './engine';
+import { compare, createSession, judgeGuess, reduce, summarize, summarizeGuesses } from './engine';
 import { pickQuestions } from './pack';
 import type { Answer, GameEvent, Question, Session } from './types';
 
@@ -214,5 +214,87 @@ describe('remove (lanjut tanpa pemain)', () => {
   it('selesai kalau tinggal satu pemain', () => {
     const s = run(three(), { type: 'remove', playerId: 'c', at: AT }, { type: 'remove', playerId: 'b', at: AT });
     expect(s.phase).toBe('done');
+  });
+});
+
+describe('Tebak Aku', () => {
+  const B = 'budi';
+  const scale = (value: number): Answer => ({ kind: 'scale', value });
+  function startTebak(ids = ['com-1-01', 'com-1-02', 'com-1-01'], three = false): Session {
+    return createSession({
+      id: 't1', mode: 'local', game: 'tebak',
+      players: [{ id: A, name: 'Andi' }, { id: M, name: 'Maria' }, ...(three ? [{ id: B, name: 'Budi' }] : [])],
+      config: { dimensions: ['communication'], levels: [1], count: ids.length },
+      questionIds: ids, at: AT,
+    });
+  }
+
+  it('judgeGuess: opsi, skala, dilewati, teks', () => {
+    const w = Q['com-1-01'], sc = Q['com-1-02'];
+    expect(judgeGuess(w, opt(1), opt(1))).toBe('exact');
+    expect(judgeGuess(w, opt(1), opt(0))).toBe('miss');
+    expect(judgeGuess(sc, scale(3), scale(3))).toBe('exact');
+    expect(judgeGuess(sc, scale(3), scale(2))).toBe('near');
+    expect(judgeGuess(sc, scale(3), scale(5))).toBe('miss');
+    expect(judgeGuess(w, skip, opt(0))).toBe('none');
+    expect(judgeGuess(w, opt(0), skip)).toBe('none');
+    expect(judgeGuess(w, { kind: 'text', text: 'lain' }, opt(0))).toBe('miss');
+  });
+
+  it('tokoh bergilir urut pemain', () => {
+    const s = startTebak(['com-1-01', 'com-1-02', 'com-1-01'], true);
+    expect(s.rounds.map((r) => r.target)).toEqual([A, M, B]);
+    expect(start().game ?? 'cerita').toBe('cerita');
+  });
+
+  it('ungkap setelah semua mengunci, dengan penilaian per penebak', () => {
+    let s = run(startTebak(undefined, true), lock(0, A, opt(1)), lock(0, M, opt(1)));
+    expect(s.phase).toBe('answering');
+    s = run(s, lock(0, B, opt(0)));
+    expect(s.phase).toBe('reveal');
+    expect(s.rounds[0].guesses).toEqual({ [M]: 'exact', [B]: 'miss' });
+    expect(s.rounds[0].match).toBe('close');
+  });
+
+  it('semua tepat = same, semua meleset = different, tokoh lewati = skipped', () => {
+    expect(run(startTebak(), lock(0, A, opt(0)), lock(0, M, opt(0))).rounds[0].match).toBe('same');
+    expect(run(startTebak(), lock(0, A, opt(0)), lock(0, M, opt(1))).rounds[0].match).toBe('different');
+    const sk = run(startTebak(), lock(0, A, skip), lock(0, M, opt(1))).rounds[0];
+    expect(sk.match).toBe('skipped');
+    expect(sk.guesses).toEqual({ [M]: 'none' });
+  });
+
+  it('tokoh dikeluarkan: pertanyaannya dilewati, tokoh berikutnya dibagi ulang', () => {
+    let s = run(startTebak(['com-1-01', 'com-1-01', 'com-1-01', 'com-1-01'], true), lock(0, M, opt(0)));
+    s = reduce(s, { type: 'remove', playerId: A, at: AT }, lookup);
+    expect(s.qIndex).toBe(1);
+    expect(s.phase).toBe('answering');
+    expect(s.rounds[0].match).toBe('skipped');
+    expect(s.rounds.slice(1).map((r) => r.target)).toEqual([M, B, M]);
+  });
+
+  it('penebak dikeluarkan: ronde tetap jalan', () => {
+    let s = run(startTebak(undefined, true), lock(0, A, opt(0)), lock(0, M, opt(0)));
+    s = reduce(s, { type: 'remove', playerId: B, at: AT }, lookup);
+    expect(s.phase).toBe('reveal');
+    expect(s.rounds[0].guesses).toEqual({ [M]: 'exact' });
+  });
+
+  it('ringkasan tebakan: total dan paling mengejutkan', () => {
+    const s = run(
+      startTebak(['com-1-01', 'com-1-02'], true),
+      lock(0, A, opt(0)), lock(0, M, opt(0)), lock(0, B, opt(0)),
+      next(0, A), next(0, M), next(0, B),
+      lock(1, M, scale(1)), lock(1, A, scale(5)), lock(1, B, scale(4)),
+    );
+    const g = summarizeGuesses(s);
+    expect(g).toMatchObject({ exact: 2, near: 0, miss: 2 });
+    expect(g.surprises.map((x) => x.qIndex)).toEqual([1]);
+  });
+
+  it('pickQuestions mode tebak: tanpa pertanyaan open', () => {
+    const ids = pickQuestions(Object.values(Q), { dimensions: ['communication'], levels: [1], count: 10 }, new Set(), Math.random, { guess: true });
+    expect(ids).not.toContain('com-1-03');
+    expect(ids).toHaveLength(2);
   });
 });

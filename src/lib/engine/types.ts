@@ -10,6 +10,12 @@ export type Answer =
 
 export type Match = 'same' | 'close' | 'different' | 'open' | 'skipped';
 
+/** Penilaian tebakan di mode Tebak Aku. `none` = tokoh atau penebak melewati. */
+export type Guess = 'exact' | 'near' | 'miss' | 'none';
+
+/** `cerita` = semua menjawab lalu dibandingkan; `tebak` = Tebak Aku. */
+export type GameKind = 'cerita' | 'tebak';
+
 export interface Player {
   id: string;
   name: string;
@@ -23,6 +29,10 @@ export interface Round {
   nextBy: string[];
   /** terisi saat kedua jawaban terkunci (fase ungkap) */
   match?: Match;
+  /** Tebak Aku: pemain yang menjawab tentang dirinya. */
+  target?: string;
+  /** Tebak Aku: penilaian tiap penebak, terisi saat diungkap. key: playerId */
+  guesses?: Record<string, Guess>;
 }
 
 export interface PackConfig {
@@ -34,6 +44,8 @@ export interface PackConfig {
 export interface Session {
   id: string;
   mode: 'local' | 'realtime';
+  /** Tidak ada = 'cerita' (riwayat lama tetap terbaca). */
+  game?: GameKind;
   roomCode?: string;
   /** 2–8 pemain; 3+ = mode grup. */
   players: Player[];

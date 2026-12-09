@@ -1,5 +1,5 @@
 import type {
-  Answer, GameEvent, Match, PackConfig, Player, Question, QuestionLookup, Round, Session,
+  Answer, GameEvent, GameKind, Guess, Match, PackConfig, Player, Question, QuestionLookup, Round, Session,
 } from './types';
 
 export const MIN_PLAYERS = 2;
@@ -37,6 +37,21 @@ export function compare(q: Question, answers: Answer[]): Match {
   return 'open';
 }
 
+/** Tebak Aku: seberapa dekat tebakan dengan jawaban tokoh. Teks bebas tokoh = selalu "miss" (lain dari dugaan). */
+export function judgeGuess(q: Question, target: Answer | undefined, guess: Answer | undefined): Guess {
+  void q;
+  if (!target || !guess || target.kind === 'skipped' || guess.kind === 'skipped') return 'none';
+  if (target.kind === 'option' && guess.kind === 'option') return target.index === guess.index ? 'exact' : 'miss';
+  if (target.kind === 'scale' && guess.kind === 'scale') {
+    const d = Math.abs(target.value - guess.value);
+    return d === 0 ? 'exact' : d === 1 ? 'near' : 'miss';
+  }
+  return 'miss';
+}
+
+/** Pertanyaan yang bisa ditebak: semua kecuali teks bebas. */
+export const isGuessable = (q: Question) => q.type !== 'open';
+
 export function emptyRound(): Round {
   return { answers: {}, starredBy: [], nextBy: [] };
 }
@@ -44,20 +59,26 @@ export function emptyRound(): Round {
 export function createSession(init: {
   id: string;
   mode: Session['mode'];
+  game?: GameKind;
   roomCode?: string;
   players: Player[];
   config: PackConfig;
   questionIds: string[];
   at: string;
 }): Session {
+  const tebak = init.game === 'tebak';
   return {
     id: init.id,
     mode: init.mode,
+    ...(tebak ? { game: 'tebak' as const } : {}),
     roomCode: init.roomCode,
     players: init.players,
     config: init.config,
     questionIds: init.questionIds,
-    rounds: init.questionIds.map(emptyRound),
+    // Tebak Aku: tokoh bergilir urut pemain.
+    rounds: init.questionIds.map((_, i) =>
+      tebak ? { ...emptyRound(), target: init.players[i % init.players.length].id } : emptyRound(),
+    ),
     qIndex: 0,
     phase: init.questionIds.length ? 'answering' : 'done',
     startedAt: init.at,
@@ -87,9 +108,7 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
       if (round.answers[e.playerId]) return s;
       const answers = { ...round.answers, [e.playerId]: e.answer };
       if (s.players.every((p) => answers[p.id])) {
-        const q = lookup(s.questionIds[s.qIndex]);
-        const match = q ? compare(q, s.players.map((p) => answers[p.id])) : 'open';
-        return { ...withRound(s, s.qIndex, { ...round, answers, match }), phase: 'reveal' };
+        return { ...withRound(s, s.qIndex, resolve(s, { ...round, answers }, lookup)), phase: 'reveal' };
       }
       return withRound(s, s.qIndex, { ...round, answers });
     }
@@ -131,6 +150,7 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
       if (!isPlayer(s, e.playerId)) return s;
       const players = s.players.filter((p) => p.id !== e.playerId);
       if (players.length < MIN_PLAYERS) return { ...s, players, phase: 'done', endedAt: e.at };
+      if (s.game === 'tebak') return settle(retarget(s, players, e.playerId, e.at), lookup, e.at);
       return settle({ ...s, players }, lookup, e.at);
     }
   }
@@ -143,15 +163,74 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
 function settle(s: Session, lookup: QuestionLookup, at: string): Session {
   const round = s.rounds[s.qIndex];
   if (s.phase === 'answering' && s.players.every((p) => round.answers[p.id])) {
-    const q = lookup(s.questionIds[s.qIndex]);
-    const match = q ? compare(q, s.players.map((p) => round.answers[p.id])) : 'open';
-    return { ...withRound(s, s.qIndex, { ...round, match }), phase: 'reveal' };
+    return { ...withRound(s, s.qIndex, resolve(s, round, lookup)), phase: 'reveal' };
   }
   if (s.phase === 'reveal' && s.players.every((p) => round.nextBy.includes(p.id))) {
     const last = s.qIndex >= s.questionIds.length - 1;
     return last ? { ...s, phase: 'done', endedAt: at } : { ...s, qIndex: s.qIndex + 1, phase: 'answering' };
   }
   return s;
+}
+
+/** Hitung hasil ronde saat semua sudah mengunci. */
+function resolve(s: Session, round: Round, lookup: QuestionLookup): Round {
+  const q = lookup(s.questionIds[s.qIndex]);
+  if (s.game !== 'tebak' || !round.target) {
+    const match = q ? compare(q, s.players.map((p) => round.answers[p.id])) : 'open';
+    return { ...round, match };
+  }
+  const target = round.answers[round.target];
+  const guesses: Record<string, Guess> = {};
+  for (const p of s.players) {
+    if (p.id !== round.target) guesses[p.id] = q ? judgeGuess(q, target, round.answers[p.id]) : 'none';
+  }
+  return { ...round, guesses, match: guessMatch(target, Object.values(guesses)) };
+}
+
+/** Tebak Aku memakai Match yang sama supaya ringkasan, riwayat, dan gambar tetap jalan. */
+function guessMatch(target: Answer | undefined, guesses: Guess[]): Match {
+  if (!target || target.kind === 'skipped') return 'skipped';
+  const judged = guesses.filter((g) => g !== 'none');
+  if (!judged.length) return 'skipped';
+  if (judged.every((g) => g === 'exact')) return 'same';
+  if (judged.some((g) => g !== 'miss')) return 'close';
+  return 'different';
+}
+
+/**
+ * Tebak Aku, pemain dikeluarkan: kalau ia tokoh pertanyaan yang sedang dijawab, pertanyaan itu
+ * dilewati; tokoh untuk pertanyaan berikutnya dibagi ulang, melanjutkan giliran setelah tokoh sekarang.
+ */
+function retarget(s: Session, players: Player[], removed: string, at: string): Session {
+  const order = s.players.map((p) => p.id);
+  const current = s.rounds[s.qIndex].target ?? order[0];
+  const after = [...order.slice(order.indexOf(current) + 1), ...order.slice(0, order.indexOf(current) + 1)];
+  const startId = after.find((id) => id !== removed)!;
+  const start = players.findIndex((p) => p.id === startId);
+  const rounds = s.rounds.map((r, i) =>
+    i > s.qIndex ? { ...r, target: players[(start + i - s.qIndex - 1) % players.length].id } : r,
+  );
+  const next: Session = { ...s, players, rounds };
+  if (s.phase === 'answering' && current === removed) {
+    rounds[s.qIndex] = { ...rounds[s.qIndex], match: 'skipped', guesses: {} };
+    const last = s.qIndex >= s.questionIds.length - 1;
+    return last ? { ...next, phase: 'done', endedAt: at } : { ...next, qIndex: s.qIndex + 1 };
+  }
+  return next;
+}
+
+/** Tebak Aku: total tebakan seluruh sesi (bukan per orang) dan pertanyaan paling mengejutkan. */
+export function summarizeGuesses(s: Session) {
+  const total = { exact: 0, near: 0, miss: 0 };
+  const surprises: { qIndex: number; questionId: string; misses: number }[] = [];
+  for (const { round, qIndex, questionId } of revealedRounds(s)) {
+    const gs = Object.values(round.guesses ?? {});
+    for (const g of gs) if (g !== 'none') total[g]++;
+    const misses = gs.filter((g) => g === 'miss').length;
+    if (misses) surprises.push({ qIndex, questionId, misses });
+  }
+  surprises.sort((a, b) => b.misses - a.misses || a.qIndex - b.qIndex);
+  return { ...total, surprises };
 }
 
 /** Ronde yang sudah diungkap (punya hasil). */
