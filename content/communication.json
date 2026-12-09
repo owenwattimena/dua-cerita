@@ -1,0 +1,188 @@
+[
+  {
+    "id": "com-1-01", "dimension": "communication", "level": 1, "type": "wyr",
+    "prompt": "Kalau ada kabar seru, kamu lebih suka…",
+    "options": ["Langsung kirim chat saat itu juga", "Disimpan, diceritakan saat ketemu"],
+    "followUp": "Kabar seru apa yang terakhir ingin kamu ceritakan duluan ke aku?"
+  },
+  {
+    "id": "com-1-02", "dimension": "communication", "level": 1, "type": "wyr",
+    "prompt": "Ngobrol yang paling nyaman buatmu itu…",
+    "options": ["Telepon atau video call", "Chat, biar bisa mikir dulu"],
+    "followUp": "Ada hal yang lebih gampang kamu sampaikan lewat tulisan daripada suara?"
+  },
+  {
+    "id": "com-1-03", "dimension": "communication", "level": 1, "type": "wyr",
+    "prompt": "Kalau sedang beda pendapat soal hal kecil…",
+    "options": ["Langsung dibahas saat itu juga", "Dibiarkan dulu, dibahas besok"],
+    "followUp": "Berapa lama jeda yang terasa pas buatmu sebelum membahasnya?"
+  },
+  {
+    "id": "com-1-04", "dimension": "communication", "level": 1, "type": "wyr",
+    "prompt": "Saat cerita masalah, kamu lebih ingin…",
+    "options": ["Didengarkan saja sampai selesai", "Dibantu cari jalan keluarnya"],
+    "followUp": "Bagaimana aku bisa tahu kamu sedang butuh yang mana?"
+  },
+  {
+    "id": "com-1-05", "dimension": "communication", "level": 1, "type": "choice",
+    "prompt": "Berapa sering kabar-kabaran yang terasa pas buatmu di hari biasa?",
+    "options": ["Sepanjang hari, sambil lalu", "Beberapa kali saja", "Sekali, tapi ngobrol panjang", "Seperlunya, yang penting ketemu"],
+    "followUp": "Apa yang kamu rasakan kalau seharian tidak ada kabar?"
+  },
+  {
+    "id": "com-1-06", "dimension": "communication", "level": 1, "type": "choice",
+    "prompt": "Cara paling kamu untuk bilang “aku sayang kamu” tanpa kata-kata?",
+    "options": ["Ingat hal kecil yang pernah diceritakan", "Membantu tanpa diminta", "Mengirim sesuatu yang lucu", "Meluangkan waktu khusus"],
+    "followUp": "Kapan terakhir kali kamu melakukan itu untuk seseorang?"
+  },
+  {
+    "id": "com-1-07", "dimension": "communication", "level": 1, "type": "choice",
+    "prompt": "Saat sedang kesal, apa yang paling kamu butuhkan dari pasangan?",
+    "options": ["Ditanya pelan-pelan", "Diberi waktu sendiri dulu", "Dipeluk, tanpa banyak kata", "Diajak melakukan hal lain"],
+    "followUp": "Berapa lama “waktu sendiri” yang terasa cukup? Dan bagaimana cara memberi tahu tanpa terkesan menjauh?"
+  },
+  {
+    "id": "com-1-08", "dimension": "communication", "level": 1, "type": "scale",
+    "prompt": "Seberapa mudah orang lain menebak suasana hatimu dari wajahmu?",
+    "scale": { "min": 1, "max": 5, "minLabel": "Susah ditebak", "maxLabel": "Kelihatan jelas" },
+    "followUp": "Ada tanda kecil yang muncul kalau kamu sebenarnya sedang tidak baik-baik saja?"
+  },
+  {
+    "id": "com-1-09", "dimension": "communication", "level": 1, "type": "scale",
+    "prompt": "Seberapa nyaman kamu dengan diam bersama, tanpa ngobrol?",
+    "scale": { "min": 1, "max": 5, "minLabel": "Canggung", "maxLabel": "Justru nyaman" },
+    "followUp": "Diam seperti apa yang terasa hangat, dan yang seperti apa terasa dingin?"
+  },
+  {
+    "id": "com-1-10", "dimension": "communication", "level": 1, "type": "open",
+    "prompt": "Topik apa yang bisa bikin kamu ngobrol berjam-jam tanpa sadar?",
+    "followUp": "Coba ceritakan satu hal dari topik itu yang belum pernah kamu ceritakan."
+  },
+
+  {
+    "id": "com-2-01", "dimension": "communication", "level": 2, "type": "wyr",
+    "prompt": "Kalau pasangan melakukan sesuatu yang mengganggumu, kamu lebih memilih…",
+    "options": ["Bilang terus terang, walau sedikit canggung", "Memberi kode dulu, berharap ia menangkap"],
+    "followUp": "Pernah ada kode yang tidak tertangkap? Apa yang terjadi?"
+  },
+  {
+    "id": "com-2-02", "dimension": "communication", "level": 2, "type": "choice",
+    "prompt": "Saat bertengkar, kamu biasanya…",
+    "options": ["Bicara cepat dan banyak", "Jadi pendiam", "Butuh pergi sebentar untuk tenang", "Berusaha mencairkan suasana"],
+    "followUp": "Dari mana kebiasaan itu terbentuk — keluarga, pengalaman, atau keputusan sendiri?"
+  },
+  {
+    "id": "com-2-03", "dimension": "communication", "level": 2, "type": "choice",
+    "prompt": "Cara minta maaf yang paling terasa tulus buatmu?",
+    "options": ["Kata-kata yang jelas: “aku salah karena…”", "Perubahan sikap setelahnya", "Perhatian atau hadiah kecil", "Ngobrol tuntas sampai lega"],
+    "followUp": "Bagaimana biasanya kamu sendiri minta maaf? Sama atau beda dengan yang kamu harapkan?"
+  },
+  {
+    "id": "com-2-04", "dimension": "communication", "level": 2, "type": "choice",
+    "prompt": "Pujian seperti apa yang paling membekas buatmu?",
+    "options": ["Tentang usaha dan kerja kerasku", "Tentang sifat atau karakterku", "Tentang penampilanku", "Pujian di depan orang lain"],
+    "followUp": "Ada pujian yang masih kamu ingat sampai sekarang? Dari siapa?"
+  },
+  {
+    "id": "com-2-05", "dimension": "communication", "level": 2, "type": "scale",
+    "prompt": "Seberapa nyaman kamu bilang “aku nggak suka itu” secara langsung?",
+    "scale": { "min": 1, "max": 5, "minLabel": "Susah sekali", "maxLabel": "Gampang" },
+    "followUp": "Apa yang membuatnya terasa lebih mudah atau lebih sulit?"
+  },
+  {
+    "id": "com-2-06", "dimension": "communication", "level": 2, "type": "scale",
+    "prompt": "Seberapa penting buatmu masalah diselesaikan sebelum tidur?",
+    "scale": { "min": 1, "max": 5, "minLabel": "Boleh besok", "maxLabel": "Harus malam ini" },
+    "followUp": "Kalau kita beda di sini, kesepakatan kecil apa yang bisa kita coba?"
+  },
+  {
+    "id": "com-2-07", "dimension": "communication", "level": 2, "type": "scenario",
+    "prompt": "Pasanganmu membalas chat dengan singkat, “ok.”, padahal biasanya ramai. Apa yang kamu lakukan?",
+    "options": ["Tanya langsung: “kamu kenapa?”", "Anggap dia sibuk, tunggu saja", "Ikut membalas singkat", "Kirim sesuatu yang lucu untuk cek suasana"],
+    "allowText": true,
+    "followUp": "Kalau aku yang membalas singkat, sebenarnya biasanya artinya apa?"
+  },
+  {
+    "id": "com-2-08", "dimension": "communication", "level": 2, "type": "scenario",
+    "prompt": "Temanmu bercanda tentang pasanganmu di depan umum, dan pasanganmu terlihat tidak nyaman. Kamu…",
+    "options": ["Membela saat itu juga", "Mengalihkan topik dengan halus", "Bicara dengan teman itu setelahnya", "Menanyakan ke pasangan nanti, maunya bagaimana"],
+    "allowText": true,
+    "followUp": "Di depan orang lain, apa yang kamu harapkan dariku kalau situasinya terbalik?"
+  },
+  {
+    "id": "com-2-09", "dimension": "communication", "level": 2, "type": "open",
+    "prompt": "Kalimat apa yang paling menenangkanmu setelah pertengkaran?",
+    "followUp": "Kenapa kalimat itu yang paling berarti?"
+  },
+  {
+    "id": "com-2-10", "dimension": "communication", "level": 2, "type": "open",
+    "prompt": "Ada kata atau nada bicara yang tanpa sengaja bisa langsung bikin kamu tersinggung?",
+    "followUp": "Apa yang sebenarnya kamu dengar di balik kata atau nada itu?",
+    "sensitive": true
+  },
+
+  {
+    "id": "com-3-01", "dimension": "communication", "level": 3, "type": "wyr",
+    "prompt": "Dalam hubungan jangka panjang, kamu lebih memilih…",
+    "options": ["Selalu jujur, walau kadang menyakitkan", "Menyaring kata, demi menjaga perasaan"],
+    "followUp": "Di mana batasnya buatmu antara jujur dan menjaga perasaan?"
+  },
+  {
+    "id": "com-3-02", "dimension": "communication", "level": 3, "type": "choice",
+    "prompt": "Kalau pertengkaran yang sama terus berulang, langkah apa yang paling masuk akal buatmu?",
+    "options": ["Membuat aturan bersama dan mencobanya", "Membahasnya saat suasana sedang tenang", "Minta saran orang yang kami percaya", "Konseling dengan pihak profesional"],
+    "followUp": "Adakah pola berulang yang pernah kamu lihat — dalam hubungan kita atau di sekitarmu?"
+  },
+  {
+    "id": "com-3-03", "dimension": "communication", "level": 3, "type": "scale",
+    "prompt": "Seberapa terbuka kamu soal hal yang sedang kamu khawatirkan, walau belum pasti?",
+    "scale": { "min": 1, "max": 5, "minLabel": "Kusimpan dulu", "maxLabel": "Langsung kuceritakan" },
+    "followUp": "Apa yang membantumu merasa aman untuk bercerita lebih awal?"
+  },
+  {
+    "id": "com-3-04", "dimension": "communication", "level": 3, "type": "scale",
+    "prompt": "Seberapa nyaman kamu kalau masalah kita diceritakan ke sahabat atau keluarga?",
+    "scale": { "min": 1, "max": 5, "minLabel": "Cukup kita berdua", "maxLabel": "Wajar saja" },
+    "followUp": "Siapa saja yang menurutmu boleh tahu, dan soal apa?",
+    "sensitive": true
+  },
+  {
+    "id": "com-3-05", "dimension": "communication", "level": 3, "type": "scenario",
+    "prompt": "Kamu baru sadar ucapanmu kemarin ternyata melukai pasanganmu, tapi ia belum mengungkitnya. Kamu…",
+    "options": ["Mengangkatnya duluan dan minta maaf", "Menunggu ia siap membahasnya", "Menebusnya lewat sikap tanpa membahas", "Bertanya dulu apakah ia ingin membahasnya"],
+    "allowText": true,
+    "followUp": "Kalau aku yang terluka, kamu ingin aku memberitahumu dengan cara apa?"
+  },
+  {
+    "id": "com-3-06", "dimension": "communication", "level": 3, "type": "scenario",
+    "prompt": "Kalian harus mengambil keputusan besar bersama, tapi pendapat kalian berlawanan dan waktunya mepet. Apa yang kamu usulkan?",
+    "options": ["Ikuti yang paling terdampak oleh keputusan itu", "Cari jalan tengah, walau tidak ideal untuk keduanya", "Bergantian: kali ini kamu, lain kali aku", "Tunda sebisanya sampai ada titik temu"],
+    "allowText": true,
+    "followUp": "Keputusan apa di masa depan yang menurutmu paling mungkin membuat kita berbeda pendapat?"
+  },
+  {
+    "id": "com-3-07", "dimension": "communication", "level": 3, "type": "scenario",
+    "prompt": "Pasanganmu bilang, “Kamu nggak pernah benar-benar mendengarkan aku.” Reaksi pertamamu yang paling jujur?",
+    "options": ["Membela diri dulu", "Terdiam dan berpikir", "Bertanya: “kapan aku seperti itu?”", "Merasa sedih, lalu minta maaf"],
+    "allowText": true,
+    "followUp": "Seperti apa rasanya benar-benar didengarkan menurutmu?",
+    "sensitive": true
+  },
+  {
+    "id": "com-3-08", "dimension": "communication", "level": 3, "type": "open",
+    "prompt": "Apa yang kamu pelajari tentang cara bertengkar dari orang tua atau keluarga di rumahmu?",
+    "followUp": "Bagian mana yang ingin kamu bawa, dan mana yang ingin kamu lakukan berbeda?",
+    "sensitive": true
+  },
+  {
+    "id": "com-3-09", "dimension": "communication", "level": 3, "type": "open",
+    "prompt": "Hal apa yang paling sulit kamu ucapkan ke orang yang kamu sayangi?",
+    "followUp": "Apa yang bisa kulakukan supaya hal itu terasa lebih mudah diucapkan?",
+    "sensitive": true
+  },
+  {
+    "id": "com-3-10", "dimension": "communication", "level": 3, "type": "open",
+    "prompt": "Kalau suatu hari kita berhenti saling bicara dengan baik, tanda pertama apa yang kamu harap kita sadari?",
+    "followUp": "Apa satu kebiasaan kecil yang bisa kita mulai dari sekarang untuk menjaganya?"
+  }
+]
