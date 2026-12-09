@@ -23,7 +23,8 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 ## Status
 - **Tahap 1 (analisis)**: selesai.
 - **Tahap 2 (PRD)**: `docs/PRD.md` v0.2 **disetujui Owen** (9 Des 2026), termasuk perbaikan protokol realtime idempoten, riwayat tidak disimpan otomatis, kasus host keluar, risiko Supabase dijeda.
-- Belum ada kode. Repo GitHub belum dibuat.
+- **Tahap 3 (desain)**: `design/index.html` + `design/tokens.css` v0.1, gaya "cozy desk" seperti portfolio Owen, **menunggu review Owen**. `tokens.css` akan dipakai ulang di aplikasi.
+- Belum ada kode aplikasi. Repo GitHub belum dibuat.
 
 ## Langkah berikutnya
 Tahap 3: desain UI/UX & sistem desain (milestone M2), paralel dengan draf konten dimensi Communication (30 pertanyaan) untuk direview Owen. M1 (fondasi repo) boleh dikerjakan setelah Owen setuju.
