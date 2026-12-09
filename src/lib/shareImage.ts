@@ -1,5 +1,5 @@
 import { DIMENSION_INFO, MATCH_INFO, formatNames, levelLabel } from './content';
-import { summarize } from './engine/engine';
+import { summarize, summarizeGuesses } from './engine/engine';
 import type { Match, Session } from './engine/types';
 
 /**
@@ -39,6 +39,14 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   return lines;
 }
 
+/** Tebak Aku: kalimat pengantar dari total tebakan (bukan skor per orang). */
+export function guessHeadlineFor(miss: number, answered: number): string {
+  if (answered === 0) return 'Belum ada pertanyaan yang dibuka.';
+  return miss
+    ? `${miss} tebakan meleset — itu bahan cerita terbaik malam ini.`
+    : 'Kalian sudah saling kenal dengan baik. Coba level yang lebih dalam!';
+}
+
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
@@ -72,9 +80,10 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   // Judul
   ctx.textAlign = 'center';
   ctx.fillStyle = C.paper; ctx.font = `700 104px ${HAND}`;
+  const tebak = s.game === 'tebak';
   ctx.fillText('Dua Cerita', W / 2, 220);
   ctx.fillStyle = C.gold; ctx.font = `400 40px ${HAND}`;
-  ctx.fillText('Kenali ceritanya, pahami orangnya.', W / 2, 280);
+  ctx.fillText(tebak ? '🔮 Tebak Aku — saling menebak, saling bercerita' : 'Kenali ceritanya, pahami orangnya.', W / 2, 280);
 
   // Nama + paket
   ctx.fillStyle = C.text; ctx.font = `800 54px ${SANS}`;
@@ -92,11 +101,20 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   ctx.fillText(`${dims}${levels} · ${sum.answered} pertanyaan`, W / 2, 455);
 
   // Kartu angka (sticky note)
-  const tiles: { key: Match; color: string }[] = [
-    { key: 'same', color: C.same }, { key: 'close', color: C.close },
-    { key: 'different', color: C.different }, { key: 'skipped', color: C.skipped },
-  ];
-  if (sum.counts.open) tiles.splice(3, 0, { key: 'open', color: C.paper });
+  const g = summarizeGuesses(s);
+  const tiles: { n: number; label: string; color: string }[] = tebak
+    ? [
+        { n: g.exact, label: 'tepat', color: C.same },
+        { n: g.near, label: 'hampir', color: C.close },
+        { n: g.miss, label: 'meleset', color: C.different },
+      ]
+    : (['same', 'close', 'different', 'open', 'skipped'] as Match[])
+        .filter((k) => k !== 'open' || sum.counts.open)
+        .map((k) => ({
+          n: sum.counts[k],
+          label: MATCH_INFO[k].label,
+          color: { same: C.same, close: C.close, different: C.different, open: C.paper, skipped: C.skipped }[k],
+        }));
   const gap = 28, tw = (W - 160 - gap * (tiles.length - 1)) / tiles.length, th = 230, ty = 530;
   tiles.forEach((t, i) => {
     const x = 80 + i * (tw + gap);
@@ -106,14 +124,15 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
     ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-tw / 2 + 6, -th / 2 + 10, tw, th);
     ctx.fillStyle = t.color; ctx.fillRect(-tw / 2, -th / 2, tw, th);
     ctx.fillStyle = C.ink; ctx.textAlign = 'center';
-    ctx.font = `800 96px ${SANS}`; ctx.fillText(String(sum.counts[t.key]), 0, 10);
-    ctx.font = `600 32px ${SANS}`; ctx.fillText(MATCH_INFO[t.key].label, 0, 70);
+    ctx.font = `800 96px ${SANS}`; ctx.fillText(String(t.n), 0, 10);
+    ctx.font = `600 32px ${SANS}`; ctx.fillText(t.label, 0, 70);
     ctx.restore();
   });
 
   // Kalimat pengantar
   ctx.fillStyle = C.gold; ctx.font = `400 46px ${HAND}`; ctx.textAlign = 'center';
-  wrap(ctx, headlineFor(sum.counts, sum.answered), W - 200).forEach((line, i) => ctx.fillText(line, W / 2, 870 + i * 60));
+  const headline = tebak ? guessHeadlineFor(g.miss, sum.answered) : headlineFor(sum.counts, sum.answered);
+  wrap(ctx, headline, W - 200).forEach((line, i) => ctx.fillText(line, W / 2, 870 + i * 60));
 
   // Catatan kertas
   const py = 1010, ph = 120;
@@ -123,7 +142,7 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   ctx.fillStyle = C.paper; roundRect(ctx, -380, -ph / 2, 760, ph, 18); ctx.fill();
   ctx.fillStyle = '#f3e7b8cc'; ctx.fillRect(-60, -ph / 2 - 16, 120, 32);
   ctx.fillStyle = C.ink; ctx.font = `700 40px ${HAND}`; ctx.textAlign = 'center';
-  ctx.fillText('Tidak ada jawaban benar atau salah.', 0, 14);
+  ctx.fillText(tebak ? 'Tebakan meleset? Itu bagian serunya.' : 'Tidak ada jawaban benar atau salah.', 0, 14);
   ctx.restore();
 
   // Meja kayu

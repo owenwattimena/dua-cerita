@@ -30,7 +30,7 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - **M8 (polesan)**: PWA via `vite-plugin-pwa` (ikon di `public/`, font Google di-cache, Satu HP jalan offline), bagikan gambar ringkasan `src/lib/shareImage.ts` (canvas 1080×1350, tanpa isi jawaban; Web Share API, cadangan unduh PNG), halaman Tentang + cara pasang.
 - **Pemain 2–8** (PRD v0.5): mode grup (3+) mengunci Keintiman dan membuang 26 pertanyaan `pairOnly`; `compare()` menerima daftar jawaban; label cap grup di `stampFor()`.
 - **M4 (Dua HP)**: selesai, tayang, dan sudah dicoba Owen di dua HP sungguhan (9 Des 2026): lancar. `src/lib/room.svelte.ts` (Supabase Realtime, host sebagai sumber kebenaran: `intent` bernomor urut → host, `state {rev, session, acks}` → semua; host migration; kirim ulang tiap 2 dtk), layar `TwoPhones.svelte` (buat/gabung, `#/dua-hp/<kode>` dari QR) + `Room.svelte` (`#/ruang/<kode>`: lobi, main, ringkasan). Komponen bersama `PackPicker`, `RevealView`. Proyek Supabase `ythcfvrafuvugrjrlvgx` (Tokyo); kunci di `.env.local` + repo secrets. Uji e2e multi-HP di scratchpad (tidak di repo).
-- **Tebak Aku** ([docs/TEBAK-AKU.md](docs/TEBAK-AKU.md), disetujui): T1 engine, T2 Satu HP, T3 Dua HP selesai (`Session.game`, `Round.target/guesses`, `judgeGuess`, `summarizeGuesses`; mode dipilih di `PackPicker`). Sisa: T4 polesan (gambar bagikan, Tentang).
+- **Tebak Aku** ([docs/TEBAK-AKU.md](docs/TEBAK-AKU.md), disetujui): T1–T4 selesai: engine (`Session.game`, `Round.target/guesses`, `judgeGuess`, `summarizeGuesses`), Satu HP, Dua HP, gambar bagikan + Tentang. Mode dipilih di `PackPicker`.
 - Perintah: `npm run dev`, `npm test`, `npm run check`, `npm run build`.
 
 ## Langkah berikutnya

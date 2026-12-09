@@ -1,6 +1,6 @@
 # Rancangan: mode Tebak Aku
 
-> Versi 0.1 · 9 Desember 2026 · Status: disetujui Owen (semua usulan di §8 diterima)
+> Versi 0.1 · 9 Desember 2026 · Status: disetujui Owen; T1–T4 selesai
 > Tambahan untuk [PRD.md](PRD.md). Belum ada kode.
 
 ## 1. Inti permainan

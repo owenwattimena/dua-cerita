@@ -2,7 +2,7 @@
   import { DIMENSION_INFO, MATCH_INFO, answerText, guessLabel, dimColor, formatNames, getQuestion, levelLabel } from '../lib/content';
   import { revealedRounds, summarize, summarizeGuesses } from '../lib/engine/engine';
   import type { Match, Session } from '../lib/engine/types';
-  import { headlineFor } from '../lib/shareImage';
+  import { guessHeadlineFor, headlineFor } from '../lib/shareImage';
 
   let { s }: { s: Session } = $props();
 
@@ -29,13 +29,7 @@
     { n: g.near, label: 'hampir', color: 'var(--match-close)' },
     { n: g.miss, label: 'meleset', color: 'var(--match-different)' },
   ]);
-  const guessHeadline = $derived(
-    sum.answered === 0
-      ? 'Belum ada pertanyaan yang dibuka.'
-      : g.miss
-        ? `${g.miss} tebakan meleset — itu bahan cerita terbaik malam ini.`
-        : 'Kalian sudah saling kenal dengan baik. Coba level yang lebih dalam!',
-  );
+  const guessHeadline = $derived(guessHeadlineFor(g.miss, sum.answered));
   const starred = $derived(sum.topics.filter((t) => t.starred));
   const nameOf = (id?: string) => s.players.find((p) => p.id === id)?.name ?? '';
 

@@ -10,7 +10,7 @@
     </div>
     <div class="paper">
       <h2 class="hand">Kenali ceritanya, pahami orangnya.</h2>
-      <p>Dua Cerita adalah permainan untuk dua orang yang ingin saling mengenal lebih dalam, pelan-pelan.</p>
+      <p>Dua Cerita adalah permainan untuk 2–8 orang yang ingin saling mengenal lebih dalam, pelan-pelan: pasangan, teman, atau keluarga.</p>
       <ul>
         <li>Tidak ada jawaban benar atau salah.</li>
         <li>Berbeda bukan berarti tidak cocok. Perbedaan adalah bahan obrolan.</li>
@@ -19,9 +19,18 @@
       </ul>
     </div>
     <div class="paper no-tape">
+      <h3 class="hand">Cara main</h3>
+      <ul>
+        <li><b>💬 Dua Cerita:</b> semua menjawab pertanyaan yang sama, lalu jawaban dibuka bersamaan dan dibandingkan.</li>
+        <li><b>🔮 Tebak Aku:</b> tiap pertanyaan punya satu tokoh yang menjawab tentang dirinya, yang lain menebak. Tebakan yang meleset justru bahan cerita terbaik.</li>
+        <li><b>Satu HP:</b> HP dioper bergantian. <b>HP masing-masing:</b> satu orang membuat ruang, yang lain bergabung dengan kode atau QR.</li>
+        <li>Main bertiga atau lebih, pertanyaan khusus pasangan dan dimensi Keintiman tidak dipakai.</li>
+      </ul>
+    </div>
+    <div class="paper no-tape">
       <h3 class="hand">Privasi</h3>
       <ul>
-        <li>Jawaban tidak disimpan di server mana pun.</li>
+        <li>Jawaban tidak disimpan di server mana pun. Saat main dari HP masing-masing, jawaban hanya lewat sebagai pesan antar-HP.</li>
         <li>Riwayat hanya tersimpan di HP ini, dan hanya bila kalian memilih “Simpan”.</li>
         <li>Riwayat bisa dihapus kapan saja dari halaman Riwayat.</li>
         <li>Tidak ada pelacakan atau iklan.</li>
