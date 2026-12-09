@@ -2,6 +2,7 @@
   import { DIMENSION_INFO, LEVEL_INFO, MATCH_INFO, answerText, dimColor, getQuestion } from '../lib/content';
   import { revealedRounds, summarize } from '../lib/engine/engine';
   import type { Match, Session } from '../lib/engine/types';
+  import { headlineFor } from '../lib/shareImage';
 
   let { s }: { s: Session } = $props();
 
@@ -18,14 +19,7 @@
   ];
   const tiles = $derived(TILES.filter((t) => t.key !== 'open' || sum.counts.open > 0));
 
-  const headline = $derived.by(() => {
-    const { same, different, close } = sum.counts;
-    if (sum.answered === 0) return 'Belum ada pertanyaan yang dibuka. Lain kali, ya.';
-    const parts: string[] = [];
-    if (same + close) parts.push(`${same + close} titik temu untuk dirayakan`);
-    if (different) parts.push(`${different} cerita berbeda untuk didengarkan`);
-    return parts.length ? parts.join(', ') + '.' : 'Banyak cerita baru untuk saling didengarkan.';
-  });
+  const headline = $derived(headlineFor(sum.counts, sum.answered));
 
   const date = $derived(new Date(s.startedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
 </script>

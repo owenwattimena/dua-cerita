@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from '../components/ShareButton.svelte';
   import SummaryView from '../components/SummaryView.svelte';
   import { DIMENSION_INFO, LEVEL_INFO, dimColor } from '../lib/content';
   import { go, router } from '../lib/router.svelte';
@@ -31,6 +32,7 @@
 
     {#if selected}
       <SummaryView s={selected} />
+      <ShareButton s={selected} />
     {:else}
       <p class="muted info">Tersimpan hanya di HP ini.</p>
       {#if list.length === 0}

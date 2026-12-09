@@ -27,7 +27,8 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - Konten **lengkap (M5 + M7)**: 430 pertanyaan = Pemanasan 30 (`icebreaker.json`) + 10 dimensi × 40 (Level 0–3 × 10). Spiritual lintas iman; Keintiman tidak eksplisit. Urutan tampil dimensi di `src/lib/content.ts` (ringan → pribadi).
 - **M1 (fondasi)**: Vite 8 + Svelte 5 + TS, skema Zod (`src/content/schema.ts`) + tes Vitest, workflow `.github/workflows/deploy.yml`, `base: '/dua-cerita/'`. **Selesai**: tayang di https://owenwattimena.github.io/dua-cerita/ (Pages source: GitHub Actions). Remote pakai SSH; CLI `gh` tidak terpasang, cek status Actions lewat API publik.
 - **M3 (engine + Satu HP)**: selesai di lokal. Engine murni `src/lib/engine/` (reduce, compare, summarize, pickQuestions) + 25 tes; layar di `src/screens/`, state di `src/lib/game.svelte.ts`, localStorage di `src/lib/storage.ts`, hash router `src/lib/router.svelte.ts`. Mode Dua HP masih layar "Segera hadir".
+- **M8 (polesan)**: PWA via `vite-plugin-pwa` (ikon di `public/`, font Google di-cache, Satu HP jalan offline), bagikan gambar ringkasan `src/lib/shareImage.ts` (canvas 1080×1350, tanpa isi jawaban; Web Share API, cadangan unduh PNG), halaman Tentang + cara pasang.
 - Perintah: `npm run dev`, `npm test`, `npm run check`, `npm run build`.
 
 ## Langkah berikutnya
-M4: mode Dua HP dengan Supabase Realtime (butuh `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` dari Owen, simpan di repo secrets dan `.env.local`).
+M6 (uji coba nyata oleh Owen) dan M4: mode Dua HP dengan Supabase Realtime (butuh `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` dari Owen, simpan di repo secrets dan `.env.local`).

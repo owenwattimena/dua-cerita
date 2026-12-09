@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from '../components/ShareButton.svelte';
   import SummaryView from '../components/SummaryView.svelte';
   import type { Session } from '../lib/engine/types';
   import { closeSession, game } from '../lib/game.svelte';
@@ -28,6 +29,7 @@
   <main class="dc screen">
     <div class="screen-body">
       <SummaryView {s} />
+      <ShareButton {s} />
       {#if saved === 'ask'}
         <div class="toast-soft">💾 Simpan sesi ini di HP ini? Jawaban {s.players[1].name} juga ikut tersimpan.</div>
         <div class="row">

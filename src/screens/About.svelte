@@ -27,6 +27,14 @@
         <li>Tidak ada pelacakan atau iklan.</li>
       </ul>
     </div>
+    <div class="paper no-tape">
+      <h3 class="hand">Pasang di HP</h3>
+      <ul>
+        <li><b>Android (Chrome):</b> menu ⋮ → “Tambahkan ke layar utama” atau “Instal aplikasi”.</li>
+        <li><b>iPhone (Safari):</b> tombol Bagikan → “Tambah ke Layar Utama”.</li>
+        <li>Setelah dipasang, mode Satu HP tetap bisa dimainkan tanpa internet.</li>
+      </ul>
+    </div>
   </div>
 </main>
 
