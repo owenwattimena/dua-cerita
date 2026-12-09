@@ -26,7 +26,8 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - **Tahap 3 (desain)**: `design/index.html` + `design/tokens.css` v0.1, gaya "cozy desk" seperti portfolio Owen, **menunggu review Owen**. `tokens.css` akan dipakai ulang di aplikasi.
 - Konten: `src/content/communication.json` (30 draf, disetujui Owen).
 - **M1 (fondasi)**: Vite 8 + Svelte 5 + TS, skema Zod (`src/content/schema.ts`) + tes Vitest, workflow `.github/workflows/deploy.yml`, `base: '/dua-cerita/'`. **Selesai**: tayang di https://owenwattimena.github.io/dua-cerita/ (Pages source: GitHub Actions). Remote pakai SSH; CLI `gh` tidak terpasang, cek status Actions lewat API publik.
+- **M3 (engine + Satu HP)**: selesai di lokal. Engine murni `src/lib/engine/` (reduce, compare, summarize, pickQuestions) + 25 tes; layar di `src/screens/`, state di `src/lib/game.svelte.ts`, localStorage di `src/lib/storage.ts`, hash router `src/lib/router.svelte.ts`. Mode Dua HP masih layar "Segera hadir".
 - Perintah: `npm run dev`, `npm test`, `npm run check`, `npm run build`.
 
 ## Langkah berikutnya
-M3: engine (reducer murni) + mode Satu HP.
+M4: mode Dua HP dengan Supabase Realtime (butuh `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` dari Owen, simpan di repo secrets dan `.env.local`).

@@ -1,0 +1,55 @@
+import type { Dimension, Level, Question } from '../content/schema';
+import type { Answer, Match } from './engine/types';
+
+// Semua file konten dimuat. Dengan 300 pertanyaan ukurannya masih kecil (±100 KB mentah).
+const files = import.meta.glob<{ default: Question[] }>('../content/*.json', { eager: true });
+
+export const QUESTIONS: Question[] = Object.values(files).flatMap((m) => m.default);
+const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+export const getQuestion = (id: string) => byId.get(id);
+
+/** Dimensi yang sudah punya konten. */
+export const AVAILABLE_DIMENSIONS = [...new Set(QUESTIONS.map((q) => q.dimension))];
+
+export const DIMENSION_INFO: Record<Dimension, { name: string; emoji: string; hint: string }> = {
+  emotional: { name: 'Emosi', emoji: '💗', hint: 'perasaan & cara memulihkan diri' },
+  financial: { name: 'Keuangan', emoji: '🪙', hint: 'uang & kebiasaan' },
+  spiritual: { name: 'Spiritual', emoji: '🕯️', hint: 'iman, nilai & makna' },
+  communication: { name: 'Komunikasi', emoji: '💬', hint: 'cara bicara & bertengkar' },
+  commitment: { name: 'Komitmen', emoji: '🤝', hint: 'janji & kesetiaan' },
+  family: { name: 'Keluarga', emoji: '🏡', hint: 'rumah & orang-orang terdekat' },
+  vision: { name: 'Visi & Tujuan', emoji: '🧭', hint: 'mau ke mana' },
+  lifestyle: { name: 'Gaya Hidup', emoji: '☕', hint: 'hari-hari biasa' },
+  career: { name: 'Karier', emoji: '🌱', hint: 'kerja & bertumbuh' },
+  intimacy: { name: 'Keintiman', emoji: '🫶', hint: 'kedekatan & bahasa kasih' },
+};
+
+export const dimColor = (d: Dimension) => `var(--dim-${d})`;
+
+export const LEVEL_INFO: Record<Level, { name: string; hint: string }> = {
+  1: { name: 'Kenal', hint: 'ringan, untuk pemanasan' },
+  2: { name: 'Paham', hint: 'mulai lebih dalam' },
+  3: { name: 'Selaras', hint: 'topik besar & pribadi' },
+};
+
+export const MATCH_INFO: Record<Match, { label: string; stamp: string }> = {
+  same: { label: 'sama', stamp: 'Sama!' },
+  close: { label: 'dekat', stamp: 'Dekat' },
+  different: { label: 'beda', stamp: 'Beda — menarik!' },
+  open: { label: 'cerita', stamp: 'Dua cerita' },
+  skipped: { label: 'dilewati', stamp: 'Dilewati' },
+};
+
+/** Teks jawaban untuk ditampilkan. */
+export function answerText(q: Question | undefined, a: Answer | undefined): string {
+  if (!a) return '—';
+  switch (a.kind) {
+    case 'skipped': return 'Dilewati';
+    case 'text': return `“${a.text}”`;
+    case 'option': return q?.options?.[a.index] ?? '—';
+    case 'scale': {
+      const s = q?.scale;
+      return s ? `${a.value} dari 5 (${s.minLabel} → ${s.maxLabel})` : String(a.value);
+    }
+  }
+}

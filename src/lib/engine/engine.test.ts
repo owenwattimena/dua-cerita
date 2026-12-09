@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'vitest';
+import { compare, createSession, reduce, summarize } from './engine';
+import { pickQuestions } from './pack';
+import type { Answer, GameEvent, Question, Session } from './types';
+
+const q = (id: string, type: Question['type'], extra: Partial<Question> = {}): Question => ({
+  id, dimension: 'communication', level: 1, type, prompt: 'P?', followUp: 'F', ...extra,
+});
+const Q: Record<string, Question> = {
+  'com-1-01': q('com-1-01', 'wyr', { options: ['a', 'b'] }),
+  'com-1-02': q('com-1-02', 'scale', { scale: { min: 1, max: 5, minLabel: 'x', maxLabel: 'y' } }),
+  'com-1-03': q('com-1-03', 'open'),
+};
+const lookup = (id: string) => Q[id];
+const A = 'andi', M = 'maria', AT = '2026-12-09T20:00:00Z';
+
+const opt = (index: number): Answer => ({ kind: 'option', index });
+const skip: Answer = { kind: 'skipped' };
+
+function start(ids = Object.keys(Q)): Session {
+  return createSession({
+    id: 's1', mode: 'local',
+    players: [{ id: A, name: 'Andi' }, { id: M, name: 'Maria' }],
+    config: { dimensions: ['communication'], levels: [1], count: ids.length },
+    questionIds: ids, at: AT,
+  });
+}
+const run = (s: Session, ...events: GameEvent[]) => events.reduce((acc, e) => reduce(acc, e, lookup), s);
+const lock = (qIndex: number, playerId: string, answer: Answer): GameEvent => ({ type: 'lock', qIndex, playerId, answer });
+const next = (qIndex: number, playerId: string): GameEvent => ({ type: 'next', qIndex, playerId, at: AT });
+
+describe('compare', () => {
+  it('opsi sama / beda', () => {
+    expect(compare(Q['com-1-01'], opt(0), opt(0))).toBe('same');
+    expect(compare(Q['com-1-01'], opt(0), opt(1))).toBe('different');
+  });
+  it('skala: selisih 0 sama, 1 dekat, ≥2 beda', () => {
+    const s = (value: number): Answer => ({ kind: 'scale', value });
+    expect(compare(Q['com-1-02'], s(3), s(3))).toBe('same');
+    expect(compare(Q['com-1-02'], s(3), s(4))).toBe('close');
+    expect(compare(Q['com-1-02'], s(1), s(3))).toBe('different');
+  });
+  it('dilewati menang atas segalanya', () => {
+    expect(compare(Q['com-1-01'], skip, opt(0))).toBe('skipped');
+  });
+  it('teks (termasuk skenario campuran opsi + teks) jadi open', () => {
+    expect(compare(Q['com-1-01'], { kind: 'text', text: 'x' }, opt(0))).toBe('open');
+  });
+});
+
+describe('reduce', () => {
+  it('jawaban tersembunyi sampai keduanya mengunci', () => {
+    let s = run(start(), lock(0, A, opt(0)));
+    expect(s.phase).toBe('answering');
+    expect(s.rounds[0].match).toBeUndefined();
+    s = run(s, lock(0, M, opt(1)));
+    expect(s.phase).toBe('reveal');
+    expect(s.rounds[0].match).toBe('different');
+  });
+
+  it('idempoten: lock ganda tidak mengubah jawaban', () => {
+    const s1 = run(start(), lock(0, A, opt(0)));
+    const s2 = run(s1, lock(0, A, opt(1)));
+    expect(s2).toEqual(s1);
+  });
+
+  it('urutan event tidak mengubah hasil', () => {
+    const a = run(start(), lock(0, A, opt(0)), lock(0, M, opt(0)));
+    const b = run(start(), lock(0, M, opt(0)), lock(0, A, opt(0)));
+    expect(a.rounds[0].match).toBe(b.rounds[0].match);
+    expect(a.phase).toBe(b.phase);
+  });
+
+  it('mengabaikan event untuk pertanyaan lain atau pemain asing', () => {
+    const s = start();
+    expect(run(s, lock(1, A, opt(0)))).toEqual(s);
+    expect(run(s, lock(0, 'orang-lain', opt(0)))).toEqual(s);
+  });
+
+  it('unlock membolehkan ubah jawaban sebelum diungkap', () => {
+    const s = run(start(), lock(0, A, opt(0)), { type: 'unlock', qIndex: 0, playerId: A }, lock(0, A, opt(1)));
+    expect(s.rounds[0].answers[A]).toEqual(opt(1));
+  });
+
+  it('lanjut hanya setelah kedua pemain menekan Lanjut', () => {
+    let s = run(start(), lock(0, A, opt(0)), lock(0, M, opt(0)), next(0, A));
+    expect(s.qIndex).toBe(0);
+    s = run(s, next(0, A), next(0, M));
+    expect(s.qIndex).toBe(1);
+    expect(s.phase).toBe('answering');
+  });
+
+  it('selesai setelah pertanyaan terakhir', () => {
+    const s = run(start(['com-1-03']), lock(0, A, skip), lock(0, M, { kind: 'text', text: 'hai' }), next(0, A), next(0, M));
+    expect(s.phase).toBe('done');
+    expect(s.endedAt).toBe(AT);
+    expect(s.rounds[0].match).toBe('skipped');
+  });
+
+  it('bintang bisa dipasang dan dilepas setelah diungkap', () => {
+    let s = run(start(), { type: 'star', qIndex: 0, playerId: A, starred: true });
+    expect(s.rounds[0].starredBy).toEqual([]); // belum diungkap
+    s = run(s, lock(0, A, opt(0)), lock(0, M, opt(0)), { type: 'star', qIndex: 0, playerId: A, starred: true });
+    expect(s.rounds[0].starredBy).toEqual([A]);
+    s = run(s, { type: 'star', qIndex: 0, playerId: A, starred: false });
+    expect(s.rounds[0].starredBy).toEqual([]);
+  });
+
+  it('end mengakhiri sesi kapan saja', () => {
+    const s = run(start(), { type: 'end', at: AT });
+    expect(s.phase).toBe('done');
+  });
+});
+
+describe('summarize', () => {
+  it('menghitung dari ronde yang diungkap saja, topik = beda + bintang', () => {
+    const s = run(
+      start(),
+      lock(0, A, opt(0)), lock(0, M, opt(1)), next(0, A), next(0, M),
+      lock(1, A, { kind: 'scale', value: 2 }), lock(1, M, { kind: 'scale', value: 2 }),
+      { type: 'star', qIndex: 1, playerId: M, starred: true },
+      { type: 'end', at: AT },
+    );
+    const sum = summarize(s);
+    expect(sum.answered).toBe(2);
+    expect(sum.counts).toMatchObject({ same: 1, different: 1 });
+    expect(sum.topics.map((t) => t.qIndex)).toEqual([1, 0]); // berbintang dulu
+  });
+});
+
+describe('pickQuestions', () => {
+  const pool = Array.from({ length: 10 }, (_, i) => q(`com-1-${String(i).padStart(2, '0')}`, 'open'));
+  const cfg = { dimensions: ['communication' as const], levels: [1 as const], count: 4 };
+
+  it('mengambil sejumlah count tanpa duplikat', () => {
+    const ids = pickQuestions(pool, cfg, new Set());
+    expect(ids).toHaveLength(4);
+    expect(new Set(ids).size).toBe(4);
+  });
+  it('mendahulukan yang belum pernah dimainkan', () => {
+    const seen = new Set(pool.slice(0, 7).map((x) => x.id));
+    const ids = pickQuestions(pool, { ...cfg, count: 3 }, seen);
+    expect(ids.every((id) => !seen.has(id))).toBe(true);
+  });
+  it('menyaring level', () => {
+    expect(pickQuestions(pool, { ...cfg, levels: [2] }, new Set())).toEqual([]);
+  });
+});

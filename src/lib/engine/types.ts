@@ -1,0 +1,56 @@
+import type { Dimension, Level, Question } from '../../content/schema';
+
+export type { Dimension, Level, Question };
+
+export type Answer =
+  | { kind: 'option'; index: number }
+  | { kind: 'scale'; value: number }
+  | { kind: 'text'; text: string }
+  | { kind: 'skipped' };
+
+export type Match = 'same' | 'close' | 'different' | 'open' | 'skipped';
+
+export interface Player {
+  id: string;
+  name: string;
+}
+
+export interface Round {
+  /** key: playerId */
+  answers: Record<string, Answer>;
+  starredBy: string[];
+  /** pemain yang sudah menekan "Lanjut" */
+  nextBy: string[];
+  /** terisi saat kedua jawaban terkunci (fase ungkap) */
+  match?: Match;
+}
+
+export interface PackConfig {
+  dimensions: Dimension[];
+  levels: Level[];
+  count: number;
+}
+
+export interface Session {
+  id: string;
+  mode: 'local' | 'realtime';
+  roomCode?: string;
+  players: [Player, Player];
+  config: PackConfig;
+  questionIds: string[];
+  rounds: Round[];
+  qIndex: number;
+  phase: 'answering' | 'reveal' | 'done';
+  startedAt: string;
+  endedAt?: string;
+}
+
+/** Event yang sama dipakai mode Satu HP (lokal) dan Dua HP (realtime, M4). */
+export type GameEvent =
+  | { type: 'lock'; qIndex: number; playerId: string; answer: Answer }
+  | { type: 'unlock'; qIndex: number; playerId: string }
+  | { type: 'star'; qIndex: number; playerId: string; starred: boolean }
+  | { type: 'next'; qIndex: number; playerId: string; at: string }
+  | { type: 'end'; at: string };
+
+export type QuestionLookup = (id: string) => Question | undefined;

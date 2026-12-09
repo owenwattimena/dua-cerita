@@ -1,2 +1,38 @@
 html, body { margin: 0; min-height: 100%; background: var(--night); }
 #app { min-height: 100dvh; }
+button { font-family: inherit; }
+
+/* Kerangka layar: isi di atas, meja (tombol) di bawah */
+.screen {
+    min-height: 100dvh; max-width: 480px; margin: 0 auto;
+    display: flex; flex-direction: column;
+}
+.screen-body {
+    flex: 1; display: flex; flex-direction: column; gap: 16px;
+    padding: calc(16px + env(safe-area-inset-top)) 20px 20px;
+}
+.screen > .desk { position: sticky; bottom: 0; z-index: 2; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; min-height: 40px; }
+.topbar .title { font: 700 1.3rem var(--hand); }
+.topbar .count { font: 600 .85rem var(--mono); color: var(--muted); }
+.icon-btn {
+    background: none; border: 0; color: var(--text); cursor: pointer;
+    font: 700 1.4rem var(--sans); width: 40px; height: 40px; border-radius: 50%;
+}
+.icon-btn:focus-visible { outline: 3px solid var(--gold); }
+
+.stack { display: grid; gap: 10px; }
+.row { display: flex; gap: 10px; }
+.spacer { flex: 1; }
+.center { text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.desk .btn-ghost { color: #f3e2c8; border-color: #f3e2c860; }
+.desk .row > .btn-ghost { flex: 0 0 38%; }
+.desk .btn-link { color: #f3e2c8; }
+.desk-note { margin: 10px 0 0; text-align: center; font-size: .85rem; color: #f3e2c8; }
+
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.opt { -webkit-tap-highlight-color: transparent; }
+.opt:focus-visible, .scale button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
