@@ -142,7 +142,8 @@ describe('pickQuestions', () => {
     const ids = pickQuestions(pool, { ...cfg, count: 3 }, seen);
     expect(ids.every((id) => !seen.has(id))).toBe(true);
   });
-  it('menyaring level', () => {
+  it('menyaring level (termasuk Level 0)', () => {
+    expect(pickQuestions(pool, { ...cfg, levels: [0] }, new Set())).toEqual([]);
     expect(pickQuestions(pool, { ...cfg, levels: [2] }, new Set())).toEqual([]);
   });
 });

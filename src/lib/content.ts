@@ -9,13 +9,13 @@ const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
 export const getQuestion = (id: string) => byId.get(id);
 
 const present = new Set(QUESTIONS.map((q) => q.dimension));
-/** Paket Kenalan tersedia? (ditampilkan paling atas, terpisah) */
+/** Paket Pemanasan tersedia? (ditampilkan paling atas, terpisah) */
 export const HAS_ICEBREAKER = present.has('icebreaker');
-/** Dimensi utama yang sudah punya konten (tanpa Kenalan). */
+/** Dimensi utama yang sudah punya konten (tanpa Pemanasan). */
 export const AVAILABLE_DIMENSIONS = [...present].filter((d) => d !== 'icebreaker');
 
 export const DIMENSION_INFO: Record<Dimension, { name: string; emoji: string; hint: string }> = {
-  icebreaker: { name: 'Kenalan', emoji: '👋', hint: 'ringan, untuk yang baru kenal' },
+  icebreaker: { name: 'Pemanasan', emoji: '👋', hint: 'ringan, untuk yang baru kenal' },
   emotional: { name: 'Emosi', emoji: '💗', hint: 'perasaan & cara memulihkan diri' },
   financial: { name: 'Keuangan', emoji: '🪙', hint: 'uang & kebiasaan' },
   spiritual: { name: 'Spiritual', emoji: '🕯️', hint: 'iman, nilai & makna' },
@@ -31,6 +31,7 @@ export const DIMENSION_INFO: Record<Dimension, { name: string; emoji: string; hi
 export const dimColor = (d: Dimension) => `var(--dim-${d})`;
 
 export const LEVEL_INFO: Record<Level, { name: string; hint: string }> = {
+  0: { name: 'Kenalan', hint: 'sangat ringan, untuk yang baru kenal' },
   1: { name: 'Kenal', hint: 'ringan, untuk pemanasan' },
   2: { name: 'Paham', hint: 'mulai lebih dalam' },
   3: { name: 'Selaras', hint: 'topik besar & pribadi' },

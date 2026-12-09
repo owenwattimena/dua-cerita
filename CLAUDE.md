@@ -17,7 +17,7 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - Tanpa skor/persentase/label "cocok". Ringkasan hanya: sama / dekat / beda / dilewati + topik untuk dibahas.
 
 - Dimensi Spiritual memakai **bahasa lintas iman**.
-- **Claude menulis draf 300 pertanyaan** per dimensi, Owen mereview.
+- **Claude menulis draf pertanyaan** per dimensi (Level 0 Kenalan 10 + Level 1–3 masing-masing 10), Owen mereview. Paket umum `icebreaker` tampil sebagai "Pemanasan".
 - Penomoran: "Tahap 1–5" = tahap kerja dari brief Owen; tabel PRD §14 = milestone **M1–M8** (di dalam tahap 3–5).
 
 ## Status

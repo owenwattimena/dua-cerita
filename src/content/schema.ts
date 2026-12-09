@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** 'icebreaker' = paket Kenalan: pemanasan ringan, hanya Level 1, tidak ikut "Campur". */
+/** 'icebreaker' = paket Pemanasan: lintas topik, hanya Level 1, tidak ikut "Campur". */
 export const DIMENSIONS = [
   'icebreaker', 'emotional', 'financial', 'spiritual', 'communication', 'commitment',
   'family', 'vision', 'lifestyle', 'career', 'intimacy',
@@ -14,14 +14,15 @@ export const DIMENSION_PREFIX: Record<Dimension, string> = {
 };
 
 export const DimensionSchema = z.enum(DIMENSIONS);
-export const LevelSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+/** 0 Kenalan (sangat ringan), 1 Kenal, 2 Paham, 3 Selaras */
+export const LevelSchema = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]);
 export const QuestionTypeSchema = z.enum(['wyr', 'choice', 'scale', 'scenario', 'open']);
 
 const text = z.string().trim().min(1);
 
 export const QuestionSchema = z
   .object({
-    id: z.string().regex(/^[a-z]{3}-[1-3]-\d{2}$/),
+    id: z.string().regex(/^[a-z]{3}-[0-3]-\d{2}$/),
     dimension: DimensionSchema,
     level: LevelSchema,
     type: QuestionTypeSchema,
@@ -48,7 +49,7 @@ export const QuestionSchema = z
     if ((q.type === 'scale' || q.type === 'open') && n > 0) issue(`${q.type} tidak boleh punya opsi`);
     if ((q.type === 'scale') !== (q.scale !== undefined)) issue('field scale hanya (dan wajib) untuk tipe scale');
     if (q.allowText && q.type !== 'scenario') issue('allowText hanya untuk scenario');
-    if (q.dimension === 'icebreaker' && q.level !== 1) issue('paket Kenalan hanya Level 1');
+    if (q.dimension === 'icebreaker' && q.level !== 1) issue('paket Pemanasan hanya Level 1');
     if (q.options && new Set(q.options).size !== n) issue('ada opsi ganda');
   });
 

@@ -9,12 +9,12 @@
   let name1 = $state(saved[0]);
   let name2 = $state(saved[1]);
   let dim = $state<Dimension | 'mix'>(HAS_ICEBREAKER ? 'icebreaker' : (AVAILABLE_DIMENSIONS[0] ?? 'mix'));
-  let level = $state<Level>(1);
+  let level = $state<Level>(0);
   let count = $state(10);
 
   const dimensions = $derived<Dimension[]>(dim === 'mix' ? AVAILABLE_DIMENSIONS : [dim]);
   const isIce = $derived(dim === 'icebreaker');
-  /** Kenalan hanya punya Level 1. */
+  /** Pemanasan hanya punya Level 1. */
   const levels = $derived<Level[]>(isIce ? [1] : [level]);
   const available = $derived(QUESTIONS.filter((q) => dimensions.includes(q.dimension) && levels.includes(q.level)).length);
   const ready = $derived(name1.trim() && name2.trim() && available > 0);
@@ -43,7 +43,7 @@
     <div class="notes" role="radiogroup" aria-label="Paket">
       {#if HAS_ICEBREAKER}
         <button class="note pick wide" role="radio" aria-checked={isIce} style="--c:{dimColor('icebreaker')};--tilt:-.8deg" onclick={() => (dim = 'icebreaker')}>
-          <b>{DIMENSION_INFO.icebreaker.emoji} Kenalan</b><small>Baru pertama ketemu? Mulai dari sini — ringan dan santai.</small>
+          <b>{DIMENSION_INFO.icebreaker.emoji} Pemanasan</b><small>Baru pertama ketemu? Mulai dari sini — ringan dan santai.</small>
         </button>
       {/if}
       {#each AVAILABLE_DIMENSIONS as d, i}
@@ -65,7 +65,7 @@
     <div>
       <p class="label wall">Seberapa dalam?</p>
       <div class="row" role="radiogroup" aria-label="Level">
-        {#each [1, 2, 3] as const as l}
+        {#each [0, 1, 2, 3] as const as l}
           <button class="opt lvl" role="radio" aria-checked={level === l} style="--c:var(--gold)" onclick={() => (level = l)}>
             <b>{LEVEL_INFO[l].name}</b>
             <span class="level-dots">{#each [1, 2, 3] as d}<i class:on={d <= l}></i>{/each}</span>
@@ -106,7 +106,7 @@
   .pick[aria-checked='true'] { outline: 3px solid var(--paper); outline-offset: 2px; }
   .soon { margin: 0; font-size: .85rem; }
   .wall { color: var(--muted); }
-  .lvl { flex: 1; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 6px; font-size: .9rem; }
+  .lvl { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 6px; font-size: .9rem; }
   .count { align-items: center; justify-content: space-between; }
   .chip { border: 0; cursor: pointer; font-size: .9rem; }
 </style>

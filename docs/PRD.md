@@ -1,7 +1,7 @@
 # Dua Cerita — Product Requirement Document
 
 > *"Kenali Ceritanya, Pahami Orangnya."*
-> Versi dokumen: 0.3 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Kenalan)
+> Versi dokumen: 0.4 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Pemanasan, v0.4: Level 0 Kenalan)
 
 ---
 
@@ -51,12 +51,13 @@ Kedua mode memakai mesin permainan yang sama. Bedanya hanya di *transport* (loka
 ## 5. Konten
 
 ### 5.1 Struktur
-- 10 dimensi × 3 level × 10 pertanyaan = **300 pertanyaan**.
+- 10 dimensi × (10 pertanyaan Level 0 + 3 level × 10) = **400 pertanyaan**, ditambah 30 pertanyaan paket Pemanasan.
 - Dimensi: `emotional`, `financial`, `spiritual`, `communication`, `commitment`, `family`, `vision`, `lifestyle`, `career`, `intimacy`.
-- Level: `1` Awareness, `2` Understanding, `3` Compatibility.
+- Level: `0` Kenalan (sangat ringan, ditambahkan v0.4), `1` Awareness / Kenal, `2` Understanding / Paham, `3` Compatibility / Selaras.
 
-### 5.1a Paket Kenalan (ditambahkan v0.3)
-- Paket pemanasan `icebreaker` (awalan id `ice`), **30 pertanyaan, hanya Level 1**, untuk orang yang baru pertama ketemu.
+### 5.1a Paket Pemanasan & Level Kenalan (v0.3–v0.4)
+- Paket **Pemanasan** `icebreaker` (awalan id `ice`), **30 pertanyaan lintas topik, hanya Level 1**, untuk orang yang baru pertama ketemu.
+- **Level 0 "Kenalan"** di setiap dimensi: 10 pertanyaan sangat ringan per dimensi, supaya topik seperti Keuangan atau Spiritual pun bisa dimulai pelan-pelan. Level ini menjadi pilihan bawaan.
 - Topik sehari-hari (makanan, akhir pekan, hobi, kebiasaan kecil); **tidak menyebut "pasangan"** atau mengandaikan sudah ada hubungan.
 - Tampil paling atas di pemilihan paket dan menjadi pilihan bawaan; pilihan level disembunyikan. Tidak ikut "Campur".
 - Level 1 dimensi lain memakai bahasa netral ("orang terdekat") agar tetap pas untuk yang baru PDKT.
@@ -220,7 +221,7 @@ Kanal: `room:<kode>`. Presence membawa `{ playerId, name, role: 'host'|'guest' }
 ```ts
 type Dimension = 'emotional' | 'financial' | 'spiritual' | 'communication' | 'commitment'
                | 'family' | 'vision' | 'lifestyle' | 'career' | 'intimacy';
-type Level = 1 | 2 | 3;
+type Level = 0 | 1 | 2 | 3;
 type QuestionType = 'wyr' | 'choice' | 'scale' | 'scenario' | 'open';
 
 interface Question {
@@ -286,7 +287,7 @@ interface Session {
 
 ## 13. Keputusan yang sudah diambil
 1. **Dimensi Spiritual**: bahasa lintas iman.
-2. **Penulis 300 pertanyaan**: Claude menulis draf per dimensi, Owen mereview dan menyetujui.
+2. **Penulis pertanyaan**: Claude menulis draf per dimensi, Owen mereview dan menyetujui.
 3. **Tahapan**: lima tahap kerja dari brief Owen tetap berlaku (1 analisis, 2 PRD, 3 desain UI/UX, 4 implementasi, 5 pengujian). Tabel di §14 adalah **milestone M1–M8** di dalam tahap 3–5.
 
 ## 14. Milestone pengembangan
@@ -298,5 +299,5 @@ interface Session {
 | M4. Mode Dua HP | Supabase Realtime, lobi, kode/QR, sinkronisasi, pulih koneksi | Dua HP berbeda menyelesaikan sesi, termasuk saat satu HP sempat terputus |
 | M5. Konten MVP | Lengkapi 3 dimensi × 30 pertanyaan (Communication dari M2, + Lifestyle, Vision) | Lolos validasi + direview Owen |
 | M6. Uji coba nyata | Dimainkan pasangan sungguhan, perbaikan | Masukan utama sudah ditangani |
-| M7. Konten lengkap | 7 dimensi sisanya (210 pertanyaan) | 300 pertanyaan lolos validasi + review |
+| M7. Konten lengkap | 7 dimensi sisanya (7 × 40 = 280 pertanyaan) | 400 pertanyaan dimensi + 30 Pemanasan lolos validasi + review |
 | M8. Polesan | PWA install, bagikan gambar ringkasan, halaman Tentang | Siap dibagikan publik |
