@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AVAILABLE_DIMENSIONS, DIMENSION_INFO, LEVEL_INFO, QUESTIONS, dimColor } from '../lib/content';
+  import { AVAILABLE_DIMENSIONS, DIMENSION_INFO, HAS_ICEBREAKER, LEVEL_INFO, QUESTIONS, dimColor } from '../lib/content';
   import type { Dimension, Level } from '../lib/engine/types';
   import { go } from '../lib/router.svelte';
   import { startLocal } from '../lib/game.svelte';
@@ -8,16 +8,19 @@
   const saved = storage.localNames();
   let name1 = $state(saved[0]);
   let name2 = $state(saved[1]);
-  let dim = $state<Dimension | 'mix'>(AVAILABLE_DIMENSIONS[0] ?? 'mix');
+  let dim = $state<Dimension | 'mix'>(HAS_ICEBREAKER ? 'icebreaker' : (AVAILABLE_DIMENSIONS[0] ?? 'mix'));
   let level = $state<Level>(1);
   let count = $state(10);
 
   const dimensions = $derived<Dimension[]>(dim === 'mix' ? AVAILABLE_DIMENSIONS : [dim]);
-  const available = $derived(QUESTIONS.filter((q) => dimensions.includes(q.dimension) && q.level === level).length);
+  const isIce = $derived(dim === 'icebreaker');
+  /** Kenalan hanya punya Level 1. */
+  const levels = $derived<Level[]>(isIce ? [1] : [level]);
+  const available = $derived(QUESTIONS.filter((q) => dimensions.includes(q.dimension) && levels.includes(q.level)).length);
   const ready = $derived(name1.trim() && name2.trim() && available > 0);
 
   function start() {
-    startLocal([name1.trim(), name2.trim()], { dimensions, levels: [level], count });
+    startLocal([name1.trim(), name2.trim()], { dimensions, levels, count });
     go('main');
   }
 </script>
@@ -37,7 +40,12 @@
     </div>
 
     <p class="hand ask">Mau ngobrol soal apa?</p>
-    <div class="notes" role="radiogroup" aria-label="Dimensi">
+    <div class="notes" role="radiogroup" aria-label="Paket">
+      {#if HAS_ICEBREAKER}
+        <button class="note pick wide" role="radio" aria-checked={isIce} style="--c:{dimColor('icebreaker')};--tilt:-.8deg" onclick={() => (dim = 'icebreaker')}>
+          <b>{DIMENSION_INFO.icebreaker.emoji} Kenalan</b><small>Baru pertama ketemu? Mulai dari sini — ringan dan santai.</small>
+        </button>
+      {/if}
       {#each AVAILABLE_DIMENSIONS as d, i}
         <button class="note pick" role="radio" aria-checked={dim === d} style="--c:{dimColor(d)};--tilt:{i % 2 ? 1 : -1.5}deg" onclick={() => (dim = d)}>
           <b>{DIMENSION_INFO[d].name}</b><small>{DIMENSION_INFO[d].emoji} {DIMENSION_INFO[d].hint}</small>
@@ -53,6 +61,7 @@
       <p class="muted soon">Dimensi lain sedang ditulis dan akan menyusul.</p>
     {/if}
 
+    {#if !isIce}
     <div>
       <p class="label wall">Seberapa dalam?</p>
       <div class="row" role="radiogroup" aria-label="Level">
@@ -64,7 +73,8 @@
         {/each}
       </div>
     </div>
-    {#if level === 3}
+    {/if}
+    {#if !isIce && level === 3}
       <div class="toast-soft">🌙 Pertanyaan di level ini lebih dalam. Main pelan-pelan, ya.</div>
     {/if}
 
@@ -92,6 +102,7 @@
   .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pick { border: 0; text-align: left; cursor: pointer; display: grid; gap: 4px; font: inherit; }
   .pick small { font-size: .8rem; }
+  .wide { grid-column: 1 / -1; }
   .pick[aria-checked='true'] { outline: 3px solid var(--paper); outline-offset: 2px; }
   .soon { margin: 0; font-size: .85rem; }
   .wall { color: var(--muted); }

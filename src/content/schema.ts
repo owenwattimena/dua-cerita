@@ -1,13 +1,14 @@
 import { z } from 'zod';
 
+/** 'icebreaker' = paket Kenalan: pemanasan ringan, hanya Level 1, tidak ikut "Campur". */
 export const DIMENSIONS = [
-  'emotional', 'financial', 'spiritual', 'communication', 'commitment',
+  'icebreaker', 'emotional', 'financial', 'spiritual', 'communication', 'commitment',
   'family', 'vision', 'lifestyle', 'career', 'intimacy',
 ] as const;
 
 /** Awalan id per dimensi, contoh "com-2-04". */
 export const DIMENSION_PREFIX: Record<Dimension, string> = {
-  emotional: 'emo', financial: 'fin', spiritual: 'spi', communication: 'com',
+  icebreaker: 'ice', emotional: 'emo', financial: 'fin', spiritual: 'spi', communication: 'com',
   commitment: 'cmt', family: 'fam', vision: 'vis', lifestyle: 'lif',
   career: 'car', intimacy: 'int',
 };
@@ -47,6 +48,7 @@ export const QuestionSchema = z
     if ((q.type === 'scale' || q.type === 'open') && n > 0) issue(`${q.type} tidak boleh punya opsi`);
     if ((q.type === 'scale') !== (q.scale !== undefined)) issue('field scale hanya (dan wajib) untuk tipe scale');
     if (q.allowText && q.type !== 'scenario') issue('allowText hanya untuk scenario');
+    if (q.dimension === 'icebreaker' && q.level !== 1) issue('paket Kenalan hanya Level 1');
     if (q.options && new Set(q.options).size !== n) issue('ada opsi ganda');
   });
 

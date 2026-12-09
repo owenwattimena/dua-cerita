@@ -3,7 +3,7 @@
     "id": "com-1-01", "dimension": "communication", "level": 1, "type": "wyr",
     "prompt": "Kalau ada kabar seru, kamu lebih suka…",
     "options": ["Langsung kirim chat saat itu juga", "Disimpan, diceritakan saat ketemu"],
-    "followUp": "Kabar seru apa yang terakhir ingin kamu ceritakan duluan ke aku?"
+    "followUp": "Siapa orang pertama yang biasanya kamu kabari, dan kenapa dia?"
   },
   {
     "id": "com-1-02", "dimension": "communication", "level": 1, "type": "wyr",
@@ -31,14 +31,14 @@
   },
   {
     "id": "com-1-06", "dimension": "communication", "level": 1, "type": "choice",
-    "prompt": "Cara paling kamu untuk bilang “aku sayang kamu” tanpa kata-kata?",
+    "prompt": "Cara paling kamu untuk menunjukkan peduli ke orang terdekat, tanpa kata-kata?",
     "options": ["Ingat hal kecil yang pernah diceritakan", "Membantu tanpa diminta", "Mengirim sesuatu yang lucu", "Meluangkan waktu khusus"],
     "followUp": "Kapan terakhir kali kamu melakukan itu untuk seseorang?"
   },
   {
     "id": "com-1-07", "dimension": "communication", "level": 1, "type": "choice",
-    "prompt": "Saat sedang kesal, apa yang paling kamu butuhkan dari pasangan?",
-    "options": ["Ditanya pelan-pelan", "Diberi waktu sendiri dulu", "Dipeluk, tanpa banyak kata", "Diajak melakukan hal lain"],
+    "prompt": "Saat sedang kesal, apa yang paling kamu butuhkan dari orang terdekat?",
+    "options": ["Ditanya pelan-pelan", "Diberi waktu sendiri dulu", "Ditemani, tanpa banyak kata", "Diajak melakukan hal lain"],
     "followUp": "Berapa lama “waktu sendiri” yang terasa cukup? Dan bagaimana cara memberi tahu tanpa terkesan menjauh?"
   },
   {

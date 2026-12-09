@@ -1,7 +1,7 @@
 # Dua Cerita — Product Requirement Document
 
 > *"Kenali Ceritanya, Pahami Orangnya."*
-> Versi dokumen: 0.2 · 9 Desember 2026 · Status: disetujui Owen
+> Versi dokumen: 0.3 · 9 Desember 2026 · Status: disetujui Owen (v0.3: paket Kenalan)
 
 ---
 
@@ -54,6 +54,12 @@ Kedua mode memakai mesin permainan yang sama. Bedanya hanya di *transport* (loka
 - 10 dimensi × 3 level × 10 pertanyaan = **300 pertanyaan**.
 - Dimensi: `emotional`, `financial`, `spiritual`, `communication`, `commitment`, `family`, `vision`, `lifestyle`, `career`, `intimacy`.
 - Level: `1` Awareness, `2` Understanding, `3` Compatibility.
+
+### 5.1a Paket Kenalan (ditambahkan v0.3)
+- Paket pemanasan `icebreaker` (awalan id `ice`), **30 pertanyaan, hanya Level 1**, untuk orang yang baru pertama ketemu.
+- Topik sehari-hari (makanan, akhir pekan, hobi, kebiasaan kecil); **tidak menyebut "pasangan"** atau mengandaikan sudah ada hubungan.
+- Tampil paling atas di pemilihan paket dan menjadi pilihan bawaan; pilihan level disembunyikan. Tidak ikut "Campur".
+- Level 1 dimensi lain memakai bahasa netral ("orang terdekat") agar tetap pas untuk yang baru PDKT.
 
 ### 5.2 Jenis pertanyaan
 | Tipe | Jawaban | Bisa dibandingkan otomatis |

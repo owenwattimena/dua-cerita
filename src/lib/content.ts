@@ -8,10 +8,14 @@ export const QUESTIONS: Question[] = Object.values(files).flatMap((m) => m.defau
 const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
 export const getQuestion = (id: string) => byId.get(id);
 
-/** Dimensi yang sudah punya konten. */
-export const AVAILABLE_DIMENSIONS = [...new Set(QUESTIONS.map((q) => q.dimension))];
+const present = new Set(QUESTIONS.map((q) => q.dimension));
+/** Paket Kenalan tersedia? (ditampilkan paling atas, terpisah) */
+export const HAS_ICEBREAKER = present.has('icebreaker');
+/** Dimensi utama yang sudah punya konten (tanpa Kenalan). */
+export const AVAILABLE_DIMENSIONS = [...present].filter((d) => d !== 'icebreaker');
 
 export const DIMENSION_INFO: Record<Dimension, { name: string; emoji: string; hint: string }> = {
+  icebreaker: { name: 'Kenalan', emoji: '👋', hint: 'ringan, untuk yang baru kenal' },
   emotional: { name: 'Emosi', emoji: '💗', hint: 'perasaan & cara memulihkan diri' },
   financial: { name: 'Keuangan', emoji: '🪙', hint: 'uang & kebiasaan' },
   spiritual: { name: 'Spiritual', emoji: '🕯️', hint: 'iman, nilai & makna' },
