@@ -1,0 +1,516 @@
+[
+  {
+    "id": "emo-0-01",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Film yang paling kamu nikmati…",
+    "options": [
+      "Yang bikin menangis",
+      "Yang bikin tertawa terbahak"
+    ],
+    "followUp": "Film apa yang paling berhasil bikin kamu begitu?"
+  },
+  {
+    "id": "emo-0-02",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Hari hujan biasanya bikin kamu…",
+    "options": [
+      "Mellow dan galau",
+      "Nyaman dan tenang"
+    ],
+    "followUp": "Apa yang paling enak dilakukan saat hujan?"
+  },
+  {
+    "id": "emo-0-03",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Saat sedih, lagu sedih itu…",
+    "options": [
+      "Diputar terus",
+      "Dihindari dulu"
+    ],
+    "followUp": "Lagu apa yang paling “mengerti” perasaanmu?"
+  },
+  {
+    "id": "emo-0-04",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Soal ulang tahun, kamu lebih suka…",
+    "options": [
+      "Diberi kejutan",
+      "Tahu rencananya dari awal"
+    ],
+    "followUp": "Kejutan paling berkesan yang pernah kamu terima?"
+  },
+  {
+    "id": "emo-0-05",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Emoji yang paling menggambarkan perasaanmu hari ini?",
+    "options": [
+      "😄",
+      "🙂",
+      "😴",
+      "😵‍💫",
+      "🥲"
+    ],
+    "followUp": "Ada cerita di balik emoji itu?"
+  },
+  {
+    "id": "emo-0-06",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Hal kecil yang paling cepat bikin kamu tersenyum?",
+    "options": [
+      "Pesan dari orang tersayang",
+      "Makanan enak",
+      "Hewan lucu",
+      "Video lucu",
+      "Cuaca cerah"
+    ],
+    "followUp": "Kapan terakhir kali itu terjadi?"
+  },
+  {
+    "id": "emo-0-07",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Kalau sedang bosan, kamu…",
+    "options": [
+      "Scroll HP",
+      "Tidur",
+      "Ngemil",
+      "Mencari teman ngobrol"
+    ],
+    "followUp": "Bosan seperti apa yang paling menyiksa buatmu?"
+  },
+  {
+    "id": "emo-0-08",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa gampang kamu terharu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Hampir tidak pernah",
+      "maxLabel": "Iklan pun bisa"
+    },
+    "followUp": "Hal apa yang terakhir bikin kamu terharu?"
+  },
+  {
+    "id": "emo-0-09",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa gampang kamu kaget?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tetap tenang",
+      "maxLabel": "Gampang loncat"
+    },
+    "followUp": "Momen kaget paling memalukan yang pernah kamu alami?"
+  },
+  {
+    "id": "emo-0-10",
+    "dimension": "emotional",
+    "level": 0,
+    "type": "open",
+    "prompt": "Kapan terakhir kali kamu tertawa sampai sakit perut?",
+    "followUp": "Apa yang bikin selucu itu?"
+  },
+  {
+    "id": "emo-1-01",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Saat senang sekali, kamu…",
+    "options": [
+      "Langsung cerita ke orang lain",
+      "Menikmatinya sendiri dulu"
+    ],
+    "followUp": "Kabar bahagia apa yang terakhir kamu rasakan?"
+  },
+  {
+    "id": "emo-1-02",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau sedang sedih, kamu lebih sering…",
+    "options": [
+      "Menangis supaya lega",
+      "Menahan dan mencari pengalih"
+    ],
+    "followUp": "Apa yang paling membantumu merasa lebih baik?"
+  },
+  {
+    "id": "emo-1-03",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Saat menerima pujian, kamu…",
+    "options": [
+      "Senang dan bilang terima kasih",
+      "Salah tingkah dan mengelak"
+    ],
+    "followUp": "Pujian apa yang paling sulit kamu terima?"
+  },
+  {
+    "id": "emo-1-04",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau sedang khawatir soal sesuatu, kamu…",
+    "options": [
+      "Memikirkannya sampai tuntas",
+      "Mengalihkan pikiran dan menghadapinya saat tiba"
+    ],
+    "followUp": "Hal apa yang paling sering kamu khawatirkan akhir-akhir ini?"
+  },
+  {
+    "id": "emo-1-05",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Saat stres, tubuhmu biasanya…",
+    "options": [
+      "Susah tidur",
+      "Makan lebih banyak atau lebih sedikit",
+      "Pusing atau pegal-pegal",
+      "Tidak terasa apa-apa"
+    ],
+    "followUp": "Bagaimana kamu tahu kalau kamu sudah terlalu lelah?"
+  },
+  {
+    "id": "emo-1-06",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Hal yang paling membuatmu merasa dihargai?",
+    "options": [
+      "Diucapkan terima kasih",
+      "Diingat hal kecilnya",
+      "Diminta pendapat",
+      "Dibantu tanpa diminta"
+    ],
+    "followUp": "Kapan terakhir kali kamu merasa begitu?"
+  },
+  {
+    "id": "emo-1-07",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Perasaan yang paling sulit kamu tunjukkan?",
+    "options": [
+      "Sedih",
+      "Marah",
+      "Takut",
+      "Kecewa",
+      "Senang yang meluap-luap"
+    ],
+    "followUp": "Kenapa perasaan itu yang paling sulit?"
+  },
+  {
+    "id": "emo-1-08",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa sering kamu overthinking?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Jarang",
+      "maxLabel": "Hampir setiap malam"
+    },
+    "followUp": "Biasanya overthinking soal apa?"
+  },
+  {
+    "id": "emo-1-09",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu menangis di depan orang lain?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tidak nyaman",
+      "maxLabel": "Nyaman saja"
+    },
+    "followUp": "Ada orang yang membuatmu merasa aman untuk menangis?"
+  },
+  {
+    "id": "emo-1-10",
+    "dimension": "emotional",
+    "level": 1,
+    "type": "open",
+    "prompt": "Lagu, film, atau tempat apa yang jadi “obat” untuk hatimu?",
+    "followUp": "Sejak kapan itu menjadi obat buatmu?"
+  },
+  {
+    "id": "emo-2-01",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Saat orang terdekat sedang sedih, kamu cenderung…",
+    "options": [
+      "Menghibur dengan candaan",
+      "Menemani dalam diam"
+    ],
+    "followUp": "Kalau kamu yang sedih, kamu lebih suka ditemani dengan cara apa?"
+  },
+  {
+    "id": "emo-2-02",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Cemburu, buatmu, adalah…",
+    "options": [
+      "Tanda sayang",
+      "Wajar, asal dibicarakan",
+      "Jarang kurasakan",
+      "Perasaan yang sulit dikendalikan"
+    ],
+    "sensitive": true,
+    "followUp": "Apa yang biasanya memicu rasa cemburu dalam dirimu?"
+  },
+  {
+    "id": "emo-2-03",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Saat kecewa pada seseorang, kamu biasanya…",
+    "options": [
+      "Mengatakannya langsung",
+      "Menjaga jarak sementara",
+      "Memendamnya",
+      "Cepat memaafkan"
+    ],
+    "followUp": "Kekecewaan seperti apa yang paling lama kamu ingat?"
+  },
+  {
+    "id": "emo-2-04",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Rasa takut terbesar dalam hubungan yang dekat?",
+    "options": [
+      "Ditinggalkan",
+      "Tidak dipahami",
+      "Kehilangan diri sendiri",
+      "Mengecewakan orang lain"
+    ],
+    "sensitive": true,
+    "followUp": "Dari mana rasa takut itu berasal?"
+  },
+  {
+    "id": "emo-2-05",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa butuh kamu diyakinkan oleh orang terdekat, misalnya lewat kata-kata atau kabar?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Jarang butuh",
+      "maxLabel": "Sangat butuh"
+    },
+    "followUp": "Kalimat atau tindakan apa yang paling membuatmu tenang?"
+  },
+  {
+    "id": "emo-2-06",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa cepat kamu pulih dari rasa kecewa?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Butuh waktu lama",
+      "maxLabel": "Cepat bangkit"
+    },
+    "followUp": "Apa yang membantumu pulih lebih cepat?"
+  },
+  {
+    "id": "emo-2-07",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kamu sedang sangat bahagia karena kabar baik, tapi orang terdekatmu sedang mengalami hari yang buruk. Kamu…",
+    "options": [
+      "Menunda dulu kabar baiknya",
+      "Bercerita, sambil tetap peka",
+      "Fokus pada dia dulu",
+      "Bertanya apakah ia ingin mendengar kabar baik"
+    ],
+    "allowText": true,
+    "followUp": "Kalau posisinya terbalik, apa yang kamu harapkan?"
+  },
+  {
+    "id": "emo-2-08",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Orang terdekatmu tiba-tiba murung berhari-hari tanpa bercerita. Kamu…",
+    "options": [
+      "Bertanya langsung",
+      "Memberi ruang dan menunggu",
+      "Menunjukkan perhatian lewat tindakan",
+      "Mencari tahu dari orang lain"
+    ],
+    "allowText": true,
+    "followUp": "Kalau kamu yang murung, tanda apa yang sebaiknya diperhatikan orang lain?"
+  },
+  {
+    "id": "emo-2-09",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "open",
+    "prompt": "Kapan terakhir kali kamu merasa benar-benar dipahami?",
+    "followUp": "Apa yang dilakukan orang itu sehingga kamu merasa begitu?"
+  },
+  {
+    "id": "emo-2-10",
+    "dimension": "emotional",
+    "level": 2,
+    "type": "open",
+    "prompt": "Perasaan apa yang sering kamu rasakan tapi jarang kamu ceritakan?",
+    "sensitive": true,
+    "followUp": "Apa yang membuatnya sulit diceritakan?"
+  },
+  {
+    "id": "emo-3-01",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Dalam hubungan jangka panjang, yang lebih penting buatmu…",
+    "options": [
+      "Merasa aman dan tenang",
+      "Merasa bersemangat dan bertumbuh"
+    ],
+    "followUp": "Kapan kamu paling merasakan hal itu?"
+  },
+  {
+    "id": "emo-3-02",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kalau suatu hari kesehatan mentalmu sedang tidak baik, yang paling kamu harapkan dari orang terdekat?",
+    "options": [
+      "Ditemani tanpa dihakimi",
+      "Dibantu mencari bantuan profesional",
+      "Diberi ruang",
+      "Dibantu urusan sehari-hari"
+    ],
+    "sensitive": true,
+    "followUp": "Tanda apa yang biasanya muncul saat kamu sedang tidak baik-baik saja?"
+  },
+  {
+    "id": "emo-3-03",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa terbuka kamu pergi ke psikolog atau konselor untuk dirimu sendiri?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Ragu",
+      "maxLabel": "Sangat terbuka"
+    },
+    "followUp": "Apa yang membuatmu terbuka atau ragu?"
+  },
+  {
+    "id": "emo-3-04",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa besar suasana hatimu terbawa suasana hati orang terdekat?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Tetap stabil",
+      "maxLabel": "Ikut terbawa"
+    },
+    "followUp": "Bagaimana caramu menjaga diri saat orang terdekat sedang terpuruk?"
+  },
+  {
+    "id": "emo-3-05",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Kamu sadar reaksimu berlebihan pada hal kecil, karena hal itu menyentuh luka lama. Kamu…",
+    "options": [
+      "Meminta maaf dan menjelaskan",
+      "Menenangkan diri dulu, baru bicara",
+      "Mencari tahu akarnya, mungkin dengan bantuan",
+      "Berharap orang terdekat memahami tanpa dijelaskan"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Hal kecil apa yang mungkin terasa besar buatmu?"
+  },
+  {
+    "id": "emo-3-06",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Orang terdekatmu sedang berduka karena kehilangan seseorang. Kamu…",
+    "options": [
+      "Selalu ada di dekatnya",
+      "Membantu urusan praktis",
+      "Memberi ruang, sambil sering menanyakan kabar",
+      "Mengajaknya beraktivitas pelan-pelan"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Saat kamu berduka, apa yang paling menolong?"
+  },
+  {
+    "id": "emo-3-07",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Setelah bertahun-tahun bersama, rasa bersemangat mulai berkurang dan hari-hari terasa datar. Kamu…",
+    "options": [
+      "Mengajak bicara dengan jujur",
+      "Membuat pengalaman baru bersama",
+      "Menerimanya sebagai fase yang wajar",
+      "Merenung sendiri dulu"
+    ],
+    "allowText": true,
+    "followUp": "Apa yang menurutmu bisa menjaga rasa hangat tetap hidup?"
+  },
+  {
+    "id": "emo-3-08",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "open",
+    "prompt": "Luka lama apa yang mungkin masih memengaruhi caramu menyayangi orang lain?",
+    "sensitive": true,
+    "followUp": "Apa yang membantumu pulih sejauh ini?"
+  },
+  {
+    "id": "emo-3-09",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa yang membuatmu merasa aman secara emosional dengan seseorang?",
+    "followUp": "Siapa yang pertama kali membuatmu merasa seperti itu?"
+  },
+  {
+    "id": "emo-3-10",
+    "dimension": "emotional",
+    "level": 3,
+    "type": "open",
+    "prompt": "Saat berada di titik terendah, apa yang paling kamu butuhkan dari orang terdekat?",
+    "sensitive": true,
+    "followUp": "Bagaimana aku bisa tahu kalau kamu sedang di titik itu?"
+  }
+]
