@@ -24,7 +24,7 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - **Tahap 1 (analisis)**: selesai.
 - **Tahap 2 (PRD)**: `docs/PRD.md` v0.2 **disetujui Owen** (9 Des 2026), termasuk perbaikan protokol realtime idempoten, riwayat tidak disimpan otomatis, kasus host keluar, risiko Supabase dijeda.
 - **Tahap 3 (desain)**: `design/index.html` + `design/tokens.css` v0.1, gaya "cozy desk" seperti portfolio Owen, **menunggu review Owen**. `tokens.css` akan dipakai ulang di aplikasi.
-- Konten: `src/content/communication.json` (30 draf, disetujui Owen).
+- Konten (M5 selesai, 150 pertanyaan): `icebreaker.json` (Pemanasan 30), `communication.json`, `lifestyle.json`, `vision.json` (masing-masing 40: Level 0–3 × 10). Sisa 7 dimensi = M7.
 - **M1 (fondasi)**: Vite 8 + Svelte 5 + TS, skema Zod (`src/content/schema.ts`) + tes Vitest, workflow `.github/workflows/deploy.yml`, `base: '/dua-cerita/'`. **Selesai**: tayang di https://owenwattimena.github.io/dua-cerita/ (Pages source: GitHub Actions). Remote pakai SSH; CLI `gh` tidak terpasang, cek status Actions lewat API publik.
 - **M3 (engine + Satu HP)**: selesai di lokal. Engine murni `src/lib/engine/` (reduce, compare, summarize, pickQuestions) + 25 tes; layar di `src/screens/`, state di `src/lib/game.svelte.ts`, localStorage di `src/lib/storage.ts`, hash router `src/lib/router.svelte.ts`. Mode Dua HP masih layar "Segera hadir".
 - Perintah: `npm run dev`, `npm test`, `npm run check`, `npm run build`.

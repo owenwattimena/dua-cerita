@@ -1,0 +1,512 @@
+[
+  {
+    "id": "vis-0-01",
+    "dimension": "vision",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Menjelang tahun baru, kamu tipe…",
+    "options": [
+      "Bikin resolusi dan target",
+      "Jalani saja, lihat nanti"
+    ],
+    "followUp": "Ada resolusi yang pernah benar-benar berhasil?"
+  },
+  {
+    "id": "vis-0-02",
+    "dimension": "vision",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Lebih pilih punya…",
+    "options": [
+      "Satu mimpi besar",
+      "Banyak mimpi kecil"
+    ],
+    "followUp": "Mimpi apa yang sedang kamu kejar sekarang, sekecil apa pun?"
+  },
+  {
+    "id": "vis-0-03",
+    "dimension": "vision",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Menang hadiah liburan gratis, kamu pilih…",
+    "options": [
+      "Keliling Indonesia",
+      "Ke luar negeri"
+    ],
+    "followUp": "Kalau berangkat besok, mau ke mana dulu?"
+  },
+  {
+    "id": "vis-0-04",
+    "dimension": "vision",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Kalau bisa sekali saja, kamu ingin…",
+    "options": [
+      "Kembali ke masa lalu",
+      "Mengintip masa depan"
+    ],
+    "followUp": "Apa yang ingin kamu lihat atau ubah?"
+  },
+  {
+    "id": "vis-0-05",
+    "dimension": "vision",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Waktu kecil, cita-citamu…",
+    "options": [
+      "Dokter, guru, atau polisi",
+      "Artis atau penyanyi",
+      "Astronot atau pilot",
+      "Pengusaha",
+      "Berubah-ubah terus"
+    ],
+    "followUp": "Masih ada sisa cita-cita itu dalam dirimu sekarang?"
+  },
+  {
+    "id": "vis-0-06",
+    "dimension": "vision",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Tempat yang ingin kamu datangi setidaknya sekali seumur hidup?",
+    "options": [
+      "Keindahan alam Indonesia",
+      "Kota-kota di Eropa",
+      "Jepang atau Korea",
+      "Tempat ibadah atau ziarah yang bermakna",
+      "Belum kepikiran"
+    ],
+    "followUp": "Apa yang membuat tempat itu istimewa buatmu?"
+  },
+  {
+    "id": "vis-0-07",
+    "dimension": "vision",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Diberi satu tahun bebas tanpa kewajiban, kamu akan…",
+    "options": [
+      "Belajar hal baru",
+      "Berkeliling ke banyak tempat",
+      "Merintis usaha",
+      "Istirahat total"
+    ],
+    "followUp": "Apa yang pertama kamu lakukan di hari pertama?"
+  },
+  {
+    "id": "vis-0-08",
+    "dimension": "vision",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa sering kamu melamunkan masa depan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Jarang",
+      "maxLabel": "Hampir setiap hari"
+    },
+    "followUp": "Lamunan apa yang paling sering muncul?"
+  },
+  {
+    "id": "vis-0-09",
+    "dimension": "vision",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa suka kamu mencoba hal yang belum pernah kamu lakukan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Lebih suka yang sudah pasti",
+      "maxLabel": "Ayo, coba saja!"
+    },
+    "followUp": "Hal baru apa yang terakhir kamu coba?"
+  },
+  {
+    "id": "vis-0-10",
+    "dimension": "vision",
+    "level": 0,
+    "type": "open",
+    "prompt": "Satu hal di daftar keinginanmu yang paling ingin segera dicoret?",
+    "followUp": "Apa yang dibutuhkan supaya itu terjadi?"
+  },
+  {
+    "id": "vis-1-01",
+    "dimension": "vision",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Sukses itu lebih terasa kalau…",
+    "options": [
+      "Dikenal banyak orang",
+      "Dikenal dekat oleh sedikit orang"
+    ],
+    "followUp": "Siapa yang paling ingin kamu kabari saat berhasil?"
+  },
+  {
+    "id": "vis-1-02",
+    "dimension": "vision",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Tujuan hidup itu sebaiknya…",
+    "options": [
+      "Ditentukan sejak awal",
+      "Ditemukan sambil jalan"
+    ],
+    "followUp": "Pernah ada tujuan yang berubah total? Kenapa?"
+  },
+  {
+    "id": "vis-1-03",
+    "dimension": "vision",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kamu lebih bangga kalau…",
+    "options": [
+      "Berhasil mencapai satu target besar",
+      "Konsisten melakukan hal kecil"
+    ],
+    "followUp": "Pencapaian apa yang paling kamu banggakan sejauh ini?"
+  },
+  {
+    "id": "vis-1-04",
+    "dimension": "vision",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau harus memilih…",
+    "options": [
+      "Uang cukup, waktu luang banyak",
+      "Uang banyak, waktu luang sedikit"
+    ],
+    "followUp": "Apa yang akan kamu lakukan dengan kelebihan itu?"
+  },
+  {
+    "id": "vis-1-05",
+    "dimension": "vision",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Yang paling ingin kamu capai dalam tiga tahun ke depan?",
+    "options": [
+      "Keuangan yang stabil",
+      "Pendidikan atau keahlian baru",
+      "Pengalaman dan perjalanan",
+      "Hubungan atau keluarga",
+      "Kesehatan"
+    ],
+    "followUp": "Langkah kecil apa yang sudah kamu mulai?"
+  },
+  {
+    "id": "vis-1-06",
+    "dimension": "vision",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Kalau gagal mencapai target, kamu biasanya…",
+    "options": [
+      "Coba lagi dengan cara yang sama",
+      "Mengubah targetnya",
+      "Istirahat dulu",
+      "Mencari saran orang lain"
+    ],
+    "followUp": "Kegagalan apa yang ternyata paling banyak mengajarimu?"
+  },
+  {
+    "id": "vis-1-07",
+    "dimension": "vision",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Caramu merencanakan masa depan?",
+    "options": [
+      "Tertulis dan rinci",
+      "Gambaran besar di kepala",
+      "Fokus hari ini saja",
+      "Mengikuti kesempatan yang datang"
+    ],
+    "followUp": "Rencana apa yang sedang kamu pegang sekarang?"
+  },
+  {
+    "id": "vis-1-08",
+    "dimension": "vision",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa berani kamu mengambil risiko demi mimpi?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Main aman",
+      "maxLabel": "Berani nekat"
+    },
+    "followUp": "Risiko terbesar apa yang pernah kamu ambil?"
+  },
+  {
+    "id": "vis-1-09",
+    "dimension": "vision",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa jelas gambaran hidup yang kamu inginkan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Masih kabur",
+      "maxLabel": "Sudah jelas sekali"
+    },
+    "followUp": "Bagian mana yang paling jelas, dan mana yang masih kabur?"
+  },
+  {
+    "id": "vis-1-10",
+    "dimension": "vision",
+    "level": 1,
+    "type": "open",
+    "prompt": "Siapa orang yang hidupnya menginspirasimu, dan kenapa?",
+    "followUp": "Hal apa dari orang itu yang ingin kamu tiru?"
+  },
+  {
+    "id": "vis-2-01",
+    "dimension": "vision",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Kalau mimpi dua orang berbeda arah, idealnya…",
+    "options": [
+      "Dirangkai jadi satu mimpi bersama",
+      "Dua mimpi berjalan berdampingan"
+    ],
+    "followUp": "Mimpi pribadi apa yang ingin tetap kamu jaga apa pun yang terjadi?"
+  },
+  {
+    "id": "vis-2-02",
+    "dimension": "vision",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Arti “hidup yang berhasil” buatmu?",
+    "options": [
+      "Damai dan cukup",
+      "Berdampak bagi orang lain",
+      "Menjadi yang terbaik di bidangnya",
+      "Punya keluarga yang hangat",
+      "Bebas mengatur waktu sendiri"
+    ],
+    "followUp": "Dari mana kamu belajar arti itu?"
+  },
+  {
+    "id": "vis-2-03",
+    "dimension": "vision",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Ada kesempatan besar, tapi selama 1–2 tahun waktu dengan orang terdekat jadi jauh berkurang. Kamu…",
+    "options": [
+      "Ambil, kesempatan tidak datang dua kali",
+      "Ambil, dengan syarat yang disepakati",
+      "Lepaskan",
+      "Diskusikan dulu sebelum memutuskan"
+    ],
+    "followUp": "Kesempatan seperti apa yang menurutmu layak dikejar dengan pengorbanan itu?"
+  },
+  {
+    "id": "vis-2-04",
+    "dimension": "vision",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Apa yang paling sering menahanmu mengejar mimpi?",
+    "options": [
+      "Takut gagal",
+      "Uang",
+      "Waktu",
+      "Belum tahu caranya",
+      "Pendapat orang lain"
+    ],
+    "followUp": "Kalau hambatan itu hilang, apa yang langsung kamu lakukan?"
+  },
+  {
+    "id": "vis-2-05",
+    "dimension": "vision",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa penting orang terdekatmu ikut terlibat dalam tujuan pribadimu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Cukup tahu saja",
+      "maxLabel": "Ingin terlibat penuh"
+    },
+    "followUp": "Dukungan seperti apa yang paling kamu butuhkan?"
+  },
+  {
+    "id": "vis-2-06",
+    "dimension": "vision",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu menceritakan mimpi yang belum tentu tercapai?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Kusimpan sendiri",
+      "maxLabel": "Senang berbagi"
+    },
+    "followUp": "Apa yang membuatmu ragu atau berani bercerita?"
+  },
+  {
+    "id": "vis-2-07",
+    "dimension": "vision",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Orang yang dekat denganmu menertawakan mimpimu. Tidak jahat, tapi terasa meremehkan. Kamu…",
+    "options": [
+      "Membela diri dan menjelaskan",
+      "Diam, tapi tersinggung",
+      "Ikut tertawa, lalu tetap jalan",
+      "Berhenti menceritakan mimpi itu"
+    ],
+    "allowText": true,
+    "followUp": "Kalau aku menceritakan mimpi yang terdengar aneh, respons apa yang kamu harap dariku?"
+  },
+  {
+    "id": "vis-2-08",
+    "dimension": "vision",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Kamu punya tabungan yang cukup untuk satu hal besar. Kamu pakai untuk…",
+    "options": [
+      "Uang muka rumah",
+      "Sekolah lagi",
+      "Modal usaha",
+      "Perjalanan panjang"
+    ],
+    "allowText": true,
+    "followUp": "Kenapa itu yang paling penting buatmu sekarang?"
+  },
+  {
+    "id": "vis-2-09",
+    "dimension": "vision",
+    "level": 2,
+    "type": "open",
+    "prompt": "Mimpi masa kecil apa yang masih diam-diam kamu simpan?",
+    "followUp": "Kalau mulai sekarang, langkah pertamanya apa?"
+  },
+  {
+    "id": "vis-2-10",
+    "dimension": "vision",
+    "level": 2,
+    "type": "open",
+    "prompt": "Apa yang ingin kamu buktikan, entah ke diri sendiri atau ke orang lain?",
+    "sensitive": true,
+    "followUp": "Seperti apa rasanya kalau itu sudah terbukti?"
+  },
+  {
+    "id": "vis-3-01",
+    "dimension": "vision",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Kamu lebih ingin diingat sebagai…",
+    "options": [
+      "Orang yang baik hati",
+      "Orang yang berhasil membangun sesuatu"
+    ],
+    "followUp": "Siapa yang menurutmu sudah menjadi keduanya sekaligus?"
+  },
+  {
+    "id": "vis-3-02",
+    "dimension": "vision",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kalau tujuan dua orang bertabrakan (misalnya satu ingin sekolah lagi, satu ingin segera menetap), prinsip yang kamu pegang…",
+    "options": [
+      "Bergantian: satu dulu, lalu yang lain",
+      "Yang paling mendesak didahulukan",
+      "Cari jalan tengah",
+      "Jalan masing-masing tanpa saling menunda"
+    ],
+    "followUp": "Tujuan apa milikmu yang paling mungkin bertabrakan dengan orang terdekat?"
+  },
+  {
+    "id": "vis-3-03",
+    "dimension": "vision",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa besar kamu bersedia menunda mimpi pribadi demi mimpi bersama?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sulit ditunda",
+      "maxLabel": "Siap menunda"
+    },
+    "sensitive": true,
+    "followUp": "Mimpi mana yang tidak bisa kamu tunda?"
+  },
+  {
+    "id": "vis-3-04",
+    "dimension": "vision",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa penting dua orang punya visi hidup yang sama?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Cukup saling mendukung",
+      "maxLabel": "Harus searah"
+    },
+    "followUp": "Di bagian mana visi harus sama, dan di mana boleh berbeda?"
+  },
+  {
+    "id": "vis-3-05",
+    "dimension": "vision",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Beberapa tahun lagi, salah satu dari kalian ingin banting setir total, misalnya berhenti kerja kantor dan merintis usaha. Reaksimu…",
+    "options": [
+      "Mendukung penuh",
+      "Mendukung, dengan rencana cadangan",
+      "Meminta ditunda sampai lebih stabil",
+      "Khawatir, butuh diyakinkan dulu"
+    ],
+    "allowText": true,
+    "followUp": "Perubahan besar apa yang mungkin suatu hari ingin kamu ambil?"
+  },
+  {
+    "id": "vis-3-06",
+    "dimension": "vision",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Kalian menyusun rencana lima tahun bersama, dan salah satu prioritas utamamu tidak ada di daftar orang itu. Kamu…",
+    "options": [
+      "Bertanya kenapa",
+      "Memperjuangkannya agar masuk",
+      "Menundanya dulu",
+      "Mengejarnya sendiri tanpa membebani"
+    ],
+    "allowText": true,
+    "followUp": "Prioritas apa yang paling ingin kamu pastikan ada di rencana bersama?"
+  },
+  {
+    "id": "vis-3-07",
+    "dimension": "vision",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Target besar yang kalian kejar bersama ternyata gagal. Hal pertama yang ingin kamu lakukan…",
+    "options": [
+      "Beristirahat dan menenangkan diri",
+      "Mengevaluasi apa yang salah",
+      "Langsung menyusun rencana baru",
+      "Mencari dukungan orang terdekat"
+    ],
+    "allowText": true,
+    "followUp": "Bagaimana kamu biasanya bangkit setelah kecewa?"
+  },
+  {
+    "id": "vis-3-08",
+    "dimension": "vision",
+    "level": 3,
+    "type": "open",
+    "prompt": "Kalau diberi umur panjang dan sehat, apa yang ingin kamu lihat saat menoleh ke belakang di usia 70?",
+    "followUp": "Apa yang bisa mulai kamu lakukan sekarang untuk itu?"
+  },
+  {
+    "id": "vis-3-09",
+    "dimension": "vision",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa yang paling ingin kamu wariskan, selain harta, untuk orang-orang setelahmu?",
+    "followUp": "Dari siapa kamu menerima warisan seperti itu?"
+  },
+  {
+    "id": "vis-3-10",
+    "dimension": "vision",
+    "level": 3,
+    "type": "open",
+    "prompt": "Mimpi apa yang hanya mungkin terwujud kalau dikerjakan berdua?",
+    "followUp": "Apa langkah kecil pertama yang bisa kita lakukan untuk mimpi itu?"
+  }
+]
