@@ -1,0 +1,515 @@
+[
+  {
+    "id": "fam-0-01",
+    "dimension": "family",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Di acara kumpul keluarga besar, kamu biasanya…",
+    "options": [
+      "Ikut ramai di tengah keramaian",
+      "Cari sudut yang tenang"
+    ],
+    "followUp": "Siapa anggota keluarga yang paling seru diajak ngobrol?"
+  },
+  {
+    "id": "fam-0-02",
+    "dimension": "family",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Liburan bersama keluarga, lebih suka…",
+    "options": [
+      "Ke tempat yang sama setiap tahun",
+      "Selalu ke tempat baru"
+    ],
+    "followUp": "Liburan keluarga mana yang paling kamu ingat?"
+  },
+  {
+    "id": "fam-0-03",
+    "dimension": "family",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Di grup chat keluarga, kamu…",
+    "options": [
+      "Aktif membalas",
+      "Pembaca setia, jarang muncul"
+    ],
+    "followUp": "Pesan paling lucu atau ajaib apa yang pernah muncul di grup itu?"
+  },
+  {
+    "id": "fam-0-04",
+    "dimension": "family",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Saat kumpul keluarga, makanannya…",
+    "options": [
+      "Masakan rumah",
+      "Makan bersama di luar"
+    ],
+    "followUp": "Masakan apa yang selalu muncul di acara keluargamu?"
+  },
+  {
+    "id": "fam-0-05",
+    "dimension": "family",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Posisimu di antara saudara?",
+    "options": [
+      "Anak sulung",
+      "Anak tengah",
+      "Anak bungsu",
+      "Anak tunggal"
+    ],
+    "followUp": "Menurutmu posisi itu membentuk sifatmu?"
+  },
+  {
+    "id": "fam-0-06",
+    "dimension": "family",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Momen kumpul keluarga yang paling kamu suka?",
+    "options": [
+      "Hari raya",
+      "Ulang tahun",
+      "Makan bersama di hari biasa",
+      "Liburan bersama"
+    ],
+    "followUp": "Apa yang membuat momen itu terasa spesial?"
+  },
+  {
+    "id": "fam-0-07",
+    "dimension": "family",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Di keluarga, kamu dikenal sebagai…",
+    "options": [
+      "Si lucu",
+      "Si penengah",
+      "Si pendiam",
+      "Si pengatur",
+      "Si kesayangan"
+    ],
+    "followUp": "Setuju dengan julukan itu?"
+  },
+  {
+    "id": "fam-0-08",
+    "dimension": "family",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa ramai rumah tempatmu tumbuh?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sepi dan tenang",
+      "maxLabel": "Selalu ramai"
+    },
+    "followUp": "Suara apa yang paling kamu ingat dari rumah itu?"
+  },
+  {
+    "id": "fam-0-09",
+    "dimension": "family",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa mirip kamu dengan keluargamu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Beda sendiri",
+      "maxLabel": "Seperti fotokopi"
+    },
+    "followUp": "Kemiripan apa yang paling sering disebut orang?"
+  },
+  {
+    "id": "fam-0-10",
+    "dimension": "family",
+    "level": 0,
+    "type": "open",
+    "prompt": "Tradisi kecil apa di keluargamu yang kamu suka?",
+    "followUp": "Ingin meneruskannya suatu hari?"
+  },
+  {
+    "id": "fam-1-01",
+    "dimension": "family",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Idealnya tinggal…",
+    "options": [
+      "Dekat dengan keluarga",
+      "Agak jauh, tapi sering berkunjung"
+    ],
+    "followUp": "Seberapa jauh jarakmu dengan keluarga sekarang?"
+  },
+  {
+    "id": "fam-1-02",
+    "dimension": "family",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Untuk keputusan penting, kamu biasanya…",
+    "options": [
+      "Minta pendapat keluarga dulu",
+      "Memutuskan sendiri, lalu mengabari"
+    ],
+    "followUp": "Keputusan apa yang terakhir kali kamu diskusikan dengan keluarga?"
+  },
+  {
+    "id": "fam-1-03",
+    "dimension": "family",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Di hari raya, kamu lebih suka…",
+    "options": [
+      "Seharian di satu rumah",
+      "Berkeliling ke banyak rumah"
+    ],
+    "followUp": "Apa bagian hari raya yang paling kamu tunggu?"
+  },
+  {
+    "id": "fam-1-04",
+    "dimension": "family",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Keluarga ideal buatmu itu…",
+    "options": [
+      "Kecil dan dekat",
+      "Besar dan ramai"
+    ],
+    "followUp": "Apa yang paling kamu suka dari ukuran keluargamu sekarang?"
+  },
+  {
+    "id": "fam-1-05",
+    "dimension": "family",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Seberapa sering kamu berkabar dengan keluarga?",
+    "options": [
+      "Setiap hari",
+      "Beberapa kali seminggu",
+      "Seminggu sekali",
+      "Kalau ada perlu"
+    ],
+    "followUp": "Biasanya kalian ngobrol soal apa?"
+  },
+  {
+    "id": "fam-1-06",
+    "dimension": "family",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Nilai paling kuat yang kamu bawa dari rumah?",
+    "options": [
+      "Kerja keras",
+      "Kejujuran",
+      "Kebersamaan",
+      "Sopan santun",
+      "Kemandirian"
+    ],
+    "followUp": "Siapa yang paling banyak mengajarkan nilai itu?"
+  },
+  {
+    "id": "fam-1-07",
+    "dimension": "family",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Siapa yang paling dekat denganmu dalam keluarga?",
+    "options": [
+      "Orang tua",
+      "Saudara kandung",
+      "Kakek atau nenek",
+      "Sepupu atau kerabat",
+      "Teman yang sudah seperti keluarga"
+    ],
+    "followUp": "Apa yang membuat kalian dekat?"
+  },
+  {
+    "id": "fam-1-08",
+    "dimension": "family",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa besar pengaruh keluarga terhadap pilihan hidupmu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Hampir tidak ada",
+      "maxLabel": "Sangat besar"
+    },
+    "followUp": "Pilihan apa yang paling dipengaruhi keluarga?"
+  },
+  {
+    "id": "fam-1-09",
+    "dimension": "family",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa nyaman kamu di acara keluarga orang lain?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Canggung",
+      "maxLabel": "Cepat membaur"
+    },
+    "followUp": "Apa yang membuatmu lebih cepat merasa diterima?"
+  },
+  {
+    "id": "fam-1-10",
+    "dimension": "family",
+    "level": 1,
+    "type": "open",
+    "prompt": "Kenangan masa kecil bersama keluarga yang paling hangat?",
+    "sensitive": true,
+    "followUp": "Apa yang membuat kenangan itu begitu melekat?"
+  },
+  {
+    "id": "fam-2-01",
+    "dimension": "family",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Kalau kelak punya anak, pola asuhmu cenderung…",
+    "options": [
+      "Lebih tegas dan berstruktur",
+      "Lebih bebas dan fleksibel"
+    ],
+    "followUp": "Pola asuh seperti apa yang kamu alami dulu?"
+  },
+  {
+    "id": "fam-2-02",
+    "dimension": "family",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Ditanya “kapan nikah?” di acara keluarga, kamu…",
+    "options": [
+      "Tertawa dan jawab santai",
+      "Balik bertanya",
+      "Mengalihkan topik",
+      "Menjawab jujur apa adanya"
+    ],
+    "followUp": "Pertanyaan keluarga apa yang paling sering bikin kamu salah tingkah?"
+  },
+  {
+    "id": "fam-2-03",
+    "dimension": "family",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Membantu keuangan keluarga sebaiknya…",
+    "options": [
+      "Rutin setiap bulan",
+      "Kalau diminta",
+      "Kalau ada kelebihan",
+      "Didiskusikan dulu dengan orang terdekat"
+    ],
+    "followUp": "Bagaimana kebiasaan saling membantu di keluargamu?"
+  },
+  {
+    "id": "fam-2-04",
+    "dimension": "family",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Hal dari keluargamu yang ingin kamu ulang kelak?",
+    "options": [
+      "Cara merayakan sesuatu",
+      "Cara mendidik anak",
+      "Kebiasaan makan bersama",
+      "Cara menyelesaikan masalah",
+      "Belum tahu"
+    ],
+    "followUp": "Kenapa itu yang paling berharga?"
+  },
+  {
+    "id": "fam-2-05",
+    "dimension": "family",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa sering idealnya mengunjungi keluarga orang terdekat?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Sesekali",
+      "maxLabel": "Sering"
+    },
+    "followUp": "Apa yang membuat kunjungan terasa menyenangkan, bukan kewajiban?"
+  },
+  {
+    "id": "fam-2-06",
+    "dimension": "family",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa ingin kamu punya anak suatu hari nanti?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Belum atau tidak terpikir",
+      "maxLabel": "Sangat ingin"
+    },
+    "sensitive": true,
+    "followUp": "Apa yang membentuk perasaanmu soal ini?"
+  },
+  {
+    "id": "fam-2-07",
+    "dimension": "family",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Keluarga orang terdekatmu punya kebiasaan yang sangat berbeda dari keluargamu, misalnya sangat blak-blakan. Kamu…",
+    "options": [
+      "Menyesuaikan diri",
+      "Tetap menjadi diri sendiri",
+      "Meminta orang terdekatmu menjembatani",
+      "Menjaga jarak secukupnya"
+    ],
+    "allowText": true,
+    "followUp": "Kebiasaan keluargamu yang mungkin perlu dijelaskan ke orang baru?"
+  },
+  {
+    "id": "fam-2-08",
+    "dimension": "family",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Saudaramu ingin meminjam uang yang cukup besar dan kamu ragu. Kamu…",
+    "options": [
+      "Meminjamkan",
+      "Meminjamkan sebagian",
+      "Menolak dengan halus",
+      "Membicarakannya dulu dengan orang terdekat"
+    ],
+    "allowText": true,
+    "followUp": "Pernah punya pengalaman pinjam-meminjam dengan keluarga? Bagaimana hasilnya?"
+  },
+  {
+    "id": "fam-2-09",
+    "dimension": "family",
+    "level": 2,
+    "type": "open",
+    "prompt": "Kebiasaan keluargamu yang mungkin terasa aneh bagi orang luar?",
+    "followUp": "Kamu sendiri suka kebiasaan itu?"
+  },
+  {
+    "id": "fam-2-10",
+    "dimension": "family",
+    "level": 2,
+    "type": "open",
+    "prompt": "Apa yang perlu diketahui seseorang sebelum bertemu keluargamu?",
+    "followUp": "Siapa yang paling perlu “ditaklukkan” hatinya? 😄"
+  },
+  {
+    "id": "fam-3-01",
+    "dimension": "family",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Saat orang tua sudah lanjut usia, kamu membayangkan…",
+    "options": [
+      "Tinggal bersama mereka",
+      "Tinggal terpisah, tapi dekat dan sering menjenguk"
+    ],
+    "sensitive": true,
+    "followUp": "Bagaimana keluargamu merawat kakek-nenek dulu?"
+  },
+  {
+    "id": "fam-3-02",
+    "dimension": "family",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kalau keluarga besar tidak setuju dengan keputusan besar kalian, kamu…",
+    "options": [
+      "Tetap jalan dengan keputusan itu",
+      "Mengusahakan restu dulu",
+      "Mencari kompromi",
+      "Menunda keputusan"
+    ],
+    "followUp": "Seberapa penting restu keluarga buatmu, dan kenapa?"
+  },
+  {
+    "id": "fam-3-03",
+    "dimension": "family",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa besar peran kakek-nenek dalam mengasuh anak kelak?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Cukup bermain bersama",
+      "maxLabel": "Ikut mengasuh"
+    },
+    "followUp": "Apa yang kamu harapkan dari mereka, dan apa yang tidak?"
+  },
+  {
+    "id": "fam-3-04",
+    "dimension": "family",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa terbuka kamu bercerita tentang hal yang sulit di keluargamu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Masih kusimpan",
+      "maxLabel": "Terbuka"
+    },
+    "sensitive": true,
+    "followUp": "Apa yang membuatmu merasa aman untuk bercerita?"
+  },
+  {
+    "id": "fam-3-05",
+    "dimension": "family",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Orang tua salah satu dari kalian sakit dan butuh perawatan jangka panjang. Kamu…",
+    "options": [
+      "Merawat langsung, kalau perlu tinggal bersama",
+      "Berbagi tugas dengan saudara",
+      "Membantu biaya perawatan profesional",
+      "Membicarakannya dengan seluruh keluarga dulu"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Siapa di keluargamu yang biasanya mengambil peran merawat?"
+  },
+  {
+    "id": "fam-3-06",
+    "dimension": "family",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Hari raya pertama setelah menikah, dua keluarga sama-sama berharap kalian datang. Kamu…",
+    "options": [
+      "Bergantian setiap tahun",
+      "Membagi hari",
+      "Menggabungkan kedua acara",
+      "Mengikuti jarak yang paling memungkinkan"
+    ],
+    "allowText": true,
+    "followUp": "Hari raya seperti apa yang ingin kamu bangun untuk keluargamu sendiri?"
+  },
+  {
+    "id": "fam-3-07",
+    "dimension": "family",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Anggota keluarga sering ikut campur keputusan rumah tangga kalian. Kamu…",
+    "options": [
+      "Bicara langsung ke anggota keluarga itu",
+      "Meminta pasangan yang berbicara ke keluarganya",
+      "Membuat batasan bersama",
+      "Membiarkan, selama tidak berlebihan"
+    ],
+    "allowText": true,
+    "followUp": "Batasan apa yang menurutmu penting dengan keluarga besar?"
+  },
+  {
+    "id": "fam-3-08",
+    "dimension": "family",
+    "level": 3,
+    "type": "open",
+    "prompt": "Hal dari keluargamu yang ingin kamu lakukan dengan cara berbeda di keluargamu sendiri kelak?",
+    "sensitive": true,
+    "followUp": "Apa yang membuatmu yakin untuk mengubahnya?"
+  },
+  {
+    "id": "fam-3-09",
+    "dimension": "family",
+    "level": 3,
+    "type": "open",
+    "prompt": "Seperti apa suasana rumah yang ingin kamu bangun?",
+    "followUp": "Apa satu hal yang pasti ada di rumah itu?"
+  },
+  {
+    "id": "fam-3-10",
+    "dimension": "family",
+    "level": 3,
+    "type": "open",
+    "prompt": "Apa arti “keluarga” buatmu? Apakah hanya hubungan darah?",
+    "followUp": "Siapa saja yang masuk dalam “keluarga”-mu sekarang?"
+  }
+]
