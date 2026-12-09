@@ -1,0 +1,511 @@
+[
+  {
+    "id": "car-0-01",
+    "dimension": "career",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Kerja atau belajar paling fokus di…",
+    "options": [
+      "Rumah",
+      "Kantor, kampus, atau kafe"
+    ],
+    "followUp": "Seperti apa tempat kerja atau belajar idealmu?"
+  },
+  {
+    "id": "car-0-02",
+    "dimension": "career",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Jam kerja yang paling cocok buatmu…",
+    "options": [
+      "Pagi sampai sore, teratur",
+      "Fleksibel, walau kadang sampai malam"
+    ],
+    "followUp": "Jam berapa otakmu paling encer?"
+  },
+  {
+    "id": "car-0-03",
+    "dimension": "career",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Meja kerjamu biasanya…",
+    "options": [
+      "Rapi dan minimalis",
+      "Penuh barang dan catatan"
+    ],
+    "followUp": "Barang apa yang wajib ada di mejamu?"
+  },
+  {
+    "id": "car-0-04",
+    "dimension": "career",
+    "level": 0,
+    "type": "wyr",
+    "prompt": "Rapat atau diskusi kerja, lebih suka…",
+    "options": [
+      "Tatap muka langsung",
+      "Online atau lewat chat"
+    ],
+    "followUp": "Rapat paling absurd yang pernah kamu ikuti?"
+  },
+  {
+    "id": "car-0-05",
+    "dimension": "career",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Waktu istirahat kerja atau kuliah, kamu biasanya…",
+    "options": [
+      "Makan bareng teman",
+      "Sendirian dengan HP",
+      "Tidur sebentar",
+      "Jalan cari jajan"
+    ],
+    "followUp": "Teman istirahat favoritmu siapa?"
+  },
+  {
+    "id": "car-0-06",
+    "dimension": "career",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Hari paling berat dalam seminggu?",
+    "options": [
+      "Senin",
+      "Pertengahan minggu",
+      "Jumat, karena sudah lelah",
+      "Tidak tentu"
+    ],
+    "followUp": "Apa yang bikin hari itu terasa berat?"
+  },
+  {
+    "id": "car-0-07",
+    "dimension": "career",
+    "level": 0,
+    "type": "choice",
+    "prompt": "Di kerja kelompok, kamu biasanya jadi…",
+    "options": [
+      "Si pemimpin",
+      "Si pencetus ide",
+      "Si pelaksana yang teliti",
+      "Si penghibur tim"
+    ],
+    "followUp": "Pernah kebagian peran yang tidak cocok? Bagaimana rasanya?"
+  },
+  {
+    "id": "car-0-08",
+    "dimension": "career",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa sering kamu mengecek pesan kerja atau kuliah di luar jamnya?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Hampir tidak pernah",
+      "maxLabel": "Selalu"
+    },
+    "followUp": "Pesan jam berapa yang paling menyebalkan diterima?"
+  },
+  {
+    "id": "car-0-09",
+    "dimension": "career",
+    "level": 0,
+    "type": "scale",
+    "prompt": "Seberapa suka kamu kerja kelompok?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Lebih suka sendiri",
+      "maxLabel": "Makin ramai makin seru"
+    },
+    "followUp": "Kerja kelompok paling seru yang pernah kamu alami?"
+  },
+  {
+    "id": "car-0-10",
+    "dimension": "career",
+    "level": 0,
+    "type": "open",
+    "prompt": "Keahlian kecil apa yang kamu banggakan tapi jarang diketahui orang?",
+    "followUp": "Dari mana kamu mempelajarinya?"
+  },
+  {
+    "id": "car-1-01",
+    "dimension": "career",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Kalau harus memilih pekerjaan…",
+    "options": [
+      "Gaji tinggi, tapi biasa saja",
+      "Gaji cukup, tapi sangat kamu sukai"
+    ],
+    "followUp": "Pekerjaan apa yang menurutmu memberi keduanya?"
+  },
+  {
+    "id": "car-1-02",
+    "dimension": "career",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Atasan atau pembimbing yang ideal buatmu…",
+    "options": [
+      "Tegas dan jelas",
+      "Santai dan memberi kebebasan"
+    ],
+    "followUp": "Siapa atasan atau guru terbaik yang pernah kamu punya?"
+  },
+  {
+    "id": "car-1-03",
+    "dimension": "career",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Dalam perjalanan karier, kamu lebih memilih…",
+    "options": [
+      "Bertahan lama di satu tempat",
+      "Berpindah untuk mencari pengalaman"
+    ],
+    "followUp": "Tempat mana yang paling banyak membentukmu sejauh ini?"
+  },
+  {
+    "id": "car-1-04",
+    "dimension": "career",
+    "level": 1,
+    "type": "wyr",
+    "prompt": "Belajar keahlian baru, kamu lebih cocok…",
+    "options": [
+      "Lewat kursus yang terstruktur",
+      "Otodidak, cari sendiri"
+    ],
+    "followUp": "Keahlian apa yang ingin kamu pelajari tahun ini?"
+  },
+  {
+    "id": "car-1-05",
+    "dimension": "career",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Hal paling penting dari sebuah pekerjaan?",
+    "options": [
+      "Penghasilan",
+      "Makna dan manfaat",
+      "Lingkungan dan orang-orangnya",
+      "Waktu yang fleksibel",
+      "Kesempatan berkembang"
+    ],
+    "followUp": "Apakah pekerjaan atau kegiatanmu sekarang sudah memberikannya?"
+  },
+  {
+    "id": "car-1-06",
+    "dimension": "career",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Kalau ada masalah di tempat kerja atau kuliah, kamu cerita ke…",
+    "options": [
+      "Keluarga",
+      "Teman",
+      "Orang terdekat",
+      "Disimpan sendiri"
+    ],
+    "followUp": "Apa yang kamu harapkan saat bercerita: saran atau didengar?"
+  },
+  {
+    "id": "car-1-07",
+    "dimension": "career",
+    "level": 1,
+    "type": "choice",
+    "prompt": "Caramu menghadapi tenggat waktu?",
+    "options": [
+      "Selesai jauh sebelum waktunya",
+      "Dicicil sedikit-sedikit",
+      "Sistem kebut semalam",
+      "Tergantung suasana hati"
+    ],
+    "followUp": "Tenggat paling mepet yang pernah kamu kejar?"
+  },
+  {
+    "id": "car-1-08",
+    "dimension": "career",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa puas kamu dengan pekerjaan atau kegiatanmu sekarang?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Belum puas",
+      "maxLabel": "Sangat puas"
+    },
+    "followUp": "Apa satu hal yang ingin kamu ubah darinya?"
+  },
+  {
+    "id": "car-1-09",
+    "dimension": "career",
+    "level": 1,
+    "type": "scale",
+    "prompt": "Seberapa ambisius kamu dalam karier?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Yang penting cukup",
+      "maxLabel": "Sangat ambisius"
+    },
+    "followUp": "Ambisi itu datang dari mana?"
+  },
+  {
+    "id": "car-1-10",
+    "dimension": "career",
+    "level": 1,
+    "type": "open",
+    "prompt": "Tugas atau pekerjaan apa yang pernah membuatmu lupa waktu karena terlalu menikmatinya?",
+    "followUp": "Apa yang membuatnya begitu menyenangkan?"
+  },
+  {
+    "id": "car-2-01",
+    "dimension": "career",
+    "level": 2,
+    "type": "wyr",
+    "prompt": "Soal lembur, kamu…",
+    "options": [
+      "Tidak masalah, demi karier",
+      "Ingin ada batas jelas antara kerja dan pribadi"
+    ],
+    "followUp": "Seberapa sering pekerjaanmu menyita waktu pribadi?"
+  },
+  {
+    "id": "car-2-02",
+    "dimension": "career",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Kalau penghasilan orang terdekatmu jauh lebih besar darimu, kamu merasa…",
+    "options": [
+      "Biasa saja",
+      "Sedikit minder",
+      "Senang dan bangga",
+      "Tergantung bagaimana ia bersikap"
+    ],
+    "sensitive": true,
+    "followUp": "Dari mana perasaan itu datang?"
+  },
+  {
+    "id": "car-2-03",
+    "dimension": "career",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Cara terbaik mendukung orang terdekat yang sedang sangat sibuk?",
+    "options": [
+      "Mengurus kebutuhan kecilnya",
+      "Memberi ruang dan tidak menuntut",
+      "Menyemangati lewat pesan",
+      "Mengajaknya istirahat sejenak"
+    ],
+    "followUp": "Kalau kamu yang sibuk, dukungan seperti apa yang paling terasa?"
+  },
+  {
+    "id": "car-2-04",
+    "dimension": "career",
+    "level": 2,
+    "type": "choice",
+    "prompt": "Pernah merasa burnout, lelah total karena kerja atau kuliah?",
+    "options": [
+      "Belum pernah",
+      "Pernah, dan sudah pulih",
+      "Sedang merasakannya",
+      "Tidak yakin"
+    ],
+    "sensitive": true,
+    "followUp": "Apa yang membantumu, atau yang mungkin akan membantumu?"
+  },
+  {
+    "id": "car-2-05",
+    "dimension": "career",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa penting orang terdekat memahami detail pekerjaanmu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Cukup tahu garis besarnya",
+      "maxLabel": "Sangat penting"
+    },
+    "followUp": "Bagian mana dari pekerjaanmu yang paling ingin dipahami?"
+  },
+  {
+    "id": "car-2-06",
+    "dimension": "career",
+    "level": 2,
+    "type": "scale",
+    "prompt": "Seberapa sering urusan kerja terbawa sampai ke rumah, entah pikiran atau perasaan?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Jarang",
+      "maxLabel": "Hampir selalu"
+    },
+    "followUp": "Bagaimana caramu “pulang” dari pekerjaan?"
+  },
+  {
+    "id": "car-2-07",
+    "dimension": "career",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Atasan memintamu mengerjakan sesuatu yang tidak melanggar hukum, tapi terasa tidak benar buatmu. Kamu…",
+    "options": [
+      "Menolak dengan alasan yang jelas",
+      "Mengerjakan, sambil menyampaikan keberatan",
+      "Mengerjakan saja",
+      "Meminta saran orang lain dulu"
+    ],
+    "allowText": true,
+    "followUp": "Nilai apa yang paling kamu pegang dalam bekerja?"
+  },
+  {
+    "id": "car-2-08",
+    "dimension": "career",
+    "level": 2,
+    "type": "scenario",
+    "prompt": "Rekan kerja mengakui hasil kerjamu sebagai miliknya di depan atasan. Kamu…",
+    "options": [
+      "Bicara langsung dengan rekan itu",
+      "Meluruskan ke atasan",
+      "Membiarkan untuk kali ini",
+      "Mencatat dan lebih berhati-hati ke depannya"
+    ],
+    "allowText": true,
+    "followUp": "Pernah mengalami hal serupa? Bagaimana rasanya?"
+  },
+  {
+    "id": "car-2-09",
+    "dimension": "career",
+    "level": 2,
+    "type": "open",
+    "prompt": "Pekerjaan apa yang ingin kamu coba kalau tidak ada risiko gagal?",
+    "followUp": "Apa yang membuatmu tertarik dengan pekerjaan itu?"
+  },
+  {
+    "id": "car-2-10",
+    "dimension": "career",
+    "level": 2,
+    "type": "open",
+    "prompt": "Apa bagian paling melelahkan dari pekerjaan atau kegiatanmu yang mungkin tidak terlihat orang lain?",
+    "followUp": "Bagaimana orang lain bisa membantu meringankannya?"
+  },
+  {
+    "id": "car-3-01",
+    "dimension": "career",
+    "level": 3,
+    "type": "wyr",
+    "prompt": "Kalau kelak punya anak kecil, kamu membayangkan…",
+    "options": [
+      "Keduanya tetap bekerja penuh",
+      "Salah satu mengurangi pekerjaan atau di rumah"
+    ],
+    "sensitive": true,
+    "followUp": "Bagaimana pembagian peran di keluargamu dulu?"
+  },
+  {
+    "id": "car-3-02",
+    "dimension": "career",
+    "level": 3,
+    "type": "choice",
+    "prompt": "Kalau salah satu dari kalian mendapat tawaran kerja di kota lain, prinsipmu…",
+    "options": [
+      "Ikut pindah bersama",
+      "Berjauhan sementara",
+      "Menolak, demi tetap bersama",
+      "Memilih karier yang paling menjanjikan"
+    ],
+    "followUp": "Seberapa jauh kamu bersedia berpindah demi karier?"
+  },
+  {
+    "id": "car-3-03",
+    "dimension": "career",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa siap kamu menjadi pencari nafkah utama suatu saat nanti?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Belum siap",
+      "maxLabel": "Sangat siap"
+    },
+    "followUp": "Apa yang membuatmu merasa siap atau belum siap?"
+  },
+  {
+    "id": "car-3-04",
+    "dimension": "career",
+    "level": 3,
+    "type": "scale",
+    "prompt": "Seberapa besar karier menjadi bagian dari dirimu?",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "minLabel": "Hanya pekerjaan",
+      "maxLabel": "Bagian besar dari diriku"
+    },
+    "followUp": "Kalau tidak bekerja, kamu akan memperkenalkan diri sebagai apa?"
+  },
+  {
+    "id": "car-3-05",
+    "dimension": "career",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Salah satu dari kalian tiba-tiba kehilangan pekerjaan. Hal pertama yang kamu lakukan…",
+    "options": [
+      "Menenangkan dan menguatkan dulu",
+      "Langsung mengatur ulang keuangan",
+      "Membantu mencari peluang baru",
+      "Memberi waktu untuk beristirahat"
+    ],
+    "allowText": true,
+    "sensitive": true,
+    "followUp": "Pengalaman sulit apa soal pekerjaan yang pernah kamu lalui?"
+  },
+  {
+    "id": "car-3-06",
+    "dimension": "career",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Karier salah satu dari kalian melesat, sementara yang lain jalan di tempat. Kamu…",
+    "options": [
+      "Merayakan, sambil mendukung yang lain mengejar",
+      "Membicarakan perasaan yang muncul",
+      "Menyesuaikan pembagian peran di rumah",
+      "Membiarkan, tiap orang punya waktunya"
+    ],
+    "allowText": true,
+    "followUp": "Perasaan apa yang mungkin muncul dalam situasi itu, dan bagaimana sebaiknya dibicarakan?"
+  },
+  {
+    "id": "car-3-07",
+    "dimension": "career",
+    "level": 3,
+    "type": "scenario",
+    "prompt": "Pekerjaanmu menuntut waktu sangat banyak dan orang terdekatmu mulai merasa diabaikan. Kamu…",
+    "options": [
+      "Mengurangi beban kerja",
+      "Menjelaskan dan meminta pengertian sementara",
+      "Menjadwalkan waktu khusus bersama",
+      "Mencari pekerjaan yang lebih seimbang"
+    ],
+    "allowText": true,
+    "followUp": "Tanda apa yang menunjukkan kamu sudah terlalu tenggelam dalam pekerjaan?"
+  },
+  {
+    "id": "car-3-08",
+    "dimension": "career",
+    "level": 3,
+    "type": "open",
+    "prompt": "Seperti apa keseimbangan kerja dan hidup yang kamu impikan?",
+    "followUp": "Apa yang perlu berubah supaya itu terwujud?"
+  },
+  {
+    "id": "car-3-09",
+    "dimension": "career",
+    "level": 3,
+    "type": "open",
+    "prompt": "Pengorbanan karier seperti apa yang tidak akan kamu lakukan, bahkan demi orang tersayang?",
+    "sensitive": true,
+    "followUp": "Kenapa itu begitu penting buatmu?"
+  },
+  {
+    "id": "car-3-10",
+    "dimension": "career",
+    "level": 3,
+    "type": "open",
+    "prompt": "Bagaimana kamu ingin orang terdekat mendukung perjalanan kariermu?",
+    "followUp": "Dukungan apa yang selama ini paling berarti?"
+  }
+]
