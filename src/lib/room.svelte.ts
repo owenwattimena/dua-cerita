@@ -1,6 +1,7 @@
 import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
 import { getQuestion, QUESTIONS } from './content';
 import { createSession, isGroup, MAX_PLAYERS, MIN_PLAYERS, reduce } from './engine/engine';
+import { createKataSession, pickWords } from './engine/kata';
 import { pickQuestions } from './engine/pack';
 import type { GameEvent, GameKind, PackConfig, Session } from './engine/types';
 import { newId, storage } from './storage';
@@ -242,6 +243,24 @@ export function startRoomSession(config: PackConfig, kind: GameKind = 'cerita') 
   if (!isHost() || !room.code) return;
   const members = room.members.slice(0, MAX_PLAYERS);
   if (members.length < MIN_PLAYERS) return;
+  if (kind === 'kata') {
+    // Kata Kita khusus berdua.
+    if (members.length !== 2 || !config.kata) return;
+    room.rev++;
+    setSession(
+      createKataSession({
+        id: newId(),
+        mode: 'realtime',
+        roomCode: room.code,
+        players: members.map((m) => ({ id: m.id, name: m.name })),
+        words: pickWords(config.kata.category, config.count, storage.seen()),
+        kata: config.kata,
+        at: new Date().toISOString(),
+      }),
+    );
+    broadcastState();
+    return;
+  }
   const questionIds = pickQuestions(QUESTIONS, config, storage.seen(), Math.random, {
     group: isGroup(members.length),
     guess: kind === 'tebak',

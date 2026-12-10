@@ -3,6 +3,10 @@
   import { untrack } from 'svelte';
   import AnswerInput from '../components/AnswerInput.svelte';
   import PackPicker from '../components/PackPicker.svelte';
+  import KataInput from '../components/kata/KataInput.svelte';
+  import KataPrompt from '../components/kata/KataPrompt.svelte';
+  import KataReveal from '../components/kata/KataReveal.svelte';
+  import KataTimer from '../components/kata/KataTimer.svelte';
   import Progress from '../components/Progress.svelte';
   import RevealView from '../components/RevealView.svelte';
   import ShareButton from '../components/ShareButton.svelte';
@@ -39,6 +43,18 @@
   /** Tebak Aku: tokoh pertanyaan ini, dan apakah aku sedang menebak. */
   const target = $derived(s?.game === 'tebak' && round?.target ? s.players.find((p) => p.id === round.target) : undefined);
   const guessing = $derived(!!target && !!me && target.id !== me.id);
+  // Kata Kita
+  const kata = $derived(s?.game === 'kata');
+  const k = $derived(round?.kata);
+  const others = $derived(s && me ? s.players.filter((p) => p.id !== me.id) : []);
+  const iGaveUp = $derived(!!me && !!k?.giveUpBy.includes(me.id));
+  const theyGaveUp = $derived(others.filter((p) => k?.giveUpBy.includes(p.id)));
+  const lastKata = $derived(!!s && s.qIndex >= s.questionIds.length - 1);
+  function giveUp() {
+    if (!s || !me) return;
+    if (!theyGaveUp.length && !confirm('Ajak menyerah untuk kata ini? Kata dilewati (0 poin) kalau semua setuju.')) return;
+    send({ type: 'giveup', qIndex: s.qIndex, playerId: me.id });
+  }
   const absent = $derived(s ? s.players.filter((p) => !present.has(p.id)) : []);
 
   // Lobi
@@ -134,7 +150,7 @@
       </div>
 
       {#if host}
-        <PackPicker group={isGroup(lobbyCount)} bind:config bind:available bind:game={gameKind} allowKata={false} />
+        <PackPicker group={isGroup(lobbyCount)} bind:config bind:available bind:game={gameKind} />
       {:else if room.status === 'online'}
         <div class="paper no-tape center"><p class="hand">Menunggu {hostName ?? 'pembuat ruang'} memilih paket…</p></div>
       {/if}
@@ -173,6 +189,55 @@
     <div class="desk row">
       <button class="btn btn-paper" style="flex:0 0 40%" onclick={leave}>Selesai</button>
       <button class="btn btn-primary" onclick={backToLobby}>Main lagi</button>
+    </div>
+  {:else if kata && round && k && me}
+    <!-- Kata Kita -->
+    <div class="screen-body">
+      <div class="topbar"><button class="icon-btn" aria-label="Akhiri permainan" onclick={end}>✕</button><Progress {s} /></div>
+      {#if room.status === 'offline'}
+        <div class="toast-soft">📡 Koneksi terputus. Menyambung ulang… katamu tidak hilang.</div>
+      {/if}
+      {#each absent as p (p.id)}
+        <div class="toast-soft away">
+          <span>📴 {p.name} terputus.</span>
+          <button class="btn btn-ghost small" onclick={() => send({ type: 'remove', playerId: p.id, at: at() })}>Akhiri tanpa {p.name}</button>
+        </div>
+      {/each}
+      {#if s.phase === 'answering'}
+        {#if theyGaveUp.length && !iGaveUp}
+          <div class="toast-soft">🏳️ {theyGaveUp.map((p) => p.name).join(', ')} mengajak menyerah untuk kata ini. Tekan Menyerah kalau setuju.</div>
+        {:else if iGaveUp}
+          <div class="toast-soft">🏳️ Menunggu {others.map((p) => p.name).join(', ')} setuju menyerah… atau tetap tulis katamu.</div>
+        {/if}
+        <KataPrompt {s} {round} />
+        {#if !mine}
+          {#key `${s.qIndex}-${k.turns.length}`}
+            {#if s.config.kata?.timer}<KataTimer seconds={s.config.kata.timer} onexpire={() => !mine && lock({ kind: 'skipped' })} />{/if}
+            <KataInput {s} bind:answer onsubmit={() => answer && lock(answer)} />
+          {/key}
+        {:else}
+          <div class="center locked-word">
+            <p class="hand big">🔒 Katamu terkunci</p>
+            <p class="muted">Menunggu {others.filter((p) => !round.answers[p.id]).map((p) => p.name).join(', ') || 'yang lain'}…</p>
+          </div>
+        {/if}
+      {:else}
+        <KataReveal {s} {round} />
+      {/if}
+    </div>
+    <div class="desk row">
+      {#if s.phase === 'answering' && !mine}
+        <button class="btn btn-ghost" disabled={iGaveUp} onclick={giveUp}>Menyerah</button>
+        <button class="btn btn-primary" disabled={!answer} onclick={() => answer && lock(answer)}>🔒 Kunci</button>
+      {:else if s.phase === 'answering'}
+        <button class="btn btn-ghost" disabled={iGaveUp} onclick={giveUp}>Menyerah</button>
+      {:else if round.nextBy.includes(me.id)}
+        <button class="btn btn-paper" disabled>Menunggu {others.filter((p) => !round.nextBy.includes(p.id)).map((p) => p.name).join(', ')}…</button>
+      {:else}
+        <button class="btn btn-primary" onclick={() => send({ type: 'next', qIndex: s.qIndex, playerId: me.id, at: at() })}>
+          {round.match === undefined ? 'Putaran berikutnya →' : lastKata ? 'Lihat hasil →' : 'Kata berikutnya →'}
+        </button>
+      {/if}
     </div>
   {:else if question && round && me}
     <div class="screen-body">
@@ -257,6 +322,7 @@
   .small { min-height: 42px; font-size: .95rem; }
   .small-note { font-size: .85rem; }
   .meta { align-items: center; }
+  .locked-word { padding: 24px 0; }
   .guess-label { margin: 0; font-size: 1.3rem; color: var(--gold); font-weight: 400; }
   .away { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 </style>
