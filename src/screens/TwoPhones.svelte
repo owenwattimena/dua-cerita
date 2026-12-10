@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { REALTIME_READY, newRoomCode, normalizeCode } from '../lib/room.svelte';
+  import { REALTIME_READY, newRoomCode, normalizeCode } from '../lib/roomCode';
   import { go, router } from '../lib/router.svelte';
   import { storage } from '../lib/storage';
 

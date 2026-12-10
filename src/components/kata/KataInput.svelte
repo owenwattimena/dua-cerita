@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { MAX_WORD_LENGTH } from '../../content/words/wordSchema';
+  import { MAX_WORD_LENGTH } from '../../content/words/wordRules';
   import { isRepeated, normalizeWord, validWord } from '../../lib/engine/kata';
   import type { Answer, Session } from '../../lib/engine/types';
 

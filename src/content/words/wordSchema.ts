@@ -1,13 +1,8 @@
 import { z } from 'zod';
 
-/** Kategori kata awal mode Kata Kita. "Bebas" = acak dari semua, bukan kategori tersendiri. */
-export const WORD_CATEGORIES = ['makanan', 'hewan', 'benda', 'tempat', 'alam', 'aktivitas', 'profesi'] as const;
-export type WordCategory = (typeof WORD_CATEGORIES)[number];
+import { MAX_WORD_LENGTH, MAX_WORD_PARTS, WORD_CATEGORIES, WORDS_PER_CATEGORY, type WordCategory } from './wordRules';
 
-export const WORDS_PER_CATEGORY = 30;
-/** Jawaban dan kata awal: satu kata atau frasa pendek. */
-export const MAX_WORD_LENGTH = 30;
-export const MAX_WORD_PARTS = 3;
+export { MAX_WORD_LENGTH, MAX_WORD_PARTS, WORD_CATEGORIES, WORDS_PER_CATEGORY, type WordCategory };
 
 /** Huruf kecil, boleh spasi tunggal dan tanda hubung (kura-kura), tanpa spasi di tepi. */
 const StartWordSchema = z

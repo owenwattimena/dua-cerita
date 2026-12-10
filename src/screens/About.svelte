@@ -15,7 +15,7 @@
         <li>Tidak ada jawaban benar atau salah.</li>
         <li>Berbeda bukan berarti tidak cocok. Perbedaan adalah bahan obrolan.</li>
         <li>Semua pertanyaan boleh dilewati, tanpa penilaian.</li>
-        <li>Tidak ada skor atau persentase kecocokan.</li>
+        <li>Tidak ada skor atau persentase kecocokan. (Kata Kita punya poin bersama, khusus untuk seru-seruan.)</li>
       </ul>
     </div>
     <div class="paper no-tape">
@@ -23,6 +23,7 @@
       <ul>
         <li><b>💬 Dua Cerita:</b> semua menjawab pertanyaan yang sama, lalu jawaban dibuka bersamaan dan dibandingkan.</li>
         <li><b>🔮 Tebak Aku:</b> tiap pertanyaan punya satu tokoh yang menjawab tentang dirinya, yang lain menebak. Tebakan yang meleset justru bahan cerita terbaik.</li>
+        <li><b>🔤 Kata Kita</b> (berdua): tulis satu kata dari kata awal. Beda? Di putaran berikutnya cari kata yang menghubungkan kedua kata itu, sampai pikiran kalian ketemu di kata yang sama. Makin cepat nyambung, makin besar poin bersamanya.</li>
         <li><b>Satu HP:</b> HP dioper bergantian. <b>HP masing-masing:</b> satu orang membuat ruang, yang lain bergabung dengan kode atau QR.</li>
         <li>Main bertiga atau lebih, pertanyaan khusus pasangan dan dimensi Keintiman tidak dipakai.</li>
       </ul>

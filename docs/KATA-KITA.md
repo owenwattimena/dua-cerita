@@ -1,6 +1,6 @@
 # Rancangan: mode Kata Kita
 
-> Versi 0.1 · 10 Desember 2026 · Status: disetujui Owen (semua usulan di §11 diterima); K1–K4 selesai
+> Versi 0.1 · 10 Desember 2026 · Status: disetujui Owen (semua usulan di §11 diterima); K1–K5 selesai
 > Tambahan untuk [PRD.md](PRD.md), berdasarkan brief "Kata Kita — Same Word Challenge". Belum ada kode.
 > Tagline: **"Satu Kata, Dua Pikiran."**
 

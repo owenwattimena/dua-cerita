@@ -1,5 +1,6 @@
 import { MATCH_INFO, formatNames, levelLabel, packLabel } from './content';
 import { summarize, summarizeGuesses } from './engine/engine';
+import { summarizeKata } from './engine/kata';
 import type { Match, Session } from './engine/types';
 
 /**
@@ -47,6 +48,24 @@ export function guessHeadlineFor(miss: number, answered: number): string {
     : 'Kalian sudah saling kenal dengan baik. Coba level yang lebih dalam!';
 }
 
+/** Kata Kita: kalimat pengantar. */
+export function kataHeadlineFor(matched: number): string {
+  return matched
+    ? `${matched} kali pikiran kalian ketemu. Satu kata, dua pikiran!`
+    : 'Belum ketemu kali ini — justru seru melihat ke mana pikiran masing-masing pergi.';
+}
+
+/** Kata Kita: rantai terbaik untuk gambar (paling cepat nyambung), mis. "NASI → MAKANAN · BERAS → PETANI". */
+export function bestChain(s: Session): string | null {
+  const { chains } = summarizeKata(s);
+  const best = [...chains].filter((k) => k.matchedAt).sort((a, b) => a.matchedAt! - b.matchedAt!)[0] ?? chains[0];
+  if (!best) return null;
+  const parts = best.turns.map((t, i) =>
+    best.matchedAt === i + 1 ? (t[s.players[0].id] ?? '') : s.players.map((p) => t[p.id] ?? '⏱').join(' · '),
+  );
+  return [best.start, ...parts].join(' → ').toUpperCase();
+}
+
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
@@ -81,9 +100,14 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   ctx.textAlign = 'center';
   ctx.fillStyle = C.paper; ctx.font = `700 104px ${HAND}`;
   const tebak = s.game === 'tebak';
+  const isKata = s.game === 'kata';
+  const kk = summarizeKata(s);
   ctx.fillText('Dua Cerita', W / 2, 220);
   ctx.fillStyle = C.gold; ctx.font = `400 40px ${HAND}`;
-  ctx.fillText(tebak ? '🔮 Tebak Aku — saling menebak, saling bercerita' : 'Kenali ceritanya, pahami orangnya.', W / 2, 280);
+  ctx.fillText(
+    isKata ? '🔤 Kata Kita — satu kata, dua pikiran' : tebak ? '🔮 Tebak Aku — saling menebak, saling bercerita' : 'Kenali ceritanya, pahami orangnya.',
+    W / 2, 280,
+  );
 
   // Nama + paket
   ctx.fillStyle = C.text; ctx.font = `800 54px ${SANS}`;
@@ -96,11 +120,16 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   ctx.fillStyle = C.muted; ctx.font = `600 32px ${SANS}`;
   const dims = packLabel(s.config, true);
   const levels = levelLabel(s.config) ? ` · ${levelLabel(s.config)}` : '';
-  ctx.fillText(`${dims}${levels} · ${sum.answered} pertanyaan`, W / 2, 455);
+  ctx.fillText(isKata ? `${dims} · ${kk.played} kata` : `${dims}${levels} · ${sum.answered} pertanyaan`, W / 2, 455);
 
   // Kartu angka (sticky note)
   const g = summarizeGuesses(s);
-  const tiles: { n: number; label: string; color: string }[] = tebak
+  const tiles: { n: number | string; label: string; color: string }[] = isKata
+    ? [
+        { n: kk.total, label: 'poin bersama', color: C.gold },
+        { n: `${kk.matched}/${kk.played}`, label: 'kata nyambung', color: C.same },
+      ]
+    : tebak
     ? [
         { n: g.exact, label: 'tepat', color: C.same },
         { n: g.near, label: 'hampir', color: C.close },
@@ -129,7 +158,11 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
 
   // Kalimat pengantar
   ctx.fillStyle = C.gold; ctx.font = `400 46px ${HAND}`; ctx.textAlign = 'center';
-  const headline = tebak ? guessHeadlineFor(g.miss, sum.answered) : headlineFor(sum.counts, sum.answered);
+  const headline = isKata
+    ? kataHeadlineFor(kk.matched)
+    : tebak
+      ? guessHeadlineFor(g.miss, sum.answered)
+      : headlineFor(sum.counts, sum.answered);
   wrap(ctx, headline, W - 200).forEach((line, i) => ctx.fillText(line, W / 2, 870 + i * 60));
 
   // Catatan kertas
@@ -140,8 +173,19 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   ctx.fillStyle = C.paper; roundRect(ctx, -380, -ph / 2, 760, ph, 18); ctx.fill();
   ctx.fillStyle = '#f3e7b8cc'; ctx.fillRect(-60, -ph / 2 - 16, 120, 32);
   ctx.fillStyle = C.ink; ctx.font = `700 40px ${HAND}`; ctx.textAlign = 'center';
-  ctx.fillText(tebak ? 'Tebakan meleset? Itu bagian serunya.' : 'Tidak ada jawaban benar atau salah.', 0, 14);
+  const chain = isKata ? bestChain(s) : null;
+  if (chain) {
+    ctx.font = `800 34px ${SANS}`;
+    const lines = wrap(ctx, chain, 700).slice(0, 2);
+    lines.forEach((line, i) => ctx.fillText(line, 0, (lines.length === 1 ? 12 : -10) + i * 44));
+  } else {
+    ctx.fillText(tebak ? 'Tebakan meleset? Itu bagian serunya.' : 'Tidak ada jawaban benar atau salah.', 0, 14);
+  }
   ctx.restore();
+  if (isKata) {
+    ctx.fillStyle = C.muted; ctx.font = `600 26px ${SANS}`; ctx.textAlign = 'center';
+    ctx.fillText('Poin untuk seru-seruan, bukan ukuran kecocokan.', W / 2, py + ph + 50);
+  }
 
   // Meja kayu
   ctx.fillStyle = C.wood; ctx.fillRect(0, H - 150, W, 150);

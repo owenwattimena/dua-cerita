@@ -49,7 +49,7 @@
             </span>
             <span class="row chips">
               {#if h.config.kata}<span class="chip" style="--c:var(--dim-icebreaker)">🔤 {packLabel(h.config)}</span>{/if}{#each h.config.dimensions as d}<span class="chip" style="--c:{dimColor(d)}">{DIMENSION_INFO[d].name}</span>{/each}
-              <span class="chip">{levelLabel(h.config) ? `${levelLabel(h.config)} · ` : ''}{h.questionIds.length} tanya</span>
+              <span class="chip">{levelLabel(h.config) ? `${levelLabel(h.config)} · ` : ''}{h.questionIds.length} {h.config.kata ? "kata" : "tanya"}</span>
             </span>
           </button>
         {/each}

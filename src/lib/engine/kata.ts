@@ -1,5 +1,5 @@
 import words from '../../content/words/words.json';
-import { MAX_WORD_LENGTH, MAX_WORD_PARTS, WORD_CATEGORIES, type WordCategory } from '../../content/words/wordSchema';
+import { MAX_WORD_LENGTH, MAX_WORD_PARTS, WORD_CATEGORIES, type WordCategory } from '../../content/words/wordRules';
 import { createSession } from './engine';
 import { shuffle } from './pack';
 import type { Answer, KataConfig, KataRound, KataTurn, Player, Round, Session } from './types';

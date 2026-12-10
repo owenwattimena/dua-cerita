@@ -23,7 +23,7 @@
 <button class="btn btn-paper share" onclick={share} disabled={busy}>
   {busy ? 'Menyiapkan gambar…' : '📤 Bagikan ringkasan'}
 </button>
-<p class="hint">Gambar hanya berisi angka dan topik, tanpa isi jawaban.</p>
+<p class="hint">{s.game === 'kata' ? 'Gambar berisi poin dan satu rantai kata terbaik.' : 'Gambar hanya berisi angka dan topik, tanpa isi jawaban.'}</p>
 {#if note}<p class="hint" role="status">{note}</p>{/if}
 
 <style>

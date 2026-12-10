@@ -18,18 +18,8 @@ import { newId, storage } from './storage';
  * melanjutkan dari snapshot terakhir yang ia punya.
  */
 
-const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-export const REALTIME_READY = Boolean(URL && KEY);
-
-/** Tanpa O/0/I/1 supaya mudah dibacakan. */
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-export const newRoomCode = () =>
-  'DC-' + Array.from({ length: 4 }, () => ALPHABET[Math.floor(Math.random() * ALPHABET.length)]).join('');
-export const normalizeCode = (raw: string) => {
-  const c = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^DC/, '');
-  return c.length === 4 && [...c].every((ch) => ALPHABET.includes(ch)) ? `DC-${c}` : null;
-};
+import { REALTIME_READY, SUPABASE_KEY, SUPABASE_URL } from './roomCode';
+export { REALTIME_READY, newRoomCode, normalizeCode } from './roomCode';
 
 export type Member = { id: string; name: string; joinedAt: string };
 /** `acks`: nomor urut aksi terakhir tiap pemain yang sudah diproses host. */
@@ -86,7 +76,7 @@ export function joinRoom(code: string, name: string) {
     room.status = 'error';
     return;
   }
-  client ??= createClient(URL!, KEY!);
+  client ??= createClient(SUPABASE_URL!, SUPABASE_KEY!);
   channel = client.channel(`room:${code}`, { config: { broadcast: { self: false }, presence: { key: me.id } } });
 
   channel

@@ -3,7 +3,7 @@
   import { revealedRounds, summarize, summarizeGuesses } from '../lib/engine/engine';
   import { summarizeKata } from '../lib/engine/kata';
   import type { Match, Session } from '../lib/engine/types';
-  import { guessHeadlineFor, headlineFor } from '../lib/shareImage';
+  import { guessHeadlineFor, headlineFor, kataHeadlineFor } from '../lib/shareImage';
 
   let { s }: { s: Session } = $props();
 
@@ -53,7 +53,7 @@
   <div class="note center tile" style="--c:var(--gold);--tilt:-1.5deg"><b>{kk.total}</b><small>poin bersama</small></div>
   <div class="note center tile" style="--c:var(--match-same);--tilt:1deg"><b>{kk.matched}/{kk.played}</b><small>kata nyambung</small></div>
 </div>
-<p class="hand headline">{kk.matched ? `${kk.matched} kali pikiran kalian ketemu. Satu kata, dua pikiran!` : 'Belum ketemu kali ini — justru seru melihat ke mana pikiran masing-masing pergi.'}</p>
+<p class="hand headline">{kataHeadlineFor(kk.matched)}</p>
 <p class="muted center disclaimer">Poin ini untuk seru-seruan, bukan ukuran kecocokan.</p>
 <div class="stack">
   {#each kk.chains as k, i}
