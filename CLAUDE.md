@@ -14,7 +14,7 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - Realtime pakai **Supabase** (Owen sudah punya akun). Hanya Realtime broadcast + presence, **tanpa tabel database**; jawaban tidak disimpan di server.
 - Dua mode di versi pertama: **Dua HP** (utama, kode ruang + QR) dan **Satu HP** (dioper bergantian).
 - Stack (pilihan Claude, belum dikoreksi Owen): Vite + Svelte 5 + TypeScript, PWA, hash routing, konten JSON divalidasi Zod, deploy via GitHub Actions.
-- Tanpa skor/persentase/label "cocok". Ringkasan hanya: sama / dekat / beda / dilewati + topik untuk dibahas.
+- Tanpa skor/persentase/label "cocok". Ringkasan hanya: sama / dekat / beda / dilewati + topik untuk dibahas. **Pengecualian:** mode Kata Kita memakai poin bersama (keputusan Owen, 10 Des 2026), dengan catatan "bukan ukuran kecocokan".
 
 - Dimensi Spiritual memakai **bahasa lintas iman**.
 - **Claude menulis draf pertanyaan** per dimensi (Level 0 Kenalan 10 + Level 1–3 masing-masing 10), Owen mereview. Paket umum `icebreaker` tampil sebagai "Pemanasan".
@@ -31,6 +31,7 @@ Spesifikasi lengkap: [docs/PRD.md](docs/PRD.md). Riwayat diskusi: [docs/SESSION-
 - **Pemain 2–8** (PRD v0.5): mode grup (3+) mengunci Keintiman dan membuang 26 pertanyaan `pairOnly`; `compare()` menerima daftar jawaban; label cap grup di `stampFor()`.
 - **M4 (Dua HP)**: selesai, tayang, dan sudah dicoba Owen di dua HP sungguhan (9 Des 2026): lancar. `src/lib/room.svelte.ts` (Supabase Realtime, host sebagai sumber kebenaran: `intent` bernomor urut → host, `state {rev, session, acks}` → semua; host migration; kirim ulang tiap 2 dtk), layar `TwoPhones.svelte` (buat/gabung, `#/dua-hp/<kode>` dari QR) + `Room.svelte` (`#/ruang/<kode>`: lobi, main, ringkasan). Komponen bersama `PackPicker`, `RevealView`. Proyek Supabase `ythcfvrafuvugrjrlvgx` (Tokyo); kunci di `.env.local` + repo secrets. Uji e2e multi-HP di scratchpad (tidak di repo).
 - **Tebak Aku** ([docs/TEBAK-AKU.md](docs/TEBAK-AKU.md), disetujui): T1–T4 selesai: engine (`Session.game`, `Round.target/guesses`, `judgeGuess`, `summarizeGuesses`), Satu HP, Dua HP, gambar bagikan + Tentang. Mode dipilih di `PackPicker`.
+- **Kata Kita** ([docs/KATA-KITA.md](docs/KATA-KITA.md), disetujui): mode asosiasi kata 2 pemain, aturan bertemu di tengah, poin 100/80/60/40/20. K1 selesai: 210 kata awal di `src/content/words/` (menunggu review Owen). Berikutnya K2 engine.
 - Perintah: `npm run dev`, `npm test`, `npm run check`, `npm run build`.
 
 ## Langkah berikutnya
