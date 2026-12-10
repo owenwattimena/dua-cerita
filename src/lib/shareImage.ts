@@ -1,4 +1,4 @@
-import { DIMENSION_INFO, MATCH_INFO, formatNames, levelLabel } from './content';
+import { MATCH_INFO, formatNames, levelLabel, packLabel } from './content';
 import { summarize, summarizeGuesses } from './engine/engine';
 import type { Match, Session } from './engine/types';
 
@@ -94,9 +94,7 @@ export async function renderSummaryImage(s: Session): Promise<Blob> {
   }
   ctx.fillText(who, W / 2, 400);
   ctx.fillStyle = C.muted; ctx.font = `600 32px ${SANS}`;
-  const dims = s.config.dimensions.length > 3
-    ? 'Campur'
-    : s.config.dimensions.map((d) => DIMENSION_INFO[d].name).join(', ');
+  const dims = packLabel(s.config, true);
   const levels = levelLabel(s.config) ? ` · ${levelLabel(s.config)}` : '';
   ctx.fillText(`${dims}${levels} · ${sum.answered} pertanyaan`, W / 2, 455);
 

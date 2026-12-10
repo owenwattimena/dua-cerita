@@ -81,6 +81,20 @@ export function guessLabel(g: Guess | undefined, target: Answer | undefined): st
   return 'Dilewati';
 }
 
+/** Kata Kita: nama kategori kata awal. */
+export const KATA_CATEGORY_INFO: Record<string, { name: string; emoji: string }> = {
+  makanan: { name: 'Makanan', emoji: '🍜' }, hewan: { name: 'Hewan', emoji: '🐒' }, benda: { name: 'Benda', emoji: '☂️' },
+  tempat: { name: 'Tempat', emoji: '🏝️' }, alam: { name: 'Alam', emoji: '🌧️' }, aktivitas: { name: 'Aktivitas', emoji: '🚲' },
+  profesi: { name: 'Profesi', emoji: '👩‍⚕️' }, bebas: { name: 'Bebas', emoji: '🎲' },
+};
+
+/** Nama paket untuk keterangan: dimensi, atau "Kata Kita · Makanan". `short` meringkas banyak dimensi jadi "Campur". */
+export function packLabel(config: { dimensions: Dimension[]; kata?: { category: string } }, short = false): string {
+  if (config.kata) return `Kata Kita · ${KATA_CATEGORY_INFO[config.kata.category]?.name ?? 'Bebas'}`;
+  if (short && config.dimensions.length > 3) return 'Campur';
+  return config.dimensions.map((d) => DIMENSION_INFO[d].name).join(', ');
+}
+
 /** "Kenal", atau kosong untuk Pemanasan yang tidak punya level. */
 export function levelLabel(config: { dimensions: Dimension[]; levels: Level[] }): string {
   return config.dimensions.includes('icebreaker') ? '' : config.levels.map((l) => LEVEL_INFO[l].name).join(', ');

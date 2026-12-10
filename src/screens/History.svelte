@@ -1,7 +1,7 @@
 <script lang="ts">
   import ShareButton from '../components/ShareButton.svelte';
   import SummaryView from '../components/SummaryView.svelte';
-  import { DIMENSION_INFO, dimColor, formatNames, levelLabel } from '../lib/content';
+  import { DIMENSION_INFO, dimColor, formatNames, levelLabel, packLabel } from '../lib/content';
   import { go, router } from '../lib/router.svelte';
   import { storage } from '../lib/storage';
 
@@ -48,7 +48,7 @@
               <b>{formatNames(h.players)}</b><small class="mono">{fmt(h.startedAt)}</small>
             </span>
             <span class="row chips">
-              {#each h.config.dimensions as d}<span class="chip" style="--c:{dimColor(d)}">{DIMENSION_INFO[d].name}</span>{/each}
+              {#if h.config.kata}<span class="chip" style="--c:var(--dim-icebreaker)">🔤 {packLabel(h.config)}</span>{/if}{#each h.config.dimensions as d}<span class="chip" style="--c:{dimColor(d)}">{DIMENSION_INFO[d].name}</span>{/each}
               <span class="chip">{levelLabel(h.config) ? `${levelLabel(h.config)} · ` : ''}{h.questionIds.length} tanya</span>
             </span>
           </button>

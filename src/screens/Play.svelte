@@ -2,6 +2,7 @@
   import AnswerInput from '../components/AnswerInput.svelte';
   import Progress from '../components/Progress.svelte';
   import RevealView from '../components/RevealView.svelte';
+  import KataLocal from './KataLocal.svelte';
   import { DIMENSION_INFO, dimColor, getQuestion } from '../lib/content';
   import type { Answer } from '../lib/engine/types';
   import { dispatch, game } from '../lib/game.svelte';
@@ -63,7 +64,9 @@
   }
 </script>
 
-{#if s && question && round}
+{#if s?.game === 'kata' && s.phase !== 'done'}
+  <KataLocal {s} />
+{:else if s && question && round}
   {#if s.phase === 'answering' && turn && readyFor !== turn.id}
     <!-- Layar oper HP -->
     <main class="dc screen">

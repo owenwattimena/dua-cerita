@@ -134,7 +134,7 @@
       </div>
 
       {#if host}
-        <PackPicker group={isGroup(lobbyCount)} bind:config bind:available bind:game={gameKind} />
+        <PackPicker group={isGroup(lobbyCount)} bind:config bind:available bind:game={gameKind} allowKata={false} />
       {:else if room.status === 'online'}
         <div class="paper no-tape center"><p class="hand">Menunggu {hostName ?? 'pembuat ruang'} memilih paket…</p></div>
       {/if}

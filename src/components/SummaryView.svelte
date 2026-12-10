@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { DIMENSION_INFO, MATCH_INFO, answerText, guessLabel, dimColor, formatNames, getQuestion, levelLabel } from '../lib/content';
+  import { DIMENSION_INFO, MATCH_INFO, answerText, guessLabel, packLabel, playerColor, dimColor, formatNames, getQuestion, levelLabel } from '../lib/content';
   import { revealedRounds, summarize, summarizeGuesses } from '../lib/engine/engine';
+  import { summarizeKata } from '../lib/engine/kata';
   import type { Match, Session } from '../lib/engine/types';
   import { guessHeadlineFor, headlineFor } from '../lib/shareImage';
 
@@ -31,20 +32,47 @@
   ]);
   const guessHeadline = $derived(guessHeadlineFor(g.miss, sum.answered));
   const starred = $derived(sum.topics.filter((t) => t.starred));
+  // Kata Kita: poin bersama.
+  const isKata = $derived(s.game === 'kata');
+  const kk = $derived(summarizeKata(s));
   const nameOf = (id?: string) => s.players.find((p) => p.id === id)?.name ?? '';
 
   const date = $derived(new Date(s.startedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
 </script>
 
 <div class="center">
-  <h2 class="hand title">{sum.answered ? (tebak ? 'Tebak-tebakan selesai!' : 'Malam yang seru!') : 'Sesi selesai'}</h2>
+  <h2 class="hand title">{isKata ? 'Hasil Kata Kita' : sum.answered ? (tebak ? 'Tebak-tebakan selesai!' : 'Malam yang seru!') : 'Sesi selesai'}</h2>
   <p class="muted sub">
-    {formatNames(s.players)} · {s.config.dimensions.map((d) => DIMENSION_INFO[d].name).join(', ')} ·
+    {formatNames(s.players)} · {packLabel(s.config)} ·
     {levelLabel(s.config) ? `${levelLabel(s.config)} · ` : ''}{date}
   </p>
 </div>
 
-{#if tebak}
+{#if isKata}
+<div class="tiles" style="grid-template-columns:1.4fr 1fr">
+  <div class="note center tile" style="--c:var(--gold);--tilt:-1.5deg"><b>{kk.total}</b><small>poin bersama</small></div>
+  <div class="note center tile" style="--c:var(--match-same);--tilt:1deg"><b>{kk.matched}/{kk.played}</b><small>kata nyambung</small></div>
+</div>
+<p class="hand headline">{kk.matched ? `${kk.matched} kali pikiran kalian ketemu. Satu kata, dua pikiran!` : 'Belum ketemu kali ini — justru seru melihat ke mana pikiran masing-masing pergi.'}</p>
+<p class="muted center disclaimer">Poin ini untuk seru-seruan, bukan ukuran kecocokan.</p>
+<div class="stack">
+  {#each kk.chains as k, i}
+    <div class="paper no-tape item">
+      <div class="row" style="align-items:center">
+        <b class="kword">{k.start}</b><span class="spacer"></span>
+        <span class="tag">{k.matchedAt ? `nyambung · +${k.points}` : k.gaveUp ? 'menyerah' : 'belum nyambung'}</span>
+      </div>
+      <ol class="turns">
+        {#each k.turns as t, n}
+          <li class:hit={k.matchedAt === n + 1}>
+            {#each s.players as p, j}<span class="kw" style="--c:{playerColor(j)}">{t[p.id] ?? '⏱'}</span>{/each}
+          </li>
+        {/each}
+      </ol>
+    </div>
+  {/each}
+</div>
+{:else if tebak}
 <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
   {#each guessTiles as t, i}
     <div class="note center tile" style="--c:{t.color};--tilt:{i % 2 ? 1 : -1.5}deg">
@@ -95,7 +123,7 @@
 
 {/if}
 
-{#if rounds.length}
+{#if rounds.length && !isKata}
   <button class="btn-link all" onclick={() => (showAll = !showAll)} aria-expanded={showAll}>
     {showAll ? 'Sembunyikan jawaban' : `Lihat semua ${rounds.length} jawaban`}
   </button>
@@ -141,5 +169,11 @@
   .tag { font: 700 .8rem var(--sans); color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
   .q { margin: 10px 0 6px; font-weight: 800; }
   .a { margin: 4px 0 0; }
+  .disclaimer { margin: -6px 0 0; font-size: .85rem; }
+  .kword { font: 800 1.1rem var(--sans); text-transform: uppercase; letter-spacing: .04em; }
+  .turns { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+  .turns li { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw { background: var(--c); color: var(--ink); border-radius: 8px; padding: 2px 8px; font: 700 .85rem var(--sans); text-transform: uppercase; }
+  .hit .kw { outline: 2px solid var(--ink); }
   .about { font-weight: 400; color: var(--ink-soft); }
 </style>

@@ -1,5 +1,6 @@
 import { getQuestion, QUESTIONS } from './content';
 import { createSession, isGroup, reduce } from './engine/engine';
+import { createKataSession, pickWords } from './engine/kata';
 import { pickQuestions } from './engine/pack';
 import type { GameEvent, GameKind, PackConfig, Session } from './engine/types';
 import { newId, storage } from './storage';
@@ -11,6 +12,19 @@ import { newId, storage } from './storage';
 export const game = $state<{ session: Session | null }>({ session: storage.loadActive() });
 
 export function startLocal(names: string[], config: PackConfig, kind: GameKind = 'cerita') {
+  storage.setLocalNames(names);
+  if (kind === 'kata' && config.kata) {
+    game.session = createKataSession({
+      id: newId(),
+      mode: 'local',
+      players: names.map((name, i) => ({ id: `p${i + 1}`, name })),
+      words: pickWords(config.kata.category, config.count, storage.seen()),
+      kata: config.kata,
+      at: new Date().toISOString(),
+    });
+    storage.saveActive(game.session);
+    return;
+  }
   const questionIds = pickQuestions(QUESTIONS, config, storage.seen(), Math.random, {
     group: isGroup(names.length),
     guess: kind === 'tebak',
