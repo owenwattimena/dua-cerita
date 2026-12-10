@@ -14,7 +14,7 @@ export type Match = 'same' | 'close' | 'different' | 'open' | 'skipped';
 export type Guess = 'exact' | 'near' | 'miss' | 'none';
 
 /** `cerita` = semua menjawab lalu dibandingkan; `tebak` = Tebak Aku. */
-export type GameKind = 'cerita' | 'tebak';
+export type GameKind = 'cerita' | 'tebak' | 'kata';
 
 export interface Player {
   id: string;
@@ -33,12 +33,39 @@ export interface Round {
   target?: string;
   /** Tebak Aku: penilaian tiap penebak, terisi saat diungkap. key: playerId */
   guesses?: Record<string, Guess>;
+  /** Kata Kita: satu kata awal dan putaran-putarannya. */
+  kata?: KataRound;
+}
+
+/** Kata Kita: jawaban satu putaran per pemain; null = waktu habis. */
+export type KataTurn = Record<string, string | null>;
+
+export interface KataRound {
+  start: string;
+  turns: KataTurn[];
+  /** Pemain yang menekan Menyerah di putaran ini. */
+  giveUpBy: string[];
+  /** Terisi saat kata ditutup. */
+  points?: number;
+  matchedAt?: number;
+  gaveUp?: boolean;
+}
+
+export interface KataConfig {
+  /** 'bebas' = acak dari semua kategori. */
+  category: string;
+  /** 0 = tanpa batas. */
+  maxTurns: number;
+  /** detik per putaran; 0 = mati. */
+  timer: number;
 }
 
 export interface PackConfig {
   dimensions: Dimension[];
   levels: Level[];
   count: number;
+  /** Hanya mode Kata Kita. */
+  kata?: KataConfig;
 }
 
 export interface Session {
@@ -65,6 +92,8 @@ export type GameEvent =
   | { type: 'star'; qIndex: number; playerId: string; starred: boolean }
   | { type: 'next'; qIndex: number; playerId: string; at: string }
   | { type: 'end'; at: string }
+  /** Kata Kita: menyerah untuk kata ini (berlaku bila semua pemain menekannya). */
+  | { type: 'giveup'; qIndex: number; playerId: string }
   /** Mode Dua HP: lanjut tanpa pemain yang keluar dan tidak kembali. */
   | { type: 'remove'; playerId: string; at: string };
 

@@ -1,6 +1,7 @@
 import type {
   Answer, GameEvent, GameKind, Guess, Match, PackConfig, Player, Question, QuestionLookup, Round, Session,
 } from './types';
+import { acceptsAnswer, giveUp, newTurn, resolveKata } from './kata';
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 8;
@@ -106,6 +107,7 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
       if (s.phase !== 'answering' || e.qIndex !== s.qIndex || !isPlayer(s, e.playerId)) return s;
       const round = s.rounds[s.qIndex];
       if (round.answers[e.playerId]) return s;
+      if (round.kata && !acceptsAnswer(s, e.answer)) return s;
       const answers = { ...round.answers, [e.playerId]: e.answer };
       if (s.players.every((p) => answers[p.id])) {
         return { ...withRound(s, s.qIndex, resolve(s, { ...round, answers }, lookup)), phase: 'reveal' };
@@ -116,6 +118,7 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
     case 'unlock': {
       if (s.phase !== 'answering' || e.qIndex !== s.qIndex) return s;
       const round = s.rounds[s.qIndex];
+      if (round.kata) return s; // Kata Kita: kunci = final
       if (!round.answers[e.playerId]) return s;
       const answers = { ...round.answers };
       delete answers[e.playerId];
@@ -137,6 +140,10 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
       const nextBy = addOnce(round.nextBy, e.playerId);
       const moved = withRound(s, s.qIndex, { ...round, nextBy });
       if (nextBy.length < s.players.length) return moved;
+      // Kata Kita: kata belum ditutup → putaran baru di kata yang sama.
+      if (round.kata && round.match === undefined) {
+        return { ...withRound(s, s.qIndex, newTurn(round)), phase: 'answering' };
+      }
       const last = s.qIndex >= s.questionIds.length - 1;
       return last
         ? { ...moved, phase: 'done', endedAt: e.at }
@@ -145,6 +152,15 @@ export function reduce(s: Session, e: GameEvent, lookup: QuestionLookup): Sessio
 
     case 'end':
       return { ...s, phase: 'done', endedAt: e.at };
+
+    case 'giveup': {
+      const round = s.rounds[s.qIndex];
+      if (!round.kata || round.match !== undefined || e.qIndex !== s.qIndex || !isPlayer(s, e.playerId)) return s;
+      const giveUpBy = addOnce(round.kata.giveUpBy, e.playerId);
+      const marked = { ...round, kata: { ...round.kata, giveUpBy } };
+      if (giveUpBy.length < s.players.length) return withRound(s, s.qIndex, marked);
+      return { ...withRound(s, s.qIndex, giveUp(marked)), phase: 'reveal' };
+    }
 
     case 'remove': {
       if (!isPlayer(s, e.playerId)) return s;
@@ -174,6 +190,7 @@ function settle(s: Session, lookup: QuestionLookup, at: string): Session {
 
 /** Hitung hasil ronde saat semua sudah mengunci. */
 function resolve(s: Session, round: Round, lookup: QuestionLookup): Round {
+  if (round.kata) return resolveKata(s, round);
   const q = lookup(s.questionIds[s.qIndex]);
   if (s.game !== 'tebak' || !round.target) {
     const match = q ? compare(q, s.players.map((p) => round.answers[p.id])) : 'open';
